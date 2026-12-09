@@ -279,7 +279,16 @@ if ($jars.Count -eq 0)
 }
 
 # Create Maven credentials
-$mavenCredential = New-Object System.Management.Automation.PSCredential($mavenUsername, (ConvertTo-SecureString $mavenPassword -AsPlainText -Force))
+$mavenAuthHeader = "Basic " + [Convert]::ToBase64String([System.Text.Encoding]::UTF8.GetBytes("${mavenUsername}:${mavenPassword}"))
+
+# PUT a file to Maven. Reads the file into memory so the body is sent in one piece.
+function Send-MavenFile
+{
+    param([string]$url, [string]$filePath)
+
+    $bytes = [System.IO.File]::ReadAllBytes($filePath)
+    Invoke-WebRequest -Uri $url -Method Put -Body $bytes -Headers @{ Authorization = $mavenAuthHeader } -ContentType "application/octet-stream" -ErrorAction Stop | Out-Null
+}
 
 # Generate POM file content
 function Generate-PomContent
@@ -306,7 +315,7 @@ function Get-ExistingMetadata
 
     try
     {
-        $response = Invoke-WebRequest -Uri $metadataUrl -Method Get -Credential $mavenCredential -ErrorAction Stop
+        $response = Invoke-WebRequest -Uri $metadataUrl -Method Get -Headers @{ Authorization = $mavenAuthHeader } -ErrorAction Stop
         return [xml]$response.Content
     }
     catch
@@ -399,7 +408,7 @@ if ($publishToMaven)
         try
         {
             $jarUrl = "$baseUrl/$jarName"
-            Invoke-WebRequest -Uri $jarUrl -InFile $jarPath -Method Put -Credential $mavenCredential -ErrorAction Stop | Out-Null
+            Send-MavenFile -url $jarUrl -filePath $jarPath
             Write-Host "  Uploaded JAR successfully" -ForegroundColor Green
             $mavenSuccessCount++
         }
@@ -420,7 +429,7 @@ if ($publishToMaven)
             Set-Content -Path $pomPath -Value $pomContent -Encoding UTF8
 
             $pomUrl = "$baseUrl/$pomFileName"
-            Invoke-WebRequest -Uri $pomUrl -InFile $pomPath -Method Put -Credential $mavenCredential -ErrorAction Stop | Out-Null
+            Send-MavenFile -url $pomUrl -filePath $pomPath
             Write-Host "  Uploaded POM successfully" -ForegroundColor Green
 
             Remove-Item $pomPath -Force
@@ -443,7 +452,7 @@ if ($publishToMaven)
 
             Set-Content -Path $metadataPath -Value $metadataContent -Encoding UTF8
 
-            Invoke-WebRequest -Uri $metadataUrl -InFile $metadataPath -Method Put -Credential $mavenCredential -ErrorAction Stop | Out-Null
+            Send-MavenFile -url $metadataUrl -filePath $metadataPath
             Write-Host "  Uploaded maven-metadata.xml successfully" -ForegroundColor Green
 
             Remove-Item $metadataPath -Force
@@ -480,6 +489,11 @@ if ($publishToModrinth)
 
         $versionMapping = Get-VersionMapping -jars $jars
 
+        # Modrinth changelog
+        $changelog = @(
+            "Automated release"
+        ) -join "`n"
+
         foreach ($displayName in $versionMapping.Keys)
         {
             $mapping = $versionMapping[$displayName]
@@ -505,7 +519,7 @@ if ($publishToModrinth)
                     project_id = $modrinthProjectId
                     name = $displayName
                     version_number = $displayName
-                    changelog = "Automated release of $displayName"
+                    changelog = $changelog
                     loaders = $loaders
                     game_versions = $gameVersions
                     dependencies = $dependencies
