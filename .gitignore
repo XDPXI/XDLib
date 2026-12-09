@@ -8,6 +8,16 @@
 /common/bin
 /common/.settings
 /common/build
+/fabric-1.19.2/.gradle
+/fabric-1.19.2/.settings
+/fabric-1.19.2/bin
+/fabric-1.19.2/build
+/fabric-1.19.2/.eclipse
+/fabric-1.19.4/.gradle
+/fabric-1.19.4/.settings
+/fabric-1.19.4/bin
+/fabric-1.19.4/build
+/fabric-1.19.4/.eclipse
 /fabric-1.20.1/.gradle
 /fabric-1.20.1/.settings
 /fabric-1.20.1/bin

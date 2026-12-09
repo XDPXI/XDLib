@@ -1,6 +1,8 @@
 # Configuration
 $version = "7.0.0-SNAPSHOT" # MUST BE SAME VERSION FROM GRADLE PROPERTIES
 $mods = @(
+    "fabric-1.19.2",
+    "fabric-1.19.4",
     "fabric-1.20.1",
     "fabric-1.20.4",
     "fabric-1.20.6",

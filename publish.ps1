@@ -141,7 +141,15 @@ function Get-VersionMapping
 
             # Map fabric versions to supported game versions
             $gameVersions = @()
-            if ($mcVersion -eq "1.20.1")
+            if ($mcVersion -eq "1.19.2")
+            {
+                $gameVersions = @("1.19.1", "1.19.2")
+            }
+            elseif ($mcVersion -eq "1.19.4")
+            {
+                $gameVersions = @("1.19.4")
+            }
+            elseif ($mcVersion -eq "1.20.1")
             {
                 $gameVersions = @("1.20", "1.20.1")
             }
@@ -209,7 +217,7 @@ function Get-VersionMapping
     # Sort by desired order: bukkit, neo versions, fabric versions
     $sortedMapping = [ordered]@{ }
     $neoVersions = @("1.20.4", "1.20.6", "1.21.1", "1.21.4", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.2", "26.3", "26.4")
-    $fabricVersions = @("1.20.1", "1.20.4", "1.20.6", "1.21.1", "1.21.4", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.2", "26.3", "26.4")
+    $fabricVersions = @("1.19.2", "1.19.4", "1.20.1", "1.20.4", "1.20.6", "1.21.1", "1.21.4", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.2", "26.3", "26.4")
 
     # BungeeCord first
     if ( $mapping.Contains("$version-bungee"))
