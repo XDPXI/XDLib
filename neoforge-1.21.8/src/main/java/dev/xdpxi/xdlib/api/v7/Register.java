@@ -6,6 +6,8 @@ import dev.xdpxi.xdlib.Constants;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -65,10 +67,14 @@ public final class Register {
       String modId) {
     ResourceLocation id = ResourceLocation.fromNamespaceAndPath(modId, itemId);
 
-    Block block = blockFactory.apply(properties);
+    Block block = blockFactory.apply(properties.setId(ResourceKey.create(Registries.BLOCK, id)));
     block = Registry.register(BuiltInRegistries.BLOCK, id, block);
 
-    BlockItem blockItem = new BlockItem(block, new Item.Properties());
+    BlockItem blockItem = new BlockItem(
+            block,
+            new Item.Properties()
+                .setId(ResourceKey.create(Registries.ITEM, id))
+                .useBlockDescriptionPrefix());
     Registry.register(BuiltInRegistries.ITEM, id, blockItem);
 
     return block;
@@ -89,7 +95,7 @@ public final class Register {
       String itemId,
       String modId) {
     ResourceLocation id = ResourceLocation.fromNamespaceAndPath(modId, itemId);
-    Item item = itemFactory.apply(properties);
+    Item item = itemFactory.apply(properties.setId(ResourceKey.create(Registries.ITEM, id)));
 
     return Registry.register(BuiltInRegistries.ITEM, id, item);
   }
