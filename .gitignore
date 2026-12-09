@@ -63,6 +63,11 @@
 /fabric-26.3/.settings
 /fabric-26.3/bin
 /fabric-26.3/.eclipse
+/fabric-26.4/build
+/fabric-26.4/.gradle
+/fabric-26.4/.settings
+/fabric-26.4/bin
+/fabric-26.4/.eclipse
 /neoforge-1.20.4/build
 /neoforge-1.20.4/.gradle
 /neoforge-1.20.4/.settings
@@ -113,6 +118,11 @@
 /neoforge-26.3/.settings
 /neoforge-26.3/bin
 /neoforge-26.3/.eclipse
+/neoforge-26.4/build
+/neoforge-26.4/.gradle
+/neoforge-26.4/.settings
+/neoforge-26.4/bin
+/neoforge-26.4/.eclipse
 /bukkit/.gradle
 /bukkit/.settings
 /bukkit/bin
