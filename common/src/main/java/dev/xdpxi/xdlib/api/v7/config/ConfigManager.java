@@ -2,13 +2,16 @@ package dev.xdpxi.xdlib.api.v7.config;
 
 import static dev.xdpxi.xdlib.Common.log;
 
+import dev.xdpxi.xdlib.api.v7.util.Json;
 import java.io.*;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.yaml.snakeyaml.LoaderOptions;
@@ -27,24 +30,25 @@ public class ConfigManager {
    * <p>Supported field types: boolean, int, long, float, double, String, List
    */
   public static <T extends ConfigData> T load(Class<T> clazz) throws IOException {
+    return load(clazz, Path.of(CONFIG_DIR));
+  }
+
+  /** Like {@link #load(Class)}, but reads from and writes to the given directory. */
+  public static <T extends ConfigData> T load(Class<T> clazz, Path configDir) throws IOException {
     Config annotation = requireAnnotation(clazz);
     String modId = annotation.name();
-    File configFile = getConfigFile(modId);
+    File configFile = getConfigFile(configDir, annotation);
 
     T instance = newInstance(clazz);
 
     if (!configFile.exists()) {
-      save(instance);
+      save(instance, configDir);
       return instance;
     }
 
     Map<String, Object> data;
-    try (BufferedReader reader =
-        new BufferedReader(
-            new InputStreamReader(new FileInputStream(configFile), StandardCharsets.UTF_8))) {
-      LoaderOptions options = new LoaderOptions();
-      Yaml yaml = new Yaml(new SafeConstructor(options));
-      data = yaml.load(reader);
+    try {
+      data = readData(configFile, annotation.format());
     } catch (IOException e) {
       log.error("[XDLib] - Failed to read config '{}', using defaults", modId);
       return instance;
@@ -72,37 +76,28 @@ public class ConfigManager {
   }
 
   /**
-   * Saves the config instance to config/modid.yml atomically. Comments from @Comment are written as
-   * # lines above each field.
+   * Saves the config instance to config/name.yml (or .json, see {@link Config#format()})
+   * atomically. For YAML, comments from @Comment are written as # lines above each field.
    */
   public static <T extends ConfigData> void save(T config) throws IOException {
+    save(config, Path.of(CONFIG_DIR));
+  }
+
+  /** Like {@link #save(ConfigData)}, but writes to the given directory. */
+  public static <T extends ConfigData> void save(T config, Path configDir) throws IOException {
     Class<?> clazz = config.getClass();
     Config annotation = requireAnnotation(clazz);
     String modId = annotation.name();
-    File configFile = getConfigFile(modId);
+    File configFile = getConfigFile(configDir, annotation);
 
-    StringBuilder yaml = new StringBuilder();
-    for (Field field : declaredConfigFields(clazz)) {
-      Comment comment = field.getAnnotation(Comment.class);
-      if (comment != null) {
-        for (String line : comment.value().split("\n", -1)) {
-          yaml.append("# ").append(line).append("\n");
-        }
-      }
-
-      Object value;
-      try {
-        value = field.get(config);
-      } catch (IllegalAccessException e) {
-        continue;
-      }
-
-      yaml.append(field.getName()).append(": ").append(serializeValue(value)).append("\n");
-    }
+    String text =
+        annotation.format() == ConfigFormat.JSON
+            ? renderJson(config, clazz)
+            : renderYaml(config, clazz);
 
     File tempFile = new File(configFile.getParent(), configFile.getName() + ".tmp");
     try (FileWriter writer = new FileWriter(tempFile, StandardCharsets.UTF_8)) {
-      writer.write(yaml.toString());
+      writer.write(text);
     } catch (IOException e) {
       if (tempFile.exists()) tempFile.delete();
       throw new IOException("Failed to write config '" + modId + "'", e);
@@ -123,6 +118,56 @@ public class ConfigManager {
   }
 
   // -------------------------------------------------------------------------
+
+  private static Map<String, Object> readData(File file, ConfigFormat format) throws IOException {
+    if (format == ConfigFormat.JSON) {
+      String text = Files.readString(file.toPath(), StandardCharsets.UTF_8);
+      try {
+        return text.isBlank() ? null : Json.parseObject(text);
+      } catch (IllegalArgumentException e) {
+        throw new IOException("Invalid JSON: " + e.getMessage(), e);
+      }
+    }
+    try (BufferedReader reader =
+        new BufferedReader(
+            new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+      return new Yaml(new SafeConstructor(new LoaderOptions())).load(reader);
+    }
+  }
+
+  private static String renderYaml(Object config, Class<?> clazz) {
+    StringBuilder yaml = new StringBuilder();
+    for (Field field : declaredConfigFields(clazz)) {
+      Comment comment = field.getAnnotation(Comment.class);
+      if (comment != null) {
+        for (String line : comment.value().split("\n", -1)) {
+          yaml.append("# ").append(line).append("\n");
+        }
+      }
+
+      Object value;
+      try {
+        value = field.get(config);
+      } catch (IllegalAccessException e) {
+        continue;
+      }
+
+      yaml.append(field.getName()).append(": ").append(serializeValue(value)).append("\n");
+    }
+    return yaml.toString();
+  }
+
+  private static String renderJson(Object config, Class<?> clazz) {
+    Map<String, Object> map = new LinkedHashMap<>();
+    for (Field field : declaredConfigFields(clazz)) {
+      try {
+        map.put(field.getName(), field.get(config));
+      } catch (IllegalAccessException e) {
+        // Skip fields that cannot be read, as the YAML writer does.
+      }
+    }
+    return Json.write(map) + "\n";
+  }
 
   private static void applyField(Object instance, Field field, Object raw)
       throws IllegalAccessException {
@@ -213,11 +258,11 @@ public class ConfigManager {
     }
   }
 
-  private static File getConfigFile(String modId) throws IOException {
-    File dir = new File(CONFIG_DIR);
+  private static File getConfigFile(Path configDir, Config annotation) throws IOException {
+    File dir = configDir.toFile();
     if (!dir.exists() && !dir.mkdirs()) {
-      throw new IOException("Failed to create config directory: " + CONFIG_DIR);
+      throw new IOException("Failed to create config directory: " + configDir);
     }
-    return new File(dir, modId + ".yml");
+    return new File(dir, annotation.name() + "." + annotation.format().extension());
   }
 }
