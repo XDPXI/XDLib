@@ -27,6 +27,12 @@ public interface GuiBackend {
    */
   void open(ScreenController controller);
 
+  /**
+   * Creates the native host screen for the controller without opening it. A mod menu asks for the
+   * object and opens it. Runs on the render thread.
+   */
+  Object createNativeScreen(ScreenController controller);
+
   /** Closes the current screen. */
   void closeCurrent();
 

@@ -21,6 +21,9 @@
     ],
     "client": [
       "dev.xdpxi.xdlib.Client"
+    ],
+    "modmenu": [
+      "dev.xdpxi.xdlib.modmenu.XDLibModMenu"
     ]
   },
   "mixins": [

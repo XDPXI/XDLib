@@ -60,6 +60,11 @@ public final class YarnBackend implements GuiBackend {
   }
 
   @Override
+  public Object createNativeScreen(ScreenController controller) {
+    return new HostScreen(this, controller);
+  }
+
+  @Override
   public void closeCurrent() {
     MinecraftClient mc = MinecraftClient.getInstance();
     mc.execute(

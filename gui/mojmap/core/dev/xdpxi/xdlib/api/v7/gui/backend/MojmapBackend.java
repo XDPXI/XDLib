@@ -66,6 +66,11 @@ public final class MojmapBackend implements GuiBackend {
   }
 
   @Override
+  public Object createNativeScreen(ScreenController controller) {
+    return new HostScreen(this, controller);
+  }
+
+  @Override
   public void closeCurrent() {
     Minecraft mc = Minecraft.getInstance();
     mc.execute(

@@ -213,6 +213,11 @@ final class FakeBackend implements GuiBackend {
   }
 
   @Override
+  public Object createNativeScreen(ScreenController controller) {
+    return new FakeScreen();
+  }
+
+  @Override
   public void closeCurrent() {
     if (screen != null) {
       screen.close();

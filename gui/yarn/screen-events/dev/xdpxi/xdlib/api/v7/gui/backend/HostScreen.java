@@ -86,6 +86,11 @@ public final class HostScreen extends Screen {
 
   @Override
   public void close() {
+    Object nativeParent = controller.nativeParent();
+    if (nativeParent != null && client != null) {
+      client.setScreen((Screen) nativeParent);
+      return;
+    }
     ScreenController parent = controller.parent();
     if (parent != null && client != null) {
       client.setScreen(new HostScreen(backend, parent));

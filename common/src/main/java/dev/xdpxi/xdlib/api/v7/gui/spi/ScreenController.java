@@ -16,6 +16,14 @@ public interface ScreenController {
     return null;
   }
 
+  /**
+   * A native Minecraft screen to show again when this screen closes, or {@code null}. It has
+   * priority over {@link #parent()}. A mod menu passes its own screen this way.
+   */
+  default Object nativeParent() {
+    return null;
+  }
+
   boolean pausesGame();
 
   boolean closesOnEscape();

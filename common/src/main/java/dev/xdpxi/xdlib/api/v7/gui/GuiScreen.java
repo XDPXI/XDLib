@@ -65,6 +65,7 @@ public class GuiScreen implements ScreenController {
   private boolean pausesGame;
   private boolean closesOnEscape = true;
   private GuiScreen parentScreen;
+  private Object nativeParentScreen;
 
   private NativeScreen host;
   private boolean everInitialised;
@@ -191,6 +192,12 @@ public class GuiScreen implements ScreenController {
   @Override
   public GuiScreen parent() {
     return parentScreen;
+  }
+
+  /** The native screen shown again when this one closes, or {@code null}. */
+  @Override
+  public Object nativeParent() {
+    return nativeParentScreen;
   }
 
   /** Width of the screen in GUI pixels. 0 while closed. */
@@ -530,6 +537,7 @@ public class GuiScreen implements ScreenController {
     private boolean pausesGame;
     private boolean closesOnEscape = true;
     private GuiScreen parent;
+    private Object nativeParent;
 
     Builder() {}
 
@@ -565,8 +573,18 @@ public class GuiScreen implements ScreenController {
       return this;
     }
 
+    /**
+     * Native screen (a Minecraft {@code Screen}) to show again after this one closes. Use it when
+     * another mod or Minecraft opens your screen.
+     */
+    public Builder nativeParent(Object nativeParent) {
+      this.nativeParent = nativeParent;
+      return this;
+    }
+
     public GuiScreen build() {
       GuiScreen s = new GuiScreen(title);
+      s.nativeParentScreen = nativeParent;
       s.background = background;
       s.pausesGame = pausesGame;
       s.closesOnEscape = closesOnEscape;

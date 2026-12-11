@@ -21,6 +21,9 @@ dependencies {
 
     include "org.yaml:snakeyaml:2.7"
 
+    // Mod Menu API for the config screen. Compile only, Mod Menu is optional at run time.
+    compileOnly "com.terraformersmc:modmenu:20.0.5", { transitive = false }
+
     implementation project(":common")
     implementation project(":fabric-common")
 }
@@ -35,3 +38,6 @@ sourceSets.client.java.srcDirs(
         "$rootDir/gui/mojmap26/screen-a",
         "$rootDir/gui/mojmap26/compat-262",
         "$rootDir/gui/hooks/fabric-26a")
+
+// XDLib config screen entry for Mod Menu (no Minecraft class in it). Client only.
+sourceSets.client.java.srcDir("$rootDir/gui/modmenu")

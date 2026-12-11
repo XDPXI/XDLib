@@ -86,6 +86,11 @@ public final class HostScreen extends Screen {
 
   @Override
   public void onClose() {
+    Object nativeParent = controller.nativeParent();
+    if (nativeParent != null && minecraft != null) {
+      MojCompat.setScreen((Screen) nativeParent);
+      return;
+    }
     ScreenController parent = controller.parent();
     if (parent != null && minecraft != null) {
       MojCompat.setScreen(new HostScreen(backend, parent));

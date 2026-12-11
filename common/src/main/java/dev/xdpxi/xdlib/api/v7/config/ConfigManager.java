@@ -40,6 +40,7 @@ public class ConfigManager {
     File configFile = getConfigFile(configDir, annotation);
 
     T instance = newInstance(clazz);
+    ConfigRegistry.register(annotation, instance, configDir);
 
     if (!configFile.exists()) {
       save(instance, configDir);
@@ -118,6 +119,16 @@ public class ConfigManager {
   }
 
   // -------------------------------------------------------------------------
+
+  /** Creates a config object that holds the default values of the class. */
+  static <T> T newDefaults(Class<T> clazz) throws IOException {
+    return newInstance(clazz);
+  }
+
+  /** Returns the fields of a config class in declaration order. */
+  static List<Field> configFields(Class<?> clazz) {
+    return declaredConfigFields(clazz);
+  }
 
   private static Map<String, Object> readData(File file, ConfigFormat format) throws IOException {
     if (format == ConfigFormat.JSON) {

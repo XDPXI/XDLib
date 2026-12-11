@@ -13,4 +13,10 @@ public @interface Config {
 
   /** The file format. Defaults to {@link ConfigFormat#YAML}. */
   ConfigFormat format() default ConfigFormat.YAML;
+
+  /**
+   * The id of the mod that owns the config. The config screen of that mod shows this config. When
+   * empty, {@link #name()} is the mod id.
+   */
+  String modId() default "";
 }
