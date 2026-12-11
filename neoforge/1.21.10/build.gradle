@@ -23,3 +23,10 @@ neoForge {
         }
     }
 }
+
+// XDLib GUI API backend (Mojang names, render pipeline era, input events)
+sourceSets.main.java.srcDirs(
+        "$rootDir/gui/mojmap/core",
+        "$rootDir/gui/mojmap/screen-events",
+        "$rootDir/gui/mojmap/compat-c-12110",
+        "$rootDir/gui/hooks/neoforge-a-121")

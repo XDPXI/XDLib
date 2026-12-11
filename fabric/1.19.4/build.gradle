@@ -29,3 +29,9 @@ dependencies {
 loom {
     splitEnvironmentSourceSets()
 }
+
+// XDLib GUI API backend (Yarn names, MatrixStack era). Client only.
+sourceSets.client.java.srcDirs(
+        "$rootDir/gui/yarn119/core",
+        "$rootDir/gui/yarn119/compat-1194",
+        "$rootDir/gui/hooks/fabric-yarn119")

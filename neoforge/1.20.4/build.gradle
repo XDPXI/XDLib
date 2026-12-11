@@ -23,3 +23,10 @@ neoForge {
         }
     }
 }
+
+// XDLib GUI API backend (Mojang names, GuiGraphics era)
+sourceSets.main.java.srcDirs(
+        "$rootDir/gui/mojmap/core",
+        "$rootDir/gui/mojmap/screen-old",
+        "$rootDir/gui/mojmap/compat-a-120",
+        "$rootDir/gui/hooks/neoforge-a-120")

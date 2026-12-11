@@ -28,3 +28,10 @@ dependencies {
 loom {
     splitEnvironmentSourceSets()
 }
+
+// XDLib GUI API backend (Mojang names, GuiGraphicsExtractor era). Client only.
+sourceSets.client.java.srcDirs(
+        "$rootDir/gui/mojmap26/core",
+        "$rootDir/gui/mojmap26/screen-a",
+        "$rootDir/gui/mojmap26/compat-262",
+        "$rootDir/gui/hooks/fabric-26a")
