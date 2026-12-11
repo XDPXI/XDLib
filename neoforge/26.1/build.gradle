@@ -1,0 +1,25 @@
+plugins {
+    id "net.neoforged.moddev" version "2.0.147"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
+}
+
+dependencies {
+    implementation project(":common")
+    implementation project(":neoforge-common")
+
+    jarJar("org.yaml:snakeyaml:2.7")
+}
+
+neoForge {
+    version = "26.1.2.94"
+    validateAccessTransformers = true
+
+    mods {
+        testproject {
+            sourceSet sourceSets.main
+        }
+    }
+}

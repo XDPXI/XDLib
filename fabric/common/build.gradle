@@ -1,0 +1,9 @@
+plugins {
+    id "java"
+}
+
+dependencies {
+    compileOnly "net.fabricmc:fabric-loader:0.16.11"
+
+    implementation project(":common")
+}

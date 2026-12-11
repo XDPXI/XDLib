@@ -52,7 +52,8 @@ Get-ChildItem $finalLibs -Recurse -Force -ErrorAction SilentlyContinue |
 # Process mods
 foreach ($mod in $mods)
 {
-    $modLibDir = Join-Path $rootDir "$mod/build/libs"
+    $modPath = $mod -replace '^(fabric|neoforge)-', '$1/'
+    $modLibDir = Join-Path $rootDir "$modPath/build/libs"
     $modTmpDir = Join-Path $tmpRoot $mod
     $jarName = "$mod-$version.jar"
     $modJar = Join-Path $modLibDir $jarName
@@ -70,8 +71,22 @@ foreach ($mod in $mods)
 
     [System.IO.Compression.ZipFile]::ExtractToDirectory($modJar, $modTmpDir)
 
-    if (Test-Path $commonJar)
+    # Merge common, plus the loader common (fabric/common or neoforge/common) for fabric and neoforge mods
+    $commonJars = @($commonJar)
+    if ($mod -match '^(fabric|neoforge)-')
     {
+        $loader = $Matches[1]
+        $commonJars += Join-Path $rootDir "$loader/common/build/libs/$loader-common-$version.jar"
+    }
+
+    foreach ($jarToMerge in $commonJars)
+    {
+        if (-not (Test-Path $jarToMerge))
+        {
+            Write-Warning "Common jar not found: $jarToMerge"
+            continue
+        }
+
         $commonTmp = Join-Path $tmpRoot "common_$mod"
 
         if (Test-Path $commonTmp)
@@ -80,7 +95,7 @@ foreach ($mod in $mods)
         }
         New-Item -ItemType Directory -Path $commonTmp | Out-Null
 
-        [System.IO.Compression.ZipFile]::ExtractToDirectory($commonJar, $commonTmp)
+        [System.IO.Compression.ZipFile]::ExtractToDirectory($jarToMerge, $commonTmp)
 
         Get-ChildItem $commonTmp -Recurse | ForEach-Object {
             $relative = $_.FullName.Substring($commonTmp.Length + 1)
@@ -100,10 +115,6 @@ foreach ($mod in $mods)
         }
 
         Remove-Item $commonTmp -Recurse -Force
-    }
-    else
-    {
-        Write-Warning "Common jar not found: $commonJar"
     }
 
     $manifest = Join-Path $modTmpDir "META-INF/MANIFEST.MF"

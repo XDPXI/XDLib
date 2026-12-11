@@ -5,5 +5,4 @@ plugins {
 dependencies {
     compileOnly "net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7"
     compileOnly "org.ow2.asm:asm-tree:9.9"
-    compileOnly "net.fabricmc:fabric-loader:0.16.11"
 }

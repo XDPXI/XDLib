@@ -1,0 +1,31 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = "https://maven.fabricmc.net/" }
+    }
+    dependencies {
+        classpath "net.fabricmc:fabric-loom:1.16-SNAPSHOT"
+    }
+}
+
+apply plugin: "fabric-loom"
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:1.19.2"
+    mappings "net.fabricmc:yarn:1.19.2+build.28:v2"
+    modImplementation "net.fabricmc:fabric-loader:0.19.5"
+    include(modImplementation "net.fabricmc.fabric-api:fabric-api:0.77.0+1.19.2")
+
+    include "org.yaml:snakeyaml:2.7"
+
+    implementation project(":common")
+    implementation project(":fabric-common")
+}
+
+loom {
+    splitEnvironmentSourceSets()
+}
