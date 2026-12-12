@@ -1,0 +1,60 @@
+plugins {
+    id "com.gtnewhorizons.retrofuturagradle" version "2.0.6"
+    id "com.gradleup.shadow" version "8.3.9"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(8)
+}
+
+minecraft {
+    mcVersion = "1.7.10"
+}
+
+configurations {
+    shade
+    implementation.extendsFrom shade
+}
+
+dependencies {
+    implementation project(":common")
+    shade "org.slf4j:slf4j-api:2.0.9"
+    shade "org.yaml:snakeyaml:2.7"
+    compileOnly "org.ow2.asm:asm-tree:9.9"
+    compileOnly "net.fabricmc:sponge-mixin:0.15.4+mixin.0.8.7"
+}
+
+// XDLib GUI API backend (MCP names, LWJGL 2, Minecraft 1.7.10) and the logging bridge for old Forge.
+sourceSets.main.java.srcDirs(
+        "$rootDir/forge/legacy-common/src/main/java",
+        "$rootDir/gui/mcp17")
+sourceSets.main.resources.srcDir("$rootDir/forge/legacy-common/src/main/resources")
+
+processResources {
+    inputs.property "version", project.version
+    filesMatching("mcmod.info") {
+        expand "version": project.version + "-forge-1.7.10"
+    }
+}
+
+jar {
+    enabled = false
+    dependsOn shadowJar
+}
+
+shadowJar {
+    archiveBaseName = "forge-1.7.10"
+    archiveClassifier = ""
+    configurations = [project.configurations.shade]
+    // common is a project of this build. Its classes go into the jar before relocation.
+    from(project(":common").sourceSets.main.output)
+    dependsOn ":common:classes"
+    relocate "org.slf4j", "dev.xdpxi.xdlib.shadow.slf4j"
+    relocate "org.yaml.snakeyaml", "dev.xdpxi.xdlib.shadow.snakeyaml"
+    mergeServiceFiles()
+    exclude "META-INF/versions/**", "module-info.class"
+}
+
+reobfJar {
+    inputJar.set(tasks.named("shadowJar").flatMap { it.archiveFile })
+}

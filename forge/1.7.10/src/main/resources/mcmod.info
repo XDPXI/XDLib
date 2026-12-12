@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "xdlib",
+    "name": "XD's Library",
+    "description": "XDPXI's library for numerous tasks.",
+    "version": "${version}",
+    "mcversion": "1.7.10",
+    "url": "https://xdpxi.vercel.app/xdlib",
+    "authorList": ["XDPXI"],
+    "logoFile": "assets/xdlib/icon.png"
+  }
+]

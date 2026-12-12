@@ -71,6 +71,26 @@ tasks.register('updateNeoForgeVersions') {
     }
 }
 
+tasks.register('updateForgeVersions') {
+    doLast {
+        String projectVersion = project.version.toString()
+
+        fileTree(rootDir) {
+            include '**/forge/**/mods.toml'
+            exclude '**/build/**'
+        }.each { file ->
+            String relativePath = file.absolutePath
+            def matcher = relativePath =~ /forge[-\/\\](\d+\.\d+(?:\.\d+)?)/
+            String minecraftVersion = matcher ? matcher[0][1] : "1.20"
+
+            file.text = file.text.replaceAll(
+                    /(?m)^version\s*=\s*"[^"]*"/,
+                    "version = \"${projectVersion}-forge-${minecraftVersion}\""
+            )
+        }
+    }
+}
+
 tasks.register('updateBukkitVersion') {
     doLast {
         String projectVersion = project.version.toString()
@@ -120,6 +140,7 @@ tasks.named('build') {
     dependsOn(
             'updateFabricVersions',
             'updateNeoForgeVersions',
+            'updateForgeVersions',
             'updateBukkitVersion',
             'updateBungeeVersion',
             'updateConstantsVersion'
