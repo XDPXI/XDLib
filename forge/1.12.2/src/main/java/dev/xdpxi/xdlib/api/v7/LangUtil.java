@@ -2,7 +2,6 @@ package dev.xdpxi.xdlib.api.v7;
 
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.client.resources.Language;
 import net.minecraft.client.resources.LanguageManager;
 

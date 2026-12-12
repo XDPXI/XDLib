@@ -47,7 +47,9 @@ shadowJar {
     archiveClassifier = ""
     configurations = [project.configurations.shade]
     // common is a project of this build. Its classes go into the jar before relocation.
-    from(project(":common").sourceSets.main.output)
+    from(project(":common").sourceSets.main.output) {
+        exclude "pack.mcmeta"
+    }
     dependsOn ":common:classes"
     relocate "org.slf4j", "dev.xdpxi.xdlib.shadow.slf4j"
     relocate "org.yaml.snakeyaml", "dev.xdpxi.xdlib.shadow.snakeyaml"

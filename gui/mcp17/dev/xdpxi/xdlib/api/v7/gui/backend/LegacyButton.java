@@ -51,7 +51,7 @@ final class LegacyButton extends LegacyWidget {
   @Override
   boolean mouseClicked(Minecraft mc, int mouseX, int mouseY, int buttonIndex) {
     if (buttonIndex == 0 && button.mousePressed(mc, mouseX, mouseY)) {
-      button.playPressSound(mc.getSoundHandler());
+      button.func_146113_a(mc.getSoundHandler());
       if (onPress != null) {
         onPress.run();
       }

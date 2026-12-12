@@ -53,13 +53,15 @@ final class LegacyTextField extends LegacyWidget implements NativeTextField {
     if (visible && box.getText().isEmpty() && !box.isFocused() && !hintString.isEmpty()) {
       int textX = box.getEnableBackgroundDrawing() ? box.xPosition + 4 : box.xPosition;
       int textY = box.getEnableBackgroundDrawing() ? box.yPosition + (box.height - 8) / 2 : box.yPosition;
-      mc.fontRendererObj.drawStringWithShadow(hintString, textX, textY, 0xFF707070);
+      mc.fontRenderer.drawStringWithShadow(hintString, textX, textY, 0xFF707070);
     }
   }
 
   @Override
   boolean mouseClicked(Minecraft mc, int mouseX, int mouseY, int button) {
-    return box.mouseClicked(mouseX, mouseY, button);
+    boolean inside = contains(mouseX, mouseY);
+    box.mouseClicked(mouseX, mouseY, button);
+    return inside;
   }
 
   @Override

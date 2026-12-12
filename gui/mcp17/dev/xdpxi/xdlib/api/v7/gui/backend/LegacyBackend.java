@@ -102,7 +102,7 @@ public final class LegacyBackend implements GuiBackend {
   @Override
   public NativeTextField createTextField(GuiText narration, int x, int y, int width, int height) {
     GuiTextField box =
-        new GuiTextField(Minecraft.getMinecraft().fontRendererObj, x, y, width, height);
+        new GuiTextField(Minecraft.getMinecraft().fontRenderer, x, y, width, height);
     return new LegacyTextField(this, box);
   }
 
@@ -233,12 +233,12 @@ public final class LegacyBackend implements GuiBackend {
 
   @Override
   public int textWidth(GuiText text) {
-    return Minecraft.getMinecraft().fontRendererObj.getStringWidth(toText(text).getFormattedText());
+    return Minecraft.getMinecraft().fontRenderer.getStringWidth(toText(text).getFormattedText());
   }
 
   @Override
   public int lineHeight() {
-    return Minecraft.getMinecraft().fontRendererObj.FONT_HEIGHT;
+    return Minecraft.getMinecraft().fontRenderer.FONT_HEIGHT;
   }
 
   // ------------------------------------------------------------ HUD

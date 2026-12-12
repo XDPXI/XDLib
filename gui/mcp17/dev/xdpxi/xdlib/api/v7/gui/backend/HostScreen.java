@@ -4,7 +4,6 @@ import dev.xdpxi.xdlib.api.v7.gui.GuiBackground;
 import dev.xdpxi.xdlib.api.v7.gui.spi.NativeScreen;
 import dev.xdpxi.xdlib.api.v7.gui.spi.NativeWidget;
 import dev.xdpxi.xdlib.api.v7.gui.spi.ScreenController;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -150,7 +149,7 @@ public final class HostScreen extends GuiScreen {
   // Widgets get the event first, so a focused text field keeps typed keys.
 
   @Override
-  protected void keyTyped(char typedChar, int keyCode) throws IOException {
+  protected void keyTyped(char typedChar, int keyCode) {
     boolean handled = false;
     for (LegacyWidget widget : widgets) {
       if (widget.keyTyped(typedChar, keyCode)) {
@@ -170,7 +169,7 @@ public final class HostScreen extends GuiScreen {
   }
 
   @Override
-  public void handleKeyboardInput() throws IOException {
+  public void handleKeyboardInput() {
     if (!Keyboard.getEventKeyState()) {
       controller.keyReleased(
           LegacyKeys.toGlfw(Keyboard.getEventKey()), Keyboard.getEventKey(), LegacyKeys.modifiers());
@@ -179,7 +178,7 @@ public final class HostScreen extends GuiScreen {
   }
 
   @Override
-  protected void mouseClicked(int mouseX, int mouseY, int mouseButton) throws IOException {
+  protected void mouseClicked(int mouseX, int mouseY, int mouseButton) {
     boolean handled = false;
     for (int i = widgets.size() - 1; i >= 0 && !handled; i--) {
       handled = widgets.get(i).mouseClicked(mc, mouseX, mouseY, mouseButton);
@@ -189,9 +188,17 @@ public final class HostScreen extends GuiScreen {
     }
   }
 
+  // Minecraft 1.7.10 reports a button release and a mouse move with the same method. State -1 is a move.
   @Override
-  protected void mouseReleased(int mouseX, int mouseY, int state) {
-    controller.mouseReleased(mouseX, mouseY, state);
+  protected void mouseMovedOrUp(int mouseX, int mouseY, int state) {
+    if (state != -1) {
+      controller.mouseReleased(mouseX, mouseY, state);
+    }
+  }
+
+  /** Draws a vanilla tooltip. Minecraft 1.7.10 has this method only as a protected one. */
+  void drawTooltip(List<String> lines, int x, int y) {
+    drawHoveringText(lines, x, y, mc.fontRenderer);
   }
 
   @Override
@@ -202,7 +209,7 @@ public final class HostScreen extends GuiScreen {
   }
 
   @Override
-  public void handleMouseInput() throws IOException {
+  public void handleMouseInput() {
     int x = Mouse.getEventX() * width / mc.displayWidth;
     int y = height - Mouse.getEventY() * height / mc.displayHeight - 1;
     int wheel = Mouse.getEventDWheel();

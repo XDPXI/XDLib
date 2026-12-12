@@ -2,7 +2,6 @@ package dev.xdpxi.xdlib.api.v7;
 
 import java.util.Locale;
 import net.minecraft.client.Minecraft;
-import 
 import net.minecraft.client.resources.Language;
 import net.minecraft.client.resources.LanguageManager;
 
@@ -41,7 +40,8 @@ public final class LangUtil {
     }
 
     LanguageManager languageManager = client.getLanguageManager();
-    for (Language language : languageManager.getLanguages()) {
+    for (Object entry : languageManager.getLanguages()) {
+      Language language = (Language) entry;
       if (language.getLanguageCode().equalsIgnoreCase(lang)) {
         languageManager.setCurrentLanguage(language);
         client.gameSettings.language = language.getLanguageCode();

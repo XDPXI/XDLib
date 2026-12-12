@@ -26,6 +26,12 @@ $mods = @(
     "neoforge-26.2",
     "neoforge-26.3",
     "neoforge-26.4",
+    "forge-1.7.10",
+    "forge-1.12.2",
+    "forge-1.16.5",
+    "forge-1.19.2",
+    "forge-1.19.4",
+    "forge-1.20.1",
     "bukkit",
     "bungeecord",
     "velocity",
@@ -43,6 +49,36 @@ Add-Type -AssemblyName System.IO.Compression.FileSystem
 # Gradle Build
 ./gradlew clean build
 
+# Forge 1.16.5 has its own Gradle 7 build, because ForgeGradle 5 does not run on Gradle 9.
+# It needs a JDK 17 or older to run Gradle. Set JAVA17_HOME to choose one.
+$forge116 = Join-Path $rootDir "forge/1.16.5"
+$java17 = $env:JAVA17_HOME
+if (-not $java17)
+{
+    $java17 = Get-ChildItem "C:\Program Files\Eclipse Adoptium", "C:\Program Files\Java", "$env:USERPROFILE\.jdks" -Directory -ErrorAction SilentlyContinue |
+            Where-Object { $_.Name -match '^(jdk-?17|temurin-17|openjdk-17)' } |
+            Select-Object -First 1 -ExpandProperty FullName
+}
+if ($java17)
+{
+    $previousJavaHome = $env:JAVA_HOME
+    $env:JAVA_HOME = $java17
+    Push-Location $forge116
+    try
+    {
+        & ./gradlew clean build
+    }
+    finally
+    {
+        Pop-Location
+        $env:JAVA_HOME = $previousJavaHome
+    }
+}
+else
+{
+    Write-Warning "JDK 17 not found. Skipping forge-1.16.5. Set JAVA17_HOME to build it."
+}
+
 # Prepare directories
 New-Item -ItemType Directory -Force -Path $tmpRoot, $finalLibs | Out-Null
 
@@ -52,7 +88,7 @@ Get-ChildItem $finalLibs -Recurse -Force -ErrorAction SilentlyContinue |
 # Process mods
 foreach ($mod in $mods)
 {
-    $modPath = $mod -replace '^(fabric|neoforge)-', '$1/'
+    $modPath = $mod -replace '^(fabric|neoforge|forge)-', '$1/'
     $modLibDir = Join-Path $rootDir "$modPath/build/libs"
     $modTmpDir = Join-Path $tmpRoot $mod
     $jarName = "$mod-$version.jar"

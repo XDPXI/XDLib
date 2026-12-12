@@ -18,7 +18,6 @@ import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
-import cpw.mods.fml.client.config.GuiUtils;
 import net.minecraft.client.renderer.entity.RenderItem;
 import org.lwjgl.opengl.GL11;
 
@@ -34,7 +33,7 @@ final class LegacyRenderer implements GuiRenderer {
 
   private final LegacyBackend backend;
   private final Minecraft mc = Minecraft.getMinecraft();
-  private final FontRenderer font = mc.fontRendererObj;
+  private final FontRenderer font = mc.fontRenderer;
   private final Deque<int[]> clips = new ArrayDeque<>();
   private int layerDepth;
 
@@ -87,8 +86,8 @@ final class LegacyRenderer implements GuiRenderer {
 
   @Override
   public int wrappedText(GuiText text, int x, int y, int maxWidth, int argb, boolean shadow) {
-    for (String line : font.listFormattedStringToWidth(string(text), maxWidth)) {
-      font.drawString(line, x, y, argb, shadow);
+    for (Object line : font.listFormattedStringToWidth(string(text), maxWidth)) {
+      font.drawString((String) line, x, y, argb, shadow);
       y += font.FONT_HEIGHT;
     }
     return y;
@@ -234,10 +233,36 @@ final class LegacyRenderer implements GuiRenderer {
     for (GuiText t : lines) {
       list.add(string(t));
     }
-    ScaledResolution res = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
-    GuiUtils.drawHoveringText(
-        list, mouseX, mouseY, res.getScaledWidth(), res.getScaledHeight(), -1, font);
+    if (mc.currentScreen instanceof HostScreen) {
+      ((HostScreen) mc.currentScreen).drawTooltip(list, mouseX, mouseY);
+    } else {
+      drawPlainTooltip(list, mouseX, mouseY);
+    }
     RenderHelper.disableStandardItemLighting();
+  }
+
+  /** Draws a tooltip box by hand when no screen is open (HUD), because vanilla needs a screen. */
+  private void drawPlainTooltip(List<String> lines, int x, int y) {
+    int w = 0;
+    for (String line : lines) {
+      w = Math.max(w, font.getStringWidth(line));
+    }
+    int h = lines.size() * (font.FONT_HEIGHT + 1) - 1;
+    int bx = x + 12;
+    int by = y - 12;
+    GL11.glPushMatrix();
+    GL11.glTranslatef(0f, 0f, 400f);
+    Gui.drawRect(bx - 3, by - 3, bx + w + 3, by + h + 3, 0xF0100010);
+    Gui.drawRect(bx - 3, by - 3, bx + w + 3, by - 2, 0x505000FF);
+    Gui.drawRect(bx - 3, by + h + 2, bx + w + 3, by + h + 3, 0x5028007F);
+    Gui.drawRect(bx - 3, by - 2, bx - 2, by + h + 2, 0x505000FF);
+    Gui.drawRect(bx + w + 2, by - 2, bx + w + 3, by + h + 2, 0x5028007F);
+    int ty = by;
+    for (String line : lines) {
+      font.drawStringWithShadow(line, bx, ty, 0xFFFFFFFF);
+      ty += font.FONT_HEIGHT + 1;
+    }
+    GL11.glPopMatrix();
   }
 
   // Minecraft 1.7.10 has no scissor stack, so intersect the rectangles here.
