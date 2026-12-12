@@ -1,0 +1,86 @@
+buildscript {
+    repositories {
+        maven { url = "https://maven.minecraftforge.net" }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath "net.minecraftforge.gradle:ForgeGradle:5.1.+"
+    }
+}
+
+plugins {
+    id "com.github.johnrengelman.shadow" version "7.1.2" apply false
+}
+
+apply plugin: "net.minecraftforge.gradle"
+apply plugin: "com.github.johnrengelman.shadow"
+
+def rootProps = new Properties()
+file("../../gradle.properties").withInputStream { rootProps.load(it) }
+
+group = rootProps.getProperty("group")
+version = rootProps.getProperty("version")
+
+repositories {
+    mavenCentral()
+    maven { url = "https://repo.spongepowered.org/maven" }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(8)
+}
+
+configurations {
+    shade
+    implementation.extendsFrom shade
+}
+
+minecraft {
+    mappings channel: "official", version: "1.16.5"
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:1.16.5-36.2.42"
+
+    shade "org.slf4j:slf4j-api:2.0.9"
+    shade "org.yaml:snakeyaml:2.7"
+    compileOnly "org.ow2.asm:asm-tree:9.9"
+    compileOnly "org.spongepowered:mixin:0.8.5"
+}
+
+// Shared sources: common is Java 8 compatible, so its sources compile straight into this mod.
+sourceSets.main.java.srcDirs(
+        "$rootDir/../../common/src/main/java",
+        "$rootDir/../legacy-common/src/main/java",
+        "$rootDir/../../gui/mcp116",
+        "$rootDir/../../gui/hooks/forge-116")
+
+processResources {
+    from("$rootDir/../../common/src/main/resources") {
+        exclude "pack.mcmeta"
+    }
+    from("$rootDir/../legacy-common/src/main/resources")
+}
+
+jar {
+    archiveBaseName = "forge-1.16.5"
+    enabled = false
+    dependsOn shadowJar
+}
+
+shadowJar {
+    archiveBaseName = "forge-1.16.5"
+    archiveClassifier = ""
+    configurations = [project.configurations.shade]
+    relocate "org.slf4j", "dev.xdpxi.xdlib.shadow.slf4j"
+    relocate "org.yaml.snakeyaml", "dev.xdpxi.xdlib.shadow.snakeyaml"
+    mergeServiceFiles()
+    exclude "META-INF/versions/**", "module-info.class"
+}
+
+reobf {
+    shadowJar {}
+}
+
+tasks.named("build") { dependsOn "reobfShadowJar" }
