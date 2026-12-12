@@ -1,0 +1,28 @@
+plugins {
+    id "net.neoforged.moddev.legacyforge" version "2.0.147"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+dependencies {
+    implementation project(":common")
+}
+
+legacyForge {
+    version = "1.19.2-43.5.2"
+    validateAccessTransformers = true
+
+    mods {
+        xdlib {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// XDLib GUI API backend (Mojang names, PoseStack era)
+sourceSets.main.java.srcDirs(
+        "$rootDir/gui/mojmap119/core",
+        "$rootDir/gui/mojmap119/compat-1192",
+        "$rootDir/gui/hooks/forge-a-119")
