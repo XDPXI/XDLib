@@ -23,6 +23,7 @@ legacyForge {
 
 // XDLib GUI API backend (Mojang names, PoseStack era)
 sourceSets.main.java.srcDirs(
-        "$rootDir/gui/mojmap119/core",
-        "$rootDir/gui/mojmap119/compat-1192",
+        "$rootDir/gui/mojmap-pose/core",
+        "$rootDir/gui/mojmap-pose/screen-119",
+        "$rootDir/gui/mojmap-pose/compat-1192",
         "$rootDir/gui/hooks/forge-a-119")

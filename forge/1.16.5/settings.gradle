@@ -1,0 +1,2 @@
+// Standalone build: ForgeGradle 5 needs Gradle 7, the root build uses Gradle 9.
+rootProject.name = "forge-1.16.5"
