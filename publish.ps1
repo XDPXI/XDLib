@@ -133,6 +133,46 @@ function Get-VersionMapping
                 dependencies = @()
             }
         }
+        elseif ($name -match "xdlib-forge-(\d+\.\d+(?:\.\d+)?)-$version\.jar")
+        {
+            $mcVersion = $matches[1]
+            $displayName = "$version-forge-$mcVersion"
+            $order += $displayName
+
+            # Map forge versions to supported game versions
+            $gameVersions = @()
+            if ($mcVersion -eq "1.7.10")
+            {
+                $gameVersions = @("1.7.10")
+            }
+            elseif ($mcVersion -eq "1.12.2")
+            {
+                $gameVersions = @("1.12.2")
+            }
+            elseif ($mcVersion -eq "1.16.5")
+            {
+                $gameVersions = @("1.16.5")
+            }
+            elseif ($mcVersion -eq "1.19.2")
+            {
+                $gameVersions = @("1.19.1", "1.19.2")
+            }
+            elseif ($mcVersion -eq "1.19.4")
+            {
+                $gameVersions = @("1.19.4")
+            }
+            elseif ($mcVersion -eq "1.20.1")
+            {
+                $gameVersions = @("1.20", "1.20.1")
+            }
+
+            $mapping[$displayName] = @{
+                jar = $jar
+                loaders = @("forge")
+                gameVersions = $gameVersions
+                dependencies = @()
+            }
+        }
         elseif ($name -match "xdlib-fabric-(\d+\.\d+(?:\.\d+)?)-$version\.jar")
         {
             $mcVersion = $matches[1]
@@ -214,8 +254,9 @@ function Get-VersionMapping
         }
     }
 
-    # Sort by desired order: bukkit, neo versions, fabric versions
+    # Sort by desired order: bukkit, forge versions, neo versions, fabric versions
     $sortedMapping = [ordered]@{ }
+    $forgeVersions = @("1.7.10", "1.12.2", "1.16.5", "1.19.2", "1.19.4", "1.20.1")
     $neoVersions = @("1.20.4", "1.20.6", "1.21.1", "1.21.4", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.2", "26.3", "26.4")
     $fabricVersions = @("1.19.2", "1.19.4", "1.20.1", "1.20.4", "1.20.6", "1.21.1", "1.21.4", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.2", "26.3", "26.4")
 
@@ -235,6 +276,16 @@ function Get-VersionMapping
     if ( $mapping.Contains("$version-bukkit"))
     {
         $sortedMapping["$version-bukkit"] = $mapping["$version-bukkit"]
+    }
+
+    # Forge versions in order
+    foreach ($mcVer in $forgeVersions)
+    {
+        $key = "$version-forge-$mcVer"
+        if ( $mapping.Contains($key))
+        {
+            $sortedMapping[$key] = $mapping[$key]
+        }
     }
 
     # NeoForge versions in order
