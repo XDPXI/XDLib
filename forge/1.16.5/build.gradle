@@ -24,7 +24,7 @@ version = rootProps.getProperty("version")
 
 repositories {
     mavenCentral()
-    maven { url = "https://repo.spongepowered.org/maven" }
+    maven { url = "https://maven.minecraftforge.net" }
 }
 
 java {
