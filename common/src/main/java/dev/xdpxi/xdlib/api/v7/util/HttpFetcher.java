@@ -1,11 +1,11 @@
 package dev.xdpxi.xdlib.api.v7.util;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.net.URI;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.time.Duration;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.util.Objects;
 
 /**
@@ -23,8 +23,8 @@ public interface HttpFetcher {
   String get(String url) throws IOException;
 
   /**
-   * Creates a fetcher backed by the JDK {@link HttpClient}. It refuses non-HTTPS URLs, follows
-   * redirects and sends only the given User-Agent.
+   * Creates a fetcher backed by {@link HttpURLConnection}, which exists on Java 8. It refuses
+   * non-HTTPS URLs, follows redirects and sends only the given User-Agent.
    *
    * @param userAgent the User-Agent header value; use a generic client name
    */
@@ -32,26 +32,26 @@ public interface HttpFetcher {
     Objects.requireNonNull(userAgent, "userAgent");
     return url -> {
       if (!url.startsWith("https://")) throw new IOException("Refusing non-HTTPS URL " + url);
+      HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
       try {
-        HttpClient client =
-            HttpClient.newBuilder()
-                .connectTimeout(Duration.ofSeconds(20))
-                .followRedirects(HttpClient.Redirect.NORMAL)
-                .build();
-        HttpRequest request =
-            HttpRequest.newBuilder(URI.create(url))
-                .timeout(Duration.ofSeconds(60))
-                .header("User-Agent", userAgent)
-                .GET()
-                .build();
-        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() != 200) {
-          throw new IOException("HTTP " + response.statusCode() + " from " + url);
+        connection.setConnectTimeout(20_000);
+        connection.setReadTimeout(60_000);
+        connection.setInstanceFollowRedirects(true);
+        connection.setRequestProperty("User-Agent", userAgent);
+        connection.setRequestMethod("GET");
+        int status = connection.getResponseCode();
+        if (status != 200) {
+          throw new IOException("HTTP " + status + " from " + url);
         }
-        return response.body();
-      } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-        throw new IOException("Interrupted fetching " + url, e);
+        try (InputStream in = connection.getInputStream()) {
+          ByteArrayOutputStream out = new ByteArrayOutputStream();
+          byte[] buffer = new byte[8192];
+          int n;
+          while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+          return new String(out.toByteArray(), StandardCharsets.UTF_8);
+        }
+      } finally {
+        connection.disconnect();
       }
     };
   }

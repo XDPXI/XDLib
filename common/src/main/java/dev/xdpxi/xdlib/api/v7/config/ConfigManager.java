@@ -9,6 +9,7 @@ import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -30,7 +31,7 @@ public class ConfigManager {
    * <p>Supported field types: boolean, int, long, float, double, String, List
    */
   public static <T extends ConfigData> T load(Class<T> clazz) throws IOException {
-    return load(clazz, Path.of(CONFIG_DIR));
+    return load(clazz, Paths.get(CONFIG_DIR));
   }
 
   /** Like {@link #load(Class)}, but reads from and writes to the given directory. */
@@ -81,7 +82,7 @@ public class ConfigManager {
    * atomically. For YAML, comments from @Comment are written as # lines above each field.
    */
   public static <T extends ConfigData> void save(T config) throws IOException {
-    save(config, Path.of(CONFIG_DIR));
+    save(config, Paths.get(CONFIG_DIR));
   }
 
   /** Like {@link #save(ConfigData)}, but writes to the given directory. */
@@ -97,7 +98,7 @@ public class ConfigManager {
             : renderYaml(config, clazz);
 
     File tempFile = new File(configFile.getParent(), configFile.getName() + ".tmp");
-    try (FileWriter writer = new FileWriter(tempFile, StandardCharsets.UTF_8)) {
+    try (java.io.Writer writer = new OutputStreamWriter(new FileOutputStream(tempFile), StandardCharsets.UTF_8)) {
       writer.write(text);
     } catch (IOException e) {
       if (tempFile.exists()) tempFile.delete();
@@ -132,9 +133,9 @@ public class ConfigManager {
 
   private static Map<String, Object> readData(File file, ConfigFormat format) throws IOException {
     if (format == ConfigFormat.JSON) {
-      String text = Files.readString(file.toPath(), StandardCharsets.UTF_8);
+      String text = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
       try {
-        return text.isBlank() ? null : Json.parseObject(text);
+        return text.trim().isEmpty() ? null : Json.parseObject(text);
       } catch (IllegalArgumentException e) {
         throw new IOException("Invalid JSON: " + e.getMessage(), e);
       }
@@ -184,37 +185,38 @@ public class ConfigManager {
       throws IllegalAccessException {
     Class<?> type = field.getType();
     if (type == boolean.class || type == Boolean.class) {
-      field.set(instance, raw instanceof Boolean b ? b : Boolean.parseBoolean(String.valueOf(raw)));
+      field.set(instance, raw instanceof Boolean ? (Boolean) raw : Boolean.parseBoolean(String.valueOf(raw)));
     } else if (type == int.class || type == Integer.class) {
       field.set(
-          instance, raw instanceof Number n ? n.intValue() : Integer.parseInt(String.valueOf(raw)));
+          instance, raw instanceof Number ? ((Number) raw).intValue() : Integer.parseInt(String.valueOf(raw)));
     } else if (type == long.class || type == Long.class) {
       field.set(
-          instance, raw instanceof Number n ? n.longValue() : Long.parseLong(String.valueOf(raw)));
+          instance, raw instanceof Number ? ((Number) raw).longValue() : Long.parseLong(String.valueOf(raw)));
     } else if (type == float.class || type == Float.class) {
       field.set(
           instance,
-          raw instanceof Number n ? n.floatValue() : Float.parseFloat(String.valueOf(raw)));
+          raw instanceof Number ? ((Number) raw).floatValue() : Float.parseFloat(String.valueOf(raw)));
     } else if (type == double.class || type == Double.class) {
       field.set(
           instance,
-          raw instanceof Number n ? n.doubleValue() : Double.parseDouble(String.valueOf(raw)));
+          raw instanceof Number ? ((Number) raw).doubleValue() : Double.parseDouble(String.valueOf(raw)));
     } else if (type == String.class) {
       field.set(instance, String.valueOf(raw));
-    } else if (List.class.isAssignableFrom(type) && raw instanceof List<?> list) {
-      field.set(instance, new ArrayList<>(list));
+    } else if (List.class.isAssignableFrom(type) && raw instanceof List<?>) {
+      field.set(instance, new ArrayList<>((List<?>) raw));
     }
   }
 
   private static String serializeValue(Object value) {
     if (value == null) return "null";
-    if (value instanceof String s) return serializeString(s);
+    if (value instanceof String) return serializeString((String) value);
     if (value instanceof Boolean || value instanceof Number) return String.valueOf(value);
-    if (value instanceof List<?> list) {
+    if (value instanceof List<?>) {
+      List<?> list = (List<?>) value;
       if (list.isEmpty()) return "[]";
       StringBuilder sb = new StringBuilder();
       for (Object item : list) {
-        sb.append("\n  - ").append(item instanceof String s ? serializeString(s) : item);
+        sb.append("\n  - ").append(item instanceof String ? serializeString((String) item) : item);
       }
       return sb.toString();
     }

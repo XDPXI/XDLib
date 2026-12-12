@@ -46,7 +46,7 @@ public final class FlatJsonConfig {
       return empty();
     }
     try {
-      return parse(Files.readString(file, StandardCharsets.UTF_8));
+      return parse(new String(Files.readAllBytes(file), StandardCharsets.UTF_8));
     } catch (IOException | RuntimeException e) {
       LOG.warn("Could not read {}. Default settings are used.", file, e);
       return empty();
@@ -78,10 +78,16 @@ public final class FlatJsonConfig {
       }
       char n = s.charAt(++i);
       switch (n) {
-        case 'n' -> out.append('\n');
-        case 't' -> out.append('\t');
-        case 'r' -> out.append('\r');
-        case 'u' -> {
+        case 'n':
+          out.append('\n');
+          break;
+        case 't':
+          out.append('\t');
+          break;
+        case 'r':
+          out.append('\r');
+          break;
+        case 'u':
           if (i + 4 < s.length()) {
             try {
               out.append((char) Integer.parseInt(s.substring(i + 1, i + 5), 16));
@@ -92,8 +98,9 @@ public final class FlatJsonConfig {
             }
           }
           out.append("\\u");
-        }
-        default -> out.append(n); // \" \\ \/ and unknown escapes
+          break;
+        default:
+          out.append(n); // \" \\ \/ and unknown escapes
       }
     }
     return out.toString();
@@ -111,7 +118,7 @@ public final class FlatJsonConfig {
   /** Like {@link #getString} but a blank value also gives the default. */
   public String getNonBlankString(String key, String def) {
     String v = values.get(key);
-    return v == null || v.isBlank() ? def : v;
+    return v == null || v.trim().isEmpty() ? def : v;
   }
 
   public boolean getBoolean(String key, boolean def) {

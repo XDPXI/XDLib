@@ -2,10 +2,13 @@ package dev.xdpxi.xdlib.api.v7.gui.example;
 
 import dev.xdpxi.xdlib.api.v7.gui.Gui;
 import dev.xdpxi.xdlib.api.v7.gui.GuiBackground;
+import dev.xdpxi.xdlib.api.v7.gui.GuiButton;
 import dev.xdpxi.xdlib.api.v7.gui.GuiColor;
 import dev.xdpxi.xdlib.api.v7.gui.GuiContainer;
+import dev.xdpxi.xdlib.api.v7.gui.GuiCustom;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiId;
+import dev.xdpxi.xdlib.api.v7.gui.GuiItem;
 import dev.xdpxi.xdlib.api.v7.gui.GuiLabel;
 import dev.xdpxi.xdlib.api.v7.gui.GuiScreen;
 import dev.xdpxi.xdlib.api.v7.gui.GuiScrollPanel;
@@ -41,13 +44,13 @@ public final class GuiExamples {
             .onSubmit(text -> status.setText(GuiText.literal("Submitted: " + text)))
             .build();
 
-    var hello =
+    GuiButton hello =
         Gui.button().id("hello").text("Say hello").size(150, 20)
             .tooltip(GuiText.literal("A native button with a native tooltip"))
             .onClick(b -> status.setText(GuiText.literal("Hello " + name.text() + "!")))
             .build();
 
-    var close = Gui.button().id("close").text(GuiText.translatable("gui.done")).size(150, 20).onClick(b -> screen.close()).build();
+    GuiButton close = Gui.button().id("close").text(GuiText.translatable("gui.done")).size(150, 20).onClick(b -> screen.close()).build();
 
     GuiScrollPanel list = Gui.scrollPanel().id("list").size(150, 60).background(0x80000000).border(GuiColor.GRAY).build();
     for (int i = 0; i < 8; i++) {
@@ -56,9 +59,9 @@ public final class GuiExamples {
           .onClick(b -> status.setText(GuiText.literal("Picked entry " + n))).build());
     }
 
-    var diamond = Gui.item().item("minecraft:diamond").scale(2f).build();
+    GuiItem diamond = Gui.item().item("minecraft:diamond").scale(2f).build();
 
-    var custom =
+    GuiCustom custom =
         Gui.custom().size(150, 14)
             .onRender((self, r, mx, my, pt) -> {
               r.box(self.absX(), self.absY(), self.width(), self.height(), 0xFF202020, GuiColor.GRAY);

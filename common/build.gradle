@@ -16,3 +16,8 @@ dependencies {
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
 }
+
+// Forge 1.7.10, 1.12.2 and 1.16.5 run on Java 8, so common must stay Java 8 compatible.
+tasks.named("compileJava") {
+    options.release = 8
+}

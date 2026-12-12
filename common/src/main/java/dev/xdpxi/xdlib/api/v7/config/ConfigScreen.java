@@ -108,9 +108,10 @@ public final class ConfigScreen {
   /** The class of the list items, from the generic type of the field. */
   private static Class<?> itemType(Field field) {
     Type generic = field.getGenericType();
-    if (generic instanceof ParameterizedType p && p.getActualTypeArguments().length == 1) {
-      Type arg = p.getActualTypeArguments()[0];
-      if (arg instanceof Class<?> c) return c;
+    if (generic instanceof ParameterizedType
+        && ((ParameterizedType) generic).getActualTypeArguments().length == 1) {
+      Type arg = ((ParameterizedType) generic).getActualTypeArguments()[0];
+      if (arg instanceof Class<?>) return (Class<?>) arg;
     }
     return String.class;
   }
@@ -133,7 +134,8 @@ public final class ConfigScreen {
 
   private static String format(Object value) {
     if (value == null) return "";
-    if (value instanceof List<?> list) {
+    if (value instanceof List<?>) {
+      List<?> list = (List<?>) value;
       StringBuilder sb = new StringBuilder();
       for (Object item : list) {
         if (sb.length() > 0) sb.append(", ");

@@ -6,10 +6,21 @@ import java.util.Objects;
  * Namespaced resource id such as {@code minecraft:textures/gui/container/inventory.png}. A backend
  * converts it to the native id class ({@code ResourceLocation}, {@code Identifier}).
  */
-public record GuiId(String namespace, String path) {
-  public GuiId {
-    Objects.requireNonNull(namespace, "namespace");
-    Objects.requireNonNull(path, "path");
+public final class GuiId {
+  private final String namespace;
+  private final String path;
+
+  public GuiId(String namespace, String path) {
+    this.namespace = Objects.requireNonNull(namespace, "namespace");
+    this.path = Objects.requireNonNull(path, "path");
+  }
+
+  public String namespace() {
+    return namespace;
+  }
+
+  public String path() {
+    return path;
   }
 
   /** Parses {@code namespace:path}. A string without a colon uses the {@code minecraft} namespace. */
@@ -20,6 +31,19 @@ public record GuiId(String namespace, String path) {
 
   public static GuiId of(String namespace, String path) {
     return new GuiId(namespace, path);
+  }
+
+  @Override
+  public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof GuiId)) return false;
+    GuiId other = (GuiId) o;
+    return namespace.equals(other.namespace) && path.equals(other.path);
+  }
+
+  @Override
+  public int hashCode() {
+    return Objects.hash(namespace, path);
   }
 
   @Override

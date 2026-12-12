@@ -6,6 +6,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -23,7 +24,29 @@ public final class Processes {
    * @param output stdout and stderr lines, in arrival order
    * @param timedOut true when the process was killed after the timeout
    */
-  public record Result(int exitCode, List<String> output, boolean timedOut) {
+  public static final class Result {
+    private final int exitCode;
+    private final List<String> output;
+    private final boolean timedOut;
+
+    public Result(int exitCode, List<String> output, boolean timedOut) {
+      this.exitCode = exitCode;
+      this.output = output;
+      this.timedOut = timedOut;
+    }
+
+    public int exitCode() {
+      return exitCode;
+    }
+
+    public List<String> output() {
+      return output;
+    }
+
+    public boolean timedOut() {
+      return timedOut;
+    }
+
     /** Returns true when the command finished in time with exit code 0. */
     public boolean success() {
       return !timedOut && exitCode == 0;
@@ -48,7 +71,7 @@ public final class Processes {
     builder.redirectErrorStream(true);
     if (workDir != null) builder.directory(workDir.toFile());
     String javaHome = builder.environment().get("JAVA_HOME");
-    if (javaHome == null || !Files.isDirectory(Path.of(javaHome))) {
+    if (javaHome == null || !Files.isDirectory(Paths.get(javaHome))) {
       builder.environment().put("JAVA_HOME", System.getProperty("java.home"));
     }
     Process process = builder.start();
@@ -89,7 +112,7 @@ public final class Processes {
       throws IOException, InterruptedException {
     List<String> command = new ArrayList<>();
     command.add(
-        Path.of(System.getProperty("java.home"), "bin", isWindows() ? "java.exe" : "java")
+        Paths.get(System.getProperty("java.home"), "bin", isWindows() ? "java.exe" : "java")
             .toString());
     command.addAll(javaArgs);
     return run(command, workDir, timeoutSeconds, null);
@@ -103,7 +126,7 @@ public final class Processes {
     List<String> command = new ArrayList<>();
     command.add(
         projectDir.resolve(isWindows() ? "gradlew.bat" : "gradlew").toAbsolutePath().toString());
-    command.addAll(List.of(args));
+    command.addAll(java.util.Arrays.asList(args));
     command.add("--no-daemon");
     command.add("--console=plain");
     return command;

@@ -33,7 +33,7 @@ public final class JarFiles {
     ZipEntry entry = zip.getEntry(name);
     if (entry == null) return Optional.empty();
     try (InputStream in = zip.getInputStream(entry)) {
-      return Optional.of(in.readAllBytes());
+      return Optional.of(readAll(in));
     }
   }
 
@@ -86,7 +86,7 @@ public final class JarFiles {
       if (!isClassEntry(entry)) continue;
       byte[] bytes;
       try (InputStream in = zip.getInputStream(entry)) {
-        bytes = in.readAllBytes();
+        bytes = readAll(in);
       }
       String name = entry.getName();
       consumer.accept(name.substring(0, name.length() - ".class".length()), bytes);
@@ -136,5 +136,14 @@ public final class JarFiles {
     public void close() throws IOException {
       zip.close();
     }
+  }
+
+  /** Reads a stream to its end. Java 8 has no {@code InputStream.readAllBytes}. */
+  private static byte[] readAll(InputStream in) throws IOException {
+    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+    byte[] buffer = new byte[8192];
+    int n;
+    while ((n = in.read(buffer)) != -1) out.write(buffer, 0, n);
+    return out.toByteArray();
   }
 }

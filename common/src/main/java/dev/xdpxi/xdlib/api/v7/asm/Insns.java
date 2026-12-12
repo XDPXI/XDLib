@@ -38,18 +38,25 @@ public final class Insns {
 
   /** Finds the first load or store of a local variable slot. */
   public static AbstractInsnNode findVar(MethodNode method, int slot) {
-    return find(method, i -> i instanceof VarInsnNode v && v.var == slot);
+    return find(method, i -> i instanceof VarInsnNode && ((VarInsnNode) i).var == slot);
   }
 
   /** Finds the first store ({@code ASTORE}) of a local variable slot. */
   public static AbstractInsnNode findAStore(MethodNode method, int slot) {
-    return find(method, i -> i instanceof VarInsnNode v && v.getOpcode() == Opcodes.ASTORE && v.var == slot);
+    return find(method, i -> i instanceof VarInsnNode
+                && i.getOpcode() == Opcodes.ASTORE
+                && ((VarInsnNode) i).var == slot);
   }
 
   /** Finds the first call to {@code owner.name}, whatever the descriptor. */
   public static MethodInsnNode findCall(MethodNode method, String owner, String name) {
     return (MethodInsnNode)
-        find(method, i -> i instanceof MethodInsnNode m && owner.equals(m.owner) && name.equals(m.name));
+        find(
+            method,
+            i ->
+                i instanceof MethodInsnNode
+                    && owner.equals(((MethodInsnNode) i).owner)
+                    && name.equals(((MethodInsnNode) i).name));
   }
 
   /** Returns every {@code RETURN} (void return) instruction in the method. */
