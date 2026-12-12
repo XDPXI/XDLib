@@ -68,6 +68,6 @@ final class MojTextField extends MojWidget implements NativeTextField {
 
   @Override
   public void setCursorToEnd() {
-    box.moveCursorToEnd(false);
+    MojCompat.cursorToEnd(box);
   }
 }

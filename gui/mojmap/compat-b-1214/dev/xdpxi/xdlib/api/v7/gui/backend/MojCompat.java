@@ -106,4 +106,12 @@ final class MojCompat {
   static void endLayer(GuiGraphics g) {
     g.pose().popPose();
   }
+
+  static boolean debugOpen() {
+    return Minecraft.getInstance().getDebugOverlay().showDebugScreen();
+  }
+
+  static void cursorToEnd(net.minecraft.client.gui.components.EditBox box) {
+    box.moveCursorToEnd(false);
+  }
 }

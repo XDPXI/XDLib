@@ -158,3 +158,9 @@
 /neoforge/common/build
 /neoforge/common/.gradle
 /neoforge/common/bin
+
+# Forge modules
+/forge/*/build
+/forge/*/bin
+/forge/*/.gradle
+/forge/*/run

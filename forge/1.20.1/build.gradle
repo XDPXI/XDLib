@@ -1,0 +1,29 @@
+plugins {
+    id "net.neoforged.moddev.legacyforge" version "2.0.147"
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+}
+
+dependencies {
+    implementation project(":common")
+}
+
+legacyForge {
+    version = "1.20.1-47.4.0"
+    validateAccessTransformers = true
+
+    mods {
+        xdlib {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+// XDLib GUI API backend (Mojang names, GuiGraphics era)
+sourceSets.main.java.srcDirs(
+        "$rootDir/gui/mojmap/core",
+        "$rootDir/gui/mojmap/screen-1201",
+        "$rootDir/gui/mojmap/compat-1201",
+        "$rootDir/gui/hooks/forge-a-120")

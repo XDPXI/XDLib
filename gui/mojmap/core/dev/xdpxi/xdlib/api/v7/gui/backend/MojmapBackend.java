@@ -139,7 +139,7 @@ public final class MojmapBackend implements GuiBackend {
 
   @Override
   public boolean isDebugOverlayOpen() {
-    return Minecraft.getInstance().getDebugOverlay().showDebugScreen();
+    return MojCompat.debugOpen();
   }
 
   @Override
