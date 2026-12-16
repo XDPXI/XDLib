@@ -31,6 +31,7 @@ dependencies {
 
 loom {
     splitEnvironmentSourceSets()
+    accessWidenerPath = file("src/main/resources/xdlib.accesswidener")
 }
 
 // XDLib GUI API backend (Yarn names, MatrixStack era). Client only.

@@ -1,0 +1,6 @@
+accessWidener v2 named
+# XDLib Dimensions API: add a live ServerWorld to the running server.
+accessible field net/minecraft/server/MinecraftServer worlds Ljava/util/Map;
+accessible field net/minecraft/server/MinecraftServer session Lnet/minecraft/world/level/storage/LevelStorage$Session;
+# The dimension type of a new dimension goes into the server's registry (unfreeze, add, freeze again).
+accessible field net/minecraft/util/registry/SimpleRegistry frozen Z

@@ -60,3 +60,8 @@ shadowJar {
 reobfJar {
     inputJar.set(tasks.named("shadowJar").flatMap { it.archiveFile })
 }
+
+// The plain jar is disabled (shadowJar replaces it), so dev runs would find no mod. Put the classes on the run classpath.
+tasks.matching { it.name == "runServer" || it.name == "runClient" }.configureEach {
+    classpath += sourceSets.main.output
+}

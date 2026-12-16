@@ -6,6 +6,8 @@ import dev.xdpxi.xdlib.api.v7.Register;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
+import net.minecraftforge.fml.common.event.FMLServerStoppedEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
 @Mod(
@@ -14,10 +16,14 @@ import net.minecraftforge.fml.relauncher.Side;
     version = Constants.VERSION + "-forge-1.12.2",
     acceptedMinecraftVersions = "[1.12.2]")
 public class Main {
+  private static final dev.xdpxi.xdlib.dimension.ForgeDimensionBackend DIMENSIONS =
+      new dev.xdpxi.xdlib.dimension.ForgeDimensionBackend();
 
   @Mod.EventHandler
   public void preInit(FMLPreInitializationEvent event) {
     log.info("[XDLib] - Initializing...");
+
+    dev.xdpxi.xdlib.api.v7.dimension.Dimensions.setBackend(DIMENSIONS);
 
     Common.init();
 
@@ -30,6 +36,16 @@ public class Main {
     }
 
     log.info("[XDLib] - Initialized successfully!");
+  }
+
+  @Mod.EventHandler
+  public void serverStarting(FMLServerStartingEvent event) {
+    DIMENSIONS.onServerStarting(event.getServer());
+  }
+
+  @Mod.EventHandler
+  public void serverStopped(FMLServerStoppedEvent event) {
+    DIMENSIONS.onServerStopped();
   }
 
   @Mod.EventHandler

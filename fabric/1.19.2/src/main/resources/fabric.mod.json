@@ -15,6 +15,7 @@
   "license": "XDs-Open-MC-License-v4",
   "icon": "assets/xdlib/icon.png",
   "environment": "*",
+  "accessWidener": "xdlib.accesswidener",
   "entrypoints": {
     "main": [
       "dev.xdpxi.xdlib.Main"

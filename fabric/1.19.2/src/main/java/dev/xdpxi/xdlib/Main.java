@@ -10,6 +10,10 @@ public class Main implements ModInitializer {
   public void onInitialize() {
     log.info("[XDLib] - Initializing...");
 
+    dev.xdpxi.xdlib.dimension.FabricDimensionBackend dims = new dev.xdpxi.xdlib.dimension.FabricDimensionBackend();
+    dims.hook();
+    dev.xdpxi.xdlib.api.v7.dimension.Dimensions.setBackend(dims);
+
     Common.init();
 
     log.info("[XDLib] - Testing register API (v7)...");
