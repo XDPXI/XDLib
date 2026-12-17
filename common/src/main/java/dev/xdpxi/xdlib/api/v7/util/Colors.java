@@ -52,4 +52,21 @@ public final class Colors {
   public static String toHex(int rgb) {
     return String.format("#%06X", rgb & 0xFFFFFF);
   }
+
+  /**
+   * Moves each colour channel of a pixel toward white. Works on ARGB and ABGR alike: the top byte
+   * (alpha) is kept and the three colour bytes are treated the same.
+   *
+   * @param percent how far to move, 0 (no change) to 100 (white). Values outside are clamped.
+   */
+  public static int towardWhite(int pixel, int percent) {
+    int p = Math.max(0, Math.min(100, percent));
+    int out = pixel & 0xFF000000;
+    for (int shift = 0; shift <= 16; shift += 8) {
+      int c = (pixel >>> shift) & 0xFF;
+      c += (255 - c) * p / 100;
+      out |= c << shift;
+    }
+    return out;
+  }
 }
