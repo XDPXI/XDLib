@@ -55,9 +55,19 @@ $forge116 = Join-Path $rootDir "forge/1.16.5"
 $java17 = $env:JAVA17_HOME
 if (-not $java17)
 {
-    $java17 = Get-ChildItem "C:\Program Files\Eclipse Adoptium", "C:\Program Files\Java", "$env:USERPROFILE\.jdks" -Directory -ErrorAction SilentlyContinue |
-            Where-Object { $_.Name -match '^(jdk-?17|temurin-17|openjdk-17)' } |
-            Select-Object -First 1 -ExpandProperty FullName
+    # CI runners (Linux/macOS) set JAVA_HOME_17_X64; Windows uses the folder search below.
+    $java17 = $env:JAVA_HOME_17_X64
+    if (-not $java17 -and $env:USERPROFILE)
+    {
+        $jdkRoots = @("C:\Program Files\Eclipse Adoptium", "C:\Program Files\Java", "$env:USERPROFILE\.jdks") |
+                Where-Object { Test-Path -LiteralPath $_ -PathType Container }
+        if ($jdkRoots)
+        {
+            $java17 = Get-ChildItem -LiteralPath $jdkRoots -ErrorAction SilentlyContinue |
+                    Where-Object { $_.PSIsContainer -and $_.Name -match '^(jdk-?17|temurin-17|openjdk-17)' } |
+                    Select-Object -First 1 -ExpandProperty FullName
+        }
+    }
 }
 if ($java17)
 {
