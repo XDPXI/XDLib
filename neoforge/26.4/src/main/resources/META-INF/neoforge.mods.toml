@@ -17,7 +17,7 @@ displayURL = "https://xdpxi.vercel.app/xdlib"
 [[dependencies.xdlib]]
 modId = "minecraft"
 mandatory = true
-versionRange = "[26.4]"
+versionRange = "[26.4,26.4.1]"
 ordering = "NONE"
 side = "BOTH"
 
