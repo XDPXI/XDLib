@@ -4,16 +4,21 @@ $group = "dev.xdpxi"
 $mavenRepoUrl = "https://maven.xdpxi.net/releases"
 $modrinthProjectId = "yDe2kPBC"
 $modrinthApiUrl = "https://api.modrinth.com/v2"
+$curseforgeProjectId = "1893302"
+$curseforgeProjectSlug = "xdlib"
+$curseforgeApiUrl = "https://minecraft.curseforge.com/api"
 $buildLibsDir = Join-Path (Get-Location) "build/libs"
 
 # Publishing flags
 $publishToMaven = $true
 $publishToModrinth = $true
+$publishToCurseforge = $true
 
 # Credentials (use environment variables for security)
 $mavenUsername = $env:MAVEN_USERNAME
 $mavenPassword = $env:MAVEN_PASSWORD
 $modrinthToken = $env:MODRINTH_TOKEN
+$curseforgeToken = $env:CURSEFORGE_TOKEN
 
 if (-not $mavenUsername -or -not $mavenPassword)
 {
@@ -264,6 +269,7 @@ function Get-VersionMapping
                 project_id = "P7dR8mSH"
                 file_name = $null
                 dependency_type = "embedded"
+                slug = "fabric-api"
             }
 
             $mapping[$displayName] = @{
@@ -330,6 +336,147 @@ function Get-VersionMapping
     }
 
     return $sortedMapping
+}
+
+# CurseForge uses different loader names than Modrinth
+$curseforgeLoaderNames = @{
+    "bungeecord" = "BungeeCord"
+    "waterfall"  = "Waterfall"
+    "velocity"   = "Velocity"
+    "bukkit"     = "Bukkit"
+    "spigot"     = "Spigot"
+    "paper"      = "Paper"
+    "purpur"     = "Purpur"
+    "folia"      = "Folia"
+    "forge"      = "Forge"
+    "neoforge"   = "NeoForge"
+    "fabric"     = "Fabric"
+    "quilt"      = "Quilt"
+}
+
+# These loaders run on a server only, so CurseForge must not list them as client files
+$curseforgeServerOnlyLoaders = @(
+    "bungeecord", "waterfall", "velocity", "bukkit", "spigot", "paper", "purpur", "folia"
+)
+
+# Modrinth dependency types mapped to CurseForge relation types
+$curseforgeRelationTypes = @{
+    "embedded"     = "embeddedLibrary"
+    "required"     = "requiredDependency"
+    "optional"     = "optionalDependency"
+    "incompatible" = "incompatible"
+    "tool"         = "tool"
+}
+
+# Convert the Modrinth loader list to the CurseForge loader names
+function Get-CurseforgeLoaderNames
+{
+    param([string[]]$loaders)
+
+    $names = @()
+    foreach ($loader in $loaders)
+    {
+        if ($curseforgeLoaderNames.ContainsKey($loader))
+        {
+            $names += $curseforgeLoaderNames[$loader]
+        }
+    }
+    return $names
+}
+
+# Convert the Modrinth dependency list to CurseForge project relations
+function Get-CurseforgeRelations
+{
+    param([object[]]$dependencies)
+
+    $relations = @()
+    foreach ($dep in $dependencies)
+    {
+        if (-not $dep.slug)
+        {
+            continue
+        }
+
+        $relationType = $curseforgeRelationTypes[$dep.dependency_type]
+        if (-not $relationType)
+        {
+            $relationType = "embeddedLibrary"
+        }
+
+        $relations += @{
+            slug = $dep.slug
+            type = $relationType
+        }
+    }
+    return $relations
+}
+
+# Read the CurseForge game version list and map each version name to its id
+function Get-CurseforgeGameVersionMap
+{
+    try
+    {
+        $versions = @(Invoke-RestMethod -Uri "$curseforgeApiUrl/game/versions" -Headers @{ "X-Api-Token" = $curseforgeToken } -ErrorAction Stop)
+        $map = @{ }
+        foreach ($v in $versions)
+        {
+            if ($v.name -and -not $map.ContainsKey($v.name))
+            {
+                $map[$v.name] = $v.id
+            }
+        }
+        return $map
+    }
+    catch
+    {
+        Write-Warning "Could not read the CurseForge game version list: $( $_.Exception.Message ). Sending game version names instead of ids."
+        return $null
+    }
+}
+
+function Write-CurseforgeText
+{
+    param([System.IO.MemoryStream]$stream, [string]$text)
+
+    $bytes = [System.Text.Encoding]::UTF8.GetBytes($text)
+    $stream.Write($bytes, 0, $bytes.Length)
+}
+
+# POST one JAR to the CurseForge upload endpoint as a multipart form
+function Send-CurseforgeFile
+{
+    param([string]$projectId, [string]$filePath, [hashtable]$metadata)
+
+    $jarName = Split-Path $filePath -Leaf
+    $boundary = [guid]::NewGuid().ToString()
+    $memoryStream = [System.IO.MemoryStream]::new()
+    $metadataJson = $metadata | ConvertTo-Json -Depth 8 -Compress
+
+    Write-CurseforgeText $memoryStream "--$boundary`r`n"
+    Write-CurseforgeText $memoryStream "Content-Disposition: form-data; name=`"metadata`"`r`n`r`n"
+    Write-CurseforgeText $memoryStream $metadataJson
+    Write-CurseforgeText $memoryStream "`r`n"
+
+    Write-CurseforgeText $memoryStream "--$boundary`r`n"
+    Write-CurseforgeText $memoryStream "Content-Disposition: form-data; name=`"file`"; filename=`"$jarName`"`r`n"
+    Write-CurseforgeText $memoryStream "Content-Type: application/java-archive`r`n`r`n"
+
+    $fileBytes = [System.IO.File]::ReadAllBytes($filePath)
+    $memoryStream.Write($fileBytes, 0, $fileBytes.Length)
+
+    Write-CurseforgeText $memoryStream "`r`n--$boundary--`r`n"
+
+    $bodyBytes = $memoryStream.ToArray()
+    $memoryStream.Close()
+
+    $uploadUrl = "$curseforgeApiUrl/projects/$projectId/upload-file"
+
+    return Invoke-WebRequest -Uri $uploadUrl `
+        -Method Post `
+        -Headers @{ "X-Api-Token" = $curseforgeToken } `
+        -ContentType "multipart/form-data; boundary=$boundary" `
+        -Body $bodyBytes `
+        -ErrorAction Stop
 }
 
 # Run build
@@ -553,6 +700,14 @@ else
     Write-Host "`nSkipping Maven publishing" -ForegroundColor Yellow
 }
 
+# Release notes shared by Modrinth and CurseForge
+$changelog = @(
+    "Automated release"
+) -join "`n"
+
+# One mapping drives both mod sites, so both publish in the same order
+$versionMapping = Get-VersionMapping -jars $jars
+
 # Publish to Modrinth
 if ($publishToModrinth)
 {
@@ -568,13 +723,6 @@ if ($publishToModrinth)
     {
         $modrinthSuccessCount = 0
         $modrinthFailCount = 0
-
-        $versionMapping = Get-VersionMapping -jars $jars
-
-        # Modrinth changelog
-        $changelog = @(
-            "Automated release"
-        ) -join "`n"
 
         foreach ($displayName in $versionMapping.Keys)
         {
@@ -682,6 +830,135 @@ else
     Write-Host "`nSkipping Modrinth publishing" -ForegroundColor Yellow
 }
 
+# Publish to CurseForge
+if ($publishToCurseforge)
+{
+    Write-Host "`nPublishing to CurseForge ($curseforgeProjectSlug)" -ForegroundColor Cyan
+
+    if (-not $curseforgeToken)
+    {
+        Write-Warning "CURSEFORGE_TOKEN environment variable not set. Skipping CurseForge publishing."
+        $curseforgeSuccessCount = 0
+        $curseforgeFailCount = 0
+    }
+    else
+    {
+        $curseforgeSuccessCount = 0
+        $curseforgeFailCount = 0
+
+        # Read the version list once; CurseForge uploads need version ids
+        $curseforgeGameVersionMap = Get-CurseforgeGameVersionMap
+
+        foreach ($displayName in $versionMapping.Keys)
+        {
+            $mapping = $versionMapping[$displayName]
+            $jar = $mapping.jar
+            $loaders = $mapping.loaders
+            $gameVersions = $mapping.gameVersions
+            $dependencies = $mapping.dependencies
+
+            $jarPath = $jar.FullName
+            $jarName = $jar.Name
+
+            Write-Host "Publishing $jarName to CurseForge..."
+
+            try
+            {
+                $curseforgeLoaders = Get-CurseforgeLoaderNames -loaders $loaders
+                $relations = Get-CurseforgeRelations -dependencies $dependencies
+
+                # CurseForge needs the game versions, the loader names and the environment
+                $versionNames = @($gameVersions) + @($curseforgeLoaders)
+                $hasServerLoader = $false
+                foreach ($loader in $loaders)
+                {
+                    if ($curseforgeServerOnlyLoaders -contains $loader)
+                    {
+                        $hasServerLoader = $true
+                    }
+                }
+
+                if ($hasServerLoader)
+                {
+                    $versionNames += "Server"
+                }
+                else
+                {
+                    $versionNames += @("Client", "Server")
+                }
+
+                $metadata = @{
+                    changelog = $changelog
+                    changelogType = "markdown"
+                    displayName = $displayName
+                    releaseType = "release"
+                    isMarkedForManualRelease = $false
+                }
+
+                if ($curseforgeGameVersionMap -and $curseforgeGameVersionMap.Count -gt 0)
+                {
+                    $versionIds = @()
+                    $missingNames = @()
+                    foreach ($name in $versionNames)
+                    {
+                        if ($curseforgeGameVersionMap.ContainsKey($name))
+                        {
+                            $versionIds += $curseforgeGameVersionMap[$name]
+                        }
+                        else
+                        {
+                            $missingNames += $name
+                        }
+                    }
+
+                    if ($missingNames.Count -gt 0)
+                    {
+                        Write-Host "  CurseForge has no game version named: $( $missingNames -join ', ' )" -ForegroundColor Yellow
+                    }
+
+                    $metadata["gameVersions"] = $versionIds
+                }
+                else
+                {
+                    $metadata["gameVersionNames"] = $versionNames
+                }
+
+                if ($relations.Count -gt 0)
+                {
+                    $metadata["relations"] = @{ projects = @($relations) }
+                }
+
+                Send-CurseforgeFile -projectId $curseforgeProjectId -filePath $jarPath -metadata $metadata | Out-Null
+
+                Write-Host "  Published successfully" -ForegroundColor Green
+                $curseforgeSuccessCount++
+            }
+            catch
+            {
+                Write-Host "  Failed to publish: $( $_.Exception.Message )" -ForegroundColor Red
+                try
+                {
+                    $errorResponse = $_.ErrorDetails.Message
+                    if ($errorResponse)
+                    {
+                        Write-Host "    Error: $errorResponse" -ForegroundColor Gray
+                    }
+                }
+                catch
+                {
+                }
+                $curseforgeFailCount++
+            }
+        }
+    }
+}
+else
+{
+    $curseforgeSuccessCount = 0
+    $curseforgeFailCount = 0
+    Write-Host "`nSkipping CurseForge publishing" -ForegroundColor Yellow
+}
+
 Write-Host "`nPublish Summary" -ForegroundColor Cyan
 Write-Host "Maven:"
 Write-Host "  Successful: $mavenSuccessCount"
@@ -689,3 +966,6 @@ Write-Host "  Failed: $mavenFailCount"
 Write-Host "Modrinth:"
 Write-Host "  Successful: $modrinthSuccessCount"
 Write-Host "  Failed: $modrinthFailCount"
+Write-Host "CurseForge:"
+Write-Host "  Successful: $curseforgeSuccessCount"
+Write-Host "  Failed: $curseforgeFailCount"
