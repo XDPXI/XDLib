@@ -8,13 +8,22 @@ Have you ever wanted your own **Minecraft server** but didn't know where to star
 
 ---
 
-![XD's Library](https://cdn.modrinth.com/data/cached_images/20685abca7df4e938a9e7f196cc41a8969da3835.png)
+![XD's Library](https://raw.githubusercontent.com/XDPXI/XDLib/refs/heads/v7/assets/xds-library-banner.png)
+
+<p align="center">
+    <a href="https://modrinth.com/plugin/xdlib" target="_blank">
+      <img src="https://raw.githubusercontent.com/XDPXI/XDLib/refs/heads/v7/assets/modrinth-download.svg" alt="Download on Modrinth"/>
+    </a>
+  <a href="https://www.curseforge.com/minecraft/mc-mods/xdlib" target="_blank">
+    <img src="https://raw.githubusercontent.com/XDPXI/XDLib/refs/heads/v7/assets/curseforge-download.svg" alt="Download on CurseForge"/>
+  </a>
+</p>
 
 A unified modding & plugin library for every Minecraft platform. Write once, deploy everywhere.
 
 XD's Library is the essential toolkit for developers building mods and plugins across Fabric, Forge, NeoForge, Bukkit, Spigot, BungeeCord, and Velocity. Stop duplicating code—use a single API that just works on every platform.
 
-![Why XD's Library?](https://cdn.modrinth.com/data/cached_images/22e8f6749aabc0c1c6fcd2bfbb5cabfb6725c9a9.png)
+![Why XD's Library?](https://raw.githubusercontent.com/XDPXI/XDLib/refs/heads/v7/assets/why-banner.png)
 
 ### 📦 Multi-Platform in One Dependency
 Support Fabric, Forge, NeoForge, Bukkit, Spigot, BungeeCord, and Velocity from a single codebase. No more platform-specific branches. XDLib abstracts loader differences so you can focus on building.
@@ -28,7 +37,7 @@ Window management, config parsing, logging, and more are baked in. Stop reinvent
 ### 🛠️ Production-Ready
 Used in real mods and plugins across communities. Published to Maven and Modrinth with full versioning and support for multiple Minecraft release cycles.
 
-![Get Started](https://cdn.modrinth.com/data/cached_images/d626aff1659f00dc34890fa36886fca499054bb9_0.webp)
+![Get Started](https://raw.githubusercontent.com/XDPXI/XDLib/refs/heads/v7/assets/get-started-banner.png)
 
 ### For Mod/Plugin Developers
 
