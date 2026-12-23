@@ -700,6 +700,22 @@ else
     Write-Host "`nSkipping Maven publishing" -ForegroundColor Yellow
 }
 
+# Publish the Gradle plugin with the same version as the library
+if ($publishToMaven)
+{
+    Write-Host "`nPublishing the Gradle plugin to Maven" -ForegroundColor Cyan
+    ./gradlew -p gradle-plugin publish "-PpluginVersion=$version"
+    if ($LASTEXITCODE -ne 0)
+    {
+        Write-Host "  Failed to publish the Gradle plugin" -ForegroundColor Red
+        $mavenFailCount++
+    }
+    else
+    {
+        $mavenSuccessCount++
+    }
+}
+
 # Release notes shared by Modrinth and CurseForge
 $changelog = @(
     "Automated release"

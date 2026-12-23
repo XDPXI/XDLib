@@ -1,0 +1,2 @@
+// Standalone build. Run it with: ./gradlew -p gradle-plugin build
+rootProject.name = "xdlib-gradle-plugin"

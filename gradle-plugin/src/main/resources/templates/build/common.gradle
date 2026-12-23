@@ -1,0 +1,73 @@
+
+// ---- Shared part: repositories, sources and output ----
+repositories {
+    maven { url = @repository@ }
+    mavenCentral()
+    maven { url = "https://maven.fabricmc.net/" }
+    maven { url = "https://maven.neoforged.net/releases" }
+    maven { url = "https://maven.minecraftforge.net/" }
+    maven { url = "https://maven.terraformersmc.com/releases/" }
+    maven { url = "https://hub.spigotmc.org/nexus/content/repositories/snapshots/" }
+    maven { url = "https://repo.papermc.io/repository/maven-public/" }
+    maven { url = "https://libraries.minecraft.net" }
+}
+
+group = "xdlibmod"
+version = @modVersion@
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(@java@)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+}
+
+// Source layers in rising priority. A class in a later layer replaces the class with the same path.
+def xdLayers = [
+        @layers@
+].collect { new File(it) }
+
+sourceSets.main.java.srcDirs = xdLayers.collect { new File(it, "java") } + [file("generated/java")]
+// Later folders win, so a descriptor in a source layer replaces the generated one.
+sourceSets.main.resources.srcDirs = [file("generated/resources")] + xdLayers.collect { new File(it, "resources") }
+
+def xdWinners = [:]
+xdLayers.each { layer ->
+    def root = new File(layer, "java")
+    if (root.isDirectory()) {
+        root.eachFileRecurse(groovy.io.FileType.FILES) { source ->
+            xdWinners[root.toPath().relativize(source.toPath()).toString().replace('\\', '/')] = source
+        }
+    }
+}
+sourceSets.main.java.exclude { element ->
+    if (element.directory) {
+        return false
+    }
+    def winner = xdWinners[element.relativePath.pathString]
+    winner != null && winner != element.file
+}
+
+tasks.named("processResources") {
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
+// Optional per layer build script, for extra dependencies, mixins or other loader settings.
+xdLayers.each { layer ->
+    def script = new File(layer, "target.gradle")
+    if (script.isFile()) {
+        apply from: script
+    }
+}
+
+tasks.register("xdlibExport") {
+    dependsOn "build"
+    doLast {
+        def jarFile = tasks.named("@jarTask@").get().archiveFile.get().asFile
+        def output = new File(@output@)
+        output.parentFile.mkdirs()
+        java.nio.file.Files.copy(jarFile.toPath(), output.toPath(),
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
+}

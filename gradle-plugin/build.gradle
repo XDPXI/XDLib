@@ -1,0 +1,70 @@
+plugins {
+    id "java-gradle-plugin"
+    id "maven-publish"
+}
+
+def xdlibProps = new Properties()
+file("../gradle.properties").withInputStream { xdlibProps.load(it) }
+
+group = xdlibProps.getProperty("group")
+version = providers.gradleProperty("pluginVersion").getOrElse(xdlibProps.getProperty("version"))
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(17)
+    withSourcesJar()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform("org.junit:junit-bom:6.1.3")
+    testImplementation "org.junit.jupiter:junit-jupiter"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+    testImplementation gradleTestKit()
+}
+
+gradlePlugin {
+    plugins {
+        xdlibMod {
+            id = "dev.xdpxi.xdlib-mod"
+            implementationClass = "dev.xdpxi.xdlib.gradle.XdlibModPlugin"
+            displayName = "XDLib multi-version mod plugin"
+            description = "Builds one XDLib mod for many Minecraft versions and loaders."
+        }
+    }
+}
+
+tasks.named("jar") {
+    manifest {
+        attributes "Implementation-Version": project.version
+    }
+}
+
+// The plugin starts one Gradle build per target. It ships the repository wrapper for that.
+tasks.named("processResources") {
+    from("../gradle/wrapper/gradle-wrapper.jar") {
+        into "wrapper"
+        rename { "gradle-wrapper.jar.bin" }
+    }
+}
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    // Tests compare the target catalog with the module build files of this repository.
+    systemProperty "xdlib.root", file("..").absolutePath
+}
+
+publishing {
+    repositories {
+        maven {
+            name = "xdpxi"
+            url = "https://maven.xdpxi.net/releases"
+            credentials {
+                username = System.getenv("MAVEN_USERNAME")
+                password = System.getenv("MAVEN_PASSWORD")
+            }
+        }
+    }
+}

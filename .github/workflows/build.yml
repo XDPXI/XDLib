@@ -32,6 +32,9 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew ./forge/1.16.5/gradlew
 
+      - name: Test the Gradle plugin
+        run: ./gradlew -p gradle-plugin build
+
       - name: Build
         shell: pwsh
         run: ./build.ps1

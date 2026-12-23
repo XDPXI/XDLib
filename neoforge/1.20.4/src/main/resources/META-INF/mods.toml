@@ -16,14 +16,14 @@ displayURL = "https://xdpxi.vercel.app/xdlib"
 
 [[dependencies.xdlib]]
 modId = "minecraft"
-mandatory = true
+type = "required"
 versionRange = "[1.20.4]"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.xdlib]]
 modId = "neoforge"
-mandatory = true
+type = "required"
 versionRange = "[20.4,)"
 ordering = "NONE"
 side = "BOTH"

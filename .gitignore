@@ -40,3 +40,8 @@
 *.DS_STORE
 .env
 *.exe
+/gradle-plugin/.gradle
+/gradle-plugin/build
+/gradle-plugin/bin
+/gradle-plugin/example/.gradle
+/gradle-plugin/example/build
