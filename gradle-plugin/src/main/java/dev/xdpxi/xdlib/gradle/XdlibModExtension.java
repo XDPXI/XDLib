@@ -1,12 +1,20 @@
 package dev.xdpxi.xdlib.gradle;
 
+import javax.inject.Inject;
 import org.gradle.api.Action;
+import org.gradle.api.model.ObjectFactory;
 import org.gradle.api.provider.ListProperty;
 import org.gradle.api.provider.Property;
 
 /** The {@code xdlibMod} block. */
 public abstract class XdlibModExtension {
-  private final TargetsSpec targets = new TargetsSpec();
+  private final TargetsSpec targets;
+
+  /** Gradle makes the objects, so that Groovy build scripts can use blocks on them. */
+  @Inject
+  public XdlibModExtension(ObjectFactory objects) {
+    targets = objects.newInstance(TargetsSpec.class);
+  }
 
   /** Mod id: lower case letters, digits and underscores. */
   public abstract Property<String> getModId();

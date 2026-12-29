@@ -60,6 +60,30 @@ class PluginTest {
     }
   }
 
+  @Test
+  void groovyTargetBlockConfiguresTheTarget() throws IOException {
+    Files.writeString(project.resolve("settings.gradle"), "rootProject.name = 'MyMod'\n");
+    Files.writeString(
+        project.resolve("build.gradle"),
+        """
+        plugins { id 'dev.xdpxi.xdlib-mod' }
+        xdlibMod {
+            targets {
+                fabric('1.21.1') {
+                    layers('legacy')
+                    mojangMappings()
+                }
+                bukkit { layers('server') }
+            }
+        }
+        """);
+    GradleRunner.create()
+        .withProjectDir(project.toFile())
+        .withPluginClasspath()
+        .withArguments("tasks")
+        .build();
+  }
+
   private static int count(String text, String part) {
     return text.split(java.util.regex.Pattern.quote(part), -1).length - 1;
   }
