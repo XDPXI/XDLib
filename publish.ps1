@@ -416,11 +416,18 @@ function Get-CurseforgeGameVersionMap
 {
     try
     {
-        $versions = @(Invoke-RestMethod -Uri "$curseforgeApiUrl/game/versions" -Headers @{ "X-Api-Token" = $curseforgeToken } -ErrorAction Stop)
+        $headers = @{ "X-Api-Token" = $curseforgeToken }
+        # Assign before use. Invoke-RestMethod returns a JSON array as one object, so @(...) does not unroll it
+        $types = Invoke-RestMethod -Uri "$curseforgeApiUrl/game/version-types" -Headers $headers -ErrorAction Stop
+        $versions = Invoke-RestMethod -Uri "$curseforgeApiUrl/game/versions" -Headers $headers -ErrorAction Stop
+
+        # One name can exist in many version types (for example Bukkit). A mod project accepts only these types
+        $typeIds = @($types | Where-Object { $_.slug -match "^(minecraft-|modloader$|environment$)" } | ForEach-Object { $_.id })
+
         $map = @{ }
         foreach ($v in $versions)
         {
-            if ($v.name -and -not $map.ContainsKey($v.name))
+            if ($v.name -and $typeIds -contains $v.gameVersionTypeID -and -not $map.ContainsKey($v.name))
             {
                 $map[$v.name] = $v.id
             }
