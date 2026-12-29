@@ -340,22 +340,14 @@ function Get-VersionMapping
 
 # CurseForge uses different loader names than Modrinth
 $curseforgeLoaderNames = @{
-    "bungeecord" = "BungeeCord"
-    "waterfall"  = "Waterfall"
-    "velocity"   = "Velocity"
-    "bukkit"     = "Bukkit"
-    "spigot"     = "Spigot"
-    "paper"      = "Paper"
-    "purpur"     = "Purpur"
-    "folia"      = "Folia"
     "forge"      = "Forge"
     "neoforge"   = "NeoForge"
     "fabric"     = "Fabric"
     "quilt"      = "Quilt"
 }
 
-# These loaders run on a server only, so CurseForge must not list them as client files
-$curseforgeServerOnlyLoaders = @(
+# Server plugins and proxy plugins. These JARs do not go to CurseForge
+$curseforgeSkipLoaders = @(
     "bungeecord", "waterfall", "velocity", "bukkit", "spigot", "paper", "purpur", "folia"
 )
 
@@ -883,6 +875,12 @@ if ($publishToCurseforge)
             $jarPath = $jar.FullName
             $jarName = $jar.Name
 
+            if ($loaders | Where-Object { $curseforgeSkipLoaders -contains $_ })
+            {
+                Write-Host "Skipping $jarName for CurseForge (server plugin)"
+                continue
+            }
+
             Write-Host "Publishing $jarName to CurseForge..."
 
             try
@@ -891,24 +889,7 @@ if ($publishToCurseforge)
                 $relations = Get-CurseforgeRelations -dependencies $dependencies
 
                 # CurseForge needs the game versions, the loader names and the environment
-                $versionNames = @($gameVersions) + @($curseforgeLoaders)
-                $hasServerLoader = $false
-                foreach ($loader in $loaders)
-                {
-                    if ($curseforgeServerOnlyLoaders -contains $loader)
-                    {
-                        $hasServerLoader = $true
-                    }
-                }
-
-                if ($hasServerLoader)
-                {
-                    $versionNames += "Server"
-                }
-                else
-                {
-                    $versionNames += @("Client", "Server")
-                }
+                $versionNames = @($gameVersions) + @($curseforgeLoaders) + @("Client", "Server")
 
                 $metadata = @{
                     changelog = $changelog
