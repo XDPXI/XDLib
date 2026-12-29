@@ -26,8 +26,7 @@ public final class FlatJsonConfig {
   private static final Log LOG = Log.create("xdlib");
   // Key, then a quoted string, a number, or a boolean.
   private static final Pattern ENTRY =
-      Pattern.compile(
-          "\"([^\"]+)\"\\s*:\\s*(\"((?:[^\"\\\\]|\\\\.)*)\"|true|false|-?[0-9.]+)");
+      Pattern.compile("\"([^\"]+)\"\\s*:\\s*(\"((?:[^\"\\\\]|\\\\.)*)\"|true|false|-?[0-9.]+)");
 
   private final Map<String, String> values;
 
@@ -40,7 +39,9 @@ public final class FlatJsonConfig {
     return new FlatJsonConfig(Collections.emptyMap());
   }
 
-  /** Reads a file. A missing or unreadable file gives an empty config (an unreadable one is logged). */
+  /**
+   * Reads a file. A missing or unreadable file gives an empty config (an unreadable one is logged).
+   */
   public static FlatJsonConfig read(Path file) {
     if (file == null || !Files.isRegularFile(file)) {
       return empty();
@@ -150,7 +151,10 @@ public final class FlatJsonConfig {
     }
   }
 
-  /** Reads a {@code "#RRGGBB"} / {@code "RRGGBB"} value as a packed colour. Empty if missing or invalid. */
+  /**
+   * Reads a {@code "#RRGGBB"} / {@code "RRGGBB"} value as a packed colour. Empty if missing or
+   * invalid.
+   */
   public OptionalInt getRgb(String key) {
     return Colors.parseRgb(values.get(key));
   }

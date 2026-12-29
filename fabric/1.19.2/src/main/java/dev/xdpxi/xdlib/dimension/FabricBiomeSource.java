@@ -50,8 +50,8 @@ final class FabricBiomeSource extends BiomeSource {
     RegistryKey<Biome> key = RegistryKey.of(Registry.BIOME_KEY, new Identifier(id));
     return biomes
         .getEntry(key)
-        .orElseGet(
-            () -> biomes.entryOf(RegistryKey.of(Registry.BIOME_KEY, new Identifier("minecraft:plains"))));
+        .orElseGet(() ->
+            biomes.entryOf(RegistryKey.of(Registry.BIOME_KEY, new Identifier("minecraft:plains"))));
   }
 
   @Override
@@ -61,7 +61,8 @@ final class FabricBiomeSource extends BiomeSource {
   }
 
   @Override
-  public RegistryEntry<Biome> getBiome(int qx, int qy, int qz, MultiNoiseUtil.MultiNoiseSampler sampler) {
+  public RegistryEntry<Biome> getBiome(
+      int qx, int qy, int qz, MultiNoiseUtil.MultiNoiseSampler sampler) {
     BiomeDef def = world.sampler().biomeAt((qx << 2) + 2, (qz << 2) + 2);
     RegistryEntry<Biome> h = byVisual.get(def.visualBiome);
     return h != null ? h : fallback;

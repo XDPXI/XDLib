@@ -9,19 +9,26 @@ import java.util.List;
  */
 public class SurfaceRule {
   public String block = Blocks.STONE;
+
   /** Lowest world y where the rule applies, or null. */
   public Integer minY;
+
   /** Highest world y where the rule applies, or null. */
   public Integer maxY;
+
   /** Restrict to these biomes (ids), or empty for all. */
   public List<String> biomes = new ArrayList<>();
+
   /** Apply where a noise value lies between {@link #noiseMin} and {@link #noiseMax}. */
   public boolean useNoise = false;
+
   public double noiseFrequency = 0.05;
   public double noiseMin = 0.3;
   public double noiseMax = 1.0;
+
   /** True: apply to the surface block only. False: apply to the whole {@code depth} layer. */
   public boolean surfaceOnly = true;
+
   /** True: apply only underwater (below the sea level). Null: no water condition. */
   public Boolean underwater;
 

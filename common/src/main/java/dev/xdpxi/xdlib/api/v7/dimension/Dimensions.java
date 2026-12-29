@@ -10,8 +10,8 @@ import dev.xdpxi.xdlib.api.v7.dimension.platform.ApplyReport;
 import dev.xdpxi.xdlib.api.v7.dimension.platform.Capabilities;
 import dev.xdpxi.xdlib.api.v7.dimension.platform.DimensionBackend;
 import dev.xdpxi.xdlib.api.v7.dimension.platform.DimensionState;
-import dev.xdpxi.xdlib.api.v7.dimension.platform.UnsupportedBackend;
 import dev.xdpxi.xdlib.api.v7.dimension.platform.PlatformDetector;
+import dev.xdpxi.xdlib.api.v7.dimension.platform.UnsupportedBackend;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -37,8 +37,8 @@ import java.util.Map;
  * Dimensions.register(crystal);
  * }</pre>
  *
- * <p>Register in your mod or plugin initializer. Registration validates the definition, saves a JSON
- * snapshot to {@code config/xdlib/dimensions}, and asks the platform backend to create the
+ * <p>Register in your mod or plugin initializer. Registration validates the definition, saves a
+ * JSON snapshot to {@code config/xdlib/dimensions}, and asks the platform backend to create the
  * dimension. See {@code docs/dimensions/README.md} for what each platform supports.
  */
 public final class Dimensions {
@@ -52,7 +52,10 @@ public final class Dimensions {
 
   // ---- create ----
 
-  /** Starts a dimension. {@code id} is {@code namespace:path}, for example {@code mymod:crystal_world}. */
+  /**
+   * Starts a dimension. {@code id} is {@code namespace:path}, for example {@code
+   * mymod:crystal_world}.
+   */
   public static Dimension.Builder create(String id) {
     return new Dimension.Builder(id);
   }
@@ -75,8 +78,8 @@ public final class Dimensions {
    *
    * <p>The first registration saves a JSON snapshot. On later starts the snapshot protects existing
    * world data: if {@code type.minY}, {@code type.height} or {@code worldGen.seed} differ from the
-   * snapshot, the snapshot values win and an error is logged, because changing them corrupts
-   * chunks that already exist. Pass {@code allowIncompatibleChange = true} to accept the change.
+   * snapshot, the snapshot values win and an error is logged, because changing them corrupts chunks
+   * that already exist. Pass {@code allowIncompatibleChange = true} to accept the change.
    */
   public static Dimension register(Dimension dimension, boolean allowIncompatibleChange) {
     return registerAll(allowIncompatibleChange, dimension).get(0);
@@ -98,7 +101,10 @@ public final class Dimensions {
         Dimension.Report r = DimensionValidator.validate(in);
         if (!r.ok())
           throw new DimensionException(
-              "Invalid dimension '" + (in == null ? null : in.id) + "':\n  - " + String.join("\n  - ", r.errors));
+              "Invalid dimension '"
+                  + (in == null ? null : in.id)
+                  + "':\n  - "
+                  + String.join("\n  - ", r.errors));
         Dimension d = DimensionValidator.normalize(in);
         DimensionId id = d.id();
         Dimension existing = REGISTRY.get(id);
@@ -252,7 +258,9 @@ public final class Dimensions {
     return b != null && b.teleport(player, DimensionId.of(id), x, y, z);
   }
 
-  /** Teleports a player to the spawn area of a dimension. Use {@code minecraft:overworld} to return. */
+  /**
+   * Teleports a player to the spawn area of a dimension. Use {@code minecraft:overworld} to return.
+   */
   public static boolean teleportToSpawn(Object player, String id) {
     DimensionBackend b = backend();
     return b != null && b.teleportToSpawn(player, DimensionId.of(id));
@@ -378,14 +386,18 @@ public final class Dimensions {
     }
   }
 
-  /** The active backend, detecting the mod loader on first use. May be null before a Bukkit plugin starts. */
+  /**
+   * The active backend, detecting the mod loader on first use. May be null before a Bukkit plugin
+   * starts.
+   */
   public static DimensionBackend backend() {
     synchronized (LOCK) {
       if (backend == null) {
         DimensionBackend detected = PlatformDetector.detect();
         if (detected != null) {
           backend = detected;
-          log.info("[Dimensions] Backend: {} ({})", detected.name(), detected.capabilities().note());
+          log.info(
+              "[Dimensions] Backend: {} ({})", detected.name(), detected.capabilities().note());
         }
       }
       return backend;

@@ -31,8 +31,7 @@ public final class TerrainSampler implements Density.Context {
     this.seed = dim.worldGen.seed != null ? dim.worldGen.seed : worldSeed;
     this.terrain = Terrain.of(dim);
     this.fin = terrain.carved;
-    for (NoiseLayer l : terrain.layers)
-      noises.put(l, new LayerNoise(l, layerScale(l), this.seed));
+    for (NoiseLayer l : terrain.layers) noises.put(l, new LayerNoise(l, layerScale(l), this.seed));
     this.biomes = new BiomeSelector(dim.worldGen.biomes, this.seed);
     this.minY = dim.type.minY;
     this.maxY = dim.type.minY + dim.type.height;
@@ -125,10 +124,17 @@ public final class TerrainSampler implements Density.Context {
           double fy = (yy % CELL_Y) / (double) CELL_Y;
           double d =
               lerp3(
-                  fx, fy, fz,
-                  grid[ci][cj][ck], grid[ci + 1][cj][ck], grid[ci][cj + 1][ck],
-                  grid[ci + 1][cj + 1][ck], grid[ci][cj][ck + 1], grid[ci + 1][cj][ck + 1],
-                  grid[ci][cj + 1][ck + 1], grid[ci + 1][cj + 1][ck + 1]);
+                  fx,
+                  fy,
+                  fz,
+                  grid[ci][cj][ck],
+                  grid[ci + 1][cj][ck],
+                  grid[ci][cj + 1][ck],
+                  grid[ci + 1][cj + 1][ck],
+                  grid[ci][cj][ck + 1],
+                  grid[ci + 1][cj][ck + 1],
+                  grid[ci][cj + 1][ck + 1],
+                  grid[ci + 1][cj + 1][ck + 1]);
           solid[yy] = d > 0;
         }
         column(wx, wz, lx, lz, solid, sink);
@@ -137,9 +143,17 @@ public final class TerrainSampler implements Density.Context {
   }
 
   private static double lerp3(
-      double fx, double fy, double fz,
-      double c000, double c100, double c010, double c110,
-      double c001, double c101, double c011, double c111) {
+      double fx,
+      double fy,
+      double fz,
+      double c000,
+      double c100,
+      double c010,
+      double c110,
+      double c001,
+      double c101,
+      double c011,
+      double c111) {
     double x00 = c000 + (c100 - c000) * fx;
     double x10 = c010 + (c110 - c010) * fx;
     double x01 = c001 + (c101 - c001) * fx;

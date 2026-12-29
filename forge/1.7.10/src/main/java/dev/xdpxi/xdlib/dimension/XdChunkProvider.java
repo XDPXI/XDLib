@@ -51,9 +51,13 @@ final class XdChunkProvider implements IChunkProvider {
     if (l != null) return l;
     LegacyBlocks.Entry e = LegacyBlocks.resolve(id, true);
     String key = "minecraft:" + e.name;
-    Block b = Block.blockRegistry.containsKey(key) ? (Block) Block.blockRegistry.getObject(key) : null;
+    Block b =
+        Block.blockRegistry.containsKey(key) ? (Block) Block.blockRegistry.getObject(key) : null;
     if (b == null || (b == Blocks.air && !e.name.equals("air"))) {
-      log.warn("[Dimensions] Block '{}' has no equivalent in Minecraft 1.7.10 ({}). Using stone.", id, nw.dimension().id);
+      log.warn(
+          "[Dimensions] Block '{}' has no equivalent in Minecraft 1.7.10 ({}). Using stone.",
+          id,
+          nw.dimension().id);
       l = new Legacy(Blocks.stone, 0);
     } else {
       l = new Legacy(b, e.meta);
@@ -89,7 +93,8 @@ final class XdChunkProvider implements IChunkProvider {
               }
             });
     byte[] biomes = chunk.getBiomeArray();
-    BiomeGenBase[] list = world.getWorldChunkManager().loadBlockGeneratorData(null, x * 16, z * 16, 16, 16);
+    BiomeGenBase[] list =
+        world.getWorldChunkManager().loadBlockGeneratorData(null, x * 16, z * 16, 16, 16);
     for (int i = 0; i < biomes.length; i++) biomes[i] = (byte) list[i].biomeID;
     chunk.generateSkylightMap();
     return chunk;
@@ -171,7 +176,8 @@ final class XdChunkProvider implements IChunkProvider {
       String name = Block.blockRegistry.getNameForObject(b);
       if (name == null) return "minecraft:air";
       if (!name.startsWith("minecraft:")) return name;
-      return LegacyBlocks.toModern(name.substring("minecraft:".length()), world.getBlockMetadata(x, y, z), true);
+      return LegacyBlocks.toModern(
+          name.substring("minecraft:".length()), world.getBlockMetadata(x, y, z), true);
     }
 
     @Override

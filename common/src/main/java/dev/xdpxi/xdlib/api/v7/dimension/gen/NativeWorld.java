@@ -47,8 +47,8 @@ public final class NativeWorld {
   }
 
   /**
-   * Finds dry land near the origin. Returns {x, y, z} with y the first free block above the
-   * ground, or {0, seaLevel, 0} style fallback when nothing fits.
+   * Finds dry land near the origin. Returns {x, y, z} with y the first free block above the ground,
+   * or {0, seaLevel, 0} style fallback when nothing fits.
    */
   public int[] findSpawn() {
     FluidConfig fc = dimension.worldGen.fluids;

@@ -14,7 +14,8 @@ import org.bukkit.generator.WorldInfo;
 
 /**
  * Chooses the biome from the dimension's climate noise. Bukkit cannot add biomes, so each custom
- * biome shows as its {@code visualBiome}. The custom biome still drives surface blocks and features.
+ * biome shows as its {@code visualBiome}. The custom biome still drives surface blocks and
+ * features.
  */
 final class DimensionBiomeProvider extends BiomeProvider {
   private final SamplerHolder holder;

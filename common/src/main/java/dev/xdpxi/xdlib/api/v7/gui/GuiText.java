@@ -58,7 +58,10 @@ public final class GuiText {
   /** Text for a translation key. Arguments may be strings, numbers or other {@link GuiText}. */
   public static GuiText translatable(String key, Object... args) {
     return new GuiText(
-        Kind.TRANSLATABLE, Objects.requireNonNull(key, "key"), args == null ? new Object[0] : args, null);
+        Kind.TRANSLATABLE,
+        Objects.requireNonNull(key, "key"),
+        args == null ? new Object[0] : args,
+        null);
   }
 
   /**

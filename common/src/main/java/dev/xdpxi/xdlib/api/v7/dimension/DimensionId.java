@@ -55,7 +55,9 @@ public final class DimensionId implements Comparable<DimensionId> {
     return path;
   }
 
-  /** Path with slashes replaced, safe as a single file or folder name, e.g. {@code mymod_crystal}. */
+  /**
+   * Path with slashes replaced, safe as a single file or folder name, e.g. {@code mymod_crystal}.
+   */
   public String fileSafe() {
     return namespace + "_" + path.replace('/', '_');
   }

@@ -3,8 +3,8 @@ package dev.xdpxi.xdlib.api.v7.gui;
 import java.util.List;
 
 /**
- * Drawing surface for one frame. It wraps the native render context of the running version
- * ({@code GuiGraphics}, {@code DrawContext}, {@code GuiGraphicsExtractor}, or {@code PoseStack} on
+ * Drawing surface for one frame. It wraps the native render context of the running version ({@code
+ * GuiGraphics}, {@code DrawContext}, {@code GuiGraphicsExtractor}, or {@code PoseStack} on
  * Minecraft 1.19) and uses Minecraft's own font, textures and render pipelines.
  *
  * <p>Coordinates are GUI pixels (scaled by the GUI scale option), origin top left. Colours are
@@ -95,8 +95,21 @@ public interface GuiRenderer {
       int tintArgb);
 
   /** Draws a whole texture of the given size at 1:1 or stretched. */
-  default void texture(GuiId texture, int x, int y, int width, int height, int textureWidth, int textureHeight) {
-    texture(texture, x, y, width, height, 0, 0, textureWidth, textureHeight, textureWidth, textureHeight, GuiColor.WHITE);
+  default void texture(
+      GuiId texture, int x, int y, int width, int height, int textureWidth, int textureHeight) {
+    texture(
+        texture,
+        x,
+        y,
+        width,
+        height,
+        0,
+        0,
+        textureWidth,
+        textureHeight,
+        textureWidth,
+        textureHeight,
+        GuiColor.WHITE);
   }
 
   /**
@@ -126,8 +139,8 @@ public interface GuiRenderer {
   // ---------------------------------------------------------------- entities
 
   /**
-   * Draws the local player like the inventory screen does: the model turns toward the point
-   * (lookX, lookY).
+   * Draws the local player like the inventory screen does: the model turns toward the point (lookX,
+   * lookY).
    *
    * @param x,y centre of the feet
    * @param size scale, 30 is the inventory size

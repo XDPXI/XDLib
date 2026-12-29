@@ -51,7 +51,9 @@ public final class Register {
    */
   public static void init() {
     try {
-      test_block = registerBlock(material -> new Block(material), Material.ROCK, "test_block", Constants.MOD_ID);
+      test_block =
+          registerBlock(
+              material -> new Block(material), Material.ROCK, "test_block", Constants.MOD_ID);
       log.info("Test block registered");
     } catch (Exception e) {
       log.error("Failed block register", e);
@@ -65,7 +67,8 @@ public final class Register {
     }
 
     try {
-      Map<EntityEquipmentSlot, Integer> defense = new java.util.EnumMap<>(EntityEquipmentSlot.class);
+      Map<EntityEquipmentSlot, Integer> defense =
+          new java.util.EnumMap<>(EntityEquipmentSlot.class);
       defense.put(EntityEquipmentSlot.HEAD, 3);
       defense.put(EntityEquipmentSlot.CHEST, 8);
       defense.put(EntityEquipmentSlot.LEGS, 6);
@@ -185,7 +188,13 @@ public final class Register {
     }
     ItemArmor.ArmorMaterial material =
         EnumHelper.addArmorMaterial(
-            modId + "_" + id, modId + ":" + id, 25, reduction, enchantability, equipSound, toughness);
+            modId + "_" + id,
+            modId + ":" + id,
+            25,
+            reduction,
+            enchantability,
+            equipSound,
+            toughness);
     if (material == null) {
       throw new IllegalStateException("Could not add armor material " + modId + ":" + id);
     }

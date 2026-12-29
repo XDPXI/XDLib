@@ -29,10 +29,8 @@ public class Popup {
             result -> {
               MinecraftClient client = MinecraftClient.getInstance();
               Screen currentScreen = client.currentScreen;
-              client.execute(
-                  () ->
-                      client.setScreen(
-                          new PopupView(Text.empty(), currentScreen, title, description)));
+              client.execute(() ->
+                  client.setScreen(new PopupView(Text.empty(), currentScreen, title, description)));
             },
             MinecraftClient.getInstance());
   }

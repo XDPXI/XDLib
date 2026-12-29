@@ -31,7 +31,8 @@ class GuiTextTest {
   @Test
   void appendBuildsPlainString() {
     assertEquals("ab", GuiText.literal("a").append("b").plain());
-    assertEquals("abc", GuiText.literal("a").append(GuiText.literal("b").bold()).append("c").plain());
+    assertEquals(
+        "abc", GuiText.literal("a").append(GuiText.literal("b").bold()).append("c").plain());
   }
 
   @Test

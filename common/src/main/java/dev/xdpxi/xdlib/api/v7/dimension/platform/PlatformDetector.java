@@ -8,8 +8,8 @@ import java.nio.file.Paths;
 
 /**
  * Finds the running mod loader with reflection, so the common module needs no loader dependency and
- * the same jar logic works on every Fabric, NeoForge and Forge version. Bukkit is not detected here:
- * the plugin registers its own backend.
+ * the same jar logic works on every Fabric, NeoForge and Forge version. Bukkit is not detected
+ * here: the plugin registers its own backend.
  */
 public final class PlatformDetector {
   private PlatformDetector() {}
@@ -63,7 +63,8 @@ public final class PlatformDetector {
 
   private static String fabricMinecraftVersion(Class<?> loaderClass, Object loader) {
     try {
-      Object opt = loaderClass.getMethod("getModContainer", String.class).invoke(loader, "minecraft");
+      Object opt =
+          loaderClass.getMethod("getModContainer", String.class).invoke(loader, "minecraft");
       Object container = opt.getClass().getMethod("get").invoke(opt);
       Object meta = container.getClass().getMethod("getMetadata").invoke(container);
       Object v = meta.getClass().getMethod("getVersion").invoke(meta);
@@ -84,12 +85,15 @@ public final class PlatformDetector {
     Path configDir = enumPath(paths, "CONFIGDIR");
     boolean server = !exists("net.minecraft.client.Minecraft");
     String version = System.getProperty("xdlib.mcversion");
-    if (version == null) version = forgeMinecraftVersion(pathsClass.replace(".FMLPaths", ".FMLLoader"));
+    if (version == null)
+      version = forgeMinecraftVersion(pathsClass.replace(".FMLPaths", ".FMLLoader"));
     if (version == null) version = sharedConstantsVersion();
     if (version == null && exists("net.minecraft.world.World")) {
       // Forge 1.16.5 uses MCP class names and has no data driven dimensions this library can write.
       return new UnsupportedBackend(
-          "forge-1.16.5", "Minecraft 1.16.5 has no data driven dimensions this library can write.", null);
+          "forge-1.16.5",
+          "Minecraft 1.16.5 has no data driven dimensions this library can write.",
+          null);
     }
     return build(name, gameDir, configDir, server, version);
   }
@@ -144,7 +148,10 @@ public final class PlatformDetector {
 
   private static DimensionBackend build(
       String name, Path gameDir, Path configDir, boolean server, String version) {
-    Path cfg = (configDir != null ? configDir : gameDir.resolve("config")).resolve("xdlib").resolve("dimensions");
+    Path cfg =
+        (configDir != null ? configDir : gameDir.resolve("config"))
+            .resolve("xdlib")
+            .resolve("dimensions");
     FormatProfile profile = null;
     if (version != null) {
       try {
@@ -152,7 +159,9 @@ public final class PlatformDetector {
         if (v.compareTo(FormatProfile.MIN) < 0)
           return new UnsupportedBackend(
               name + "-" + version,
-              "Minecraft " + version + " has no data driven dimensions this library can write (needs 1.19.3+: older versions ignore datapack dimensions).",
+              "Minecraft "
+                  + version
+                  + " has no data driven dimensions this library can write (needs 1.19.3+: older versions ignore datapack dimensions).",
               cfg);
         if (v.compareTo(FormatProfile.UNSUPPORTED_FROM) >= 0)
           return new UnsupportedBackend(

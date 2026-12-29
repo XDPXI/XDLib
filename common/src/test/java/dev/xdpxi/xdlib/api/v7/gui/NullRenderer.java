@@ -53,7 +53,19 @@ final class NullRenderer implements GuiRenderer {
   }
 
   @Override
-  public void texture(GuiId texture, int x, int y, int width, int height, float u, float v, int rw, int rh, int tw, int th, int tint) {
+  public void texture(
+      GuiId texture,
+      int x,
+      int y,
+      int width,
+      int height,
+      float u,
+      float v,
+      int rw,
+      int rh,
+      int tw,
+      int th,
+      int tint) {
     calls.add("texture " + texture);
   }
 

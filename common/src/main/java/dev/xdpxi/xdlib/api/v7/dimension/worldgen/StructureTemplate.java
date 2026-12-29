@@ -15,10 +15,13 @@ import java.util.Base64;
 public class StructureTemplate {
   /** File path, absolute or relative to the server or game folder. */
   public String file;
+
   /** Classpath resource path, such as {@code /data/mymod/structures/tower.nbt}. */
   public String resource;
+
   /** Base64 of the .nbt bytes. */
   public String base64;
+
   /** Relative chance in a pool with several templates. */
   public int weight = 1;
 

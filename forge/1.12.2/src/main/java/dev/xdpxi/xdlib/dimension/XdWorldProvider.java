@@ -20,7 +20,8 @@ public final class XdWorldProvider extends WorldProvider {
   @Override
   protected void init() {
     ForgeDimensionBackend.Live l = live();
-    if (l == null) throw new IllegalStateException("No XDLib dimension has the numeric id " + getDimension());
+    if (l == null)
+      throw new IllegalStateException("No XDLib dimension has the numeric id " + getDimension());
     Dimension d = l.nativeWorld(world.getSeed()).dimension();
     this.hasSkyLight = d.type.hasSkylight;
     this.nether = d.type.ultrawarm && d.type.hasCeiling;
@@ -66,7 +67,8 @@ public final class XdWorldProvider extends WorldProvider {
   @Override
   public float calculateCelestialAngle(long worldTime, float partialTicks) {
     Long fixed = live().def().time.fixedTime;
-    return super.calculateCelestialAngle(fixed != null ? fixed.longValue() : worldTime, partialTicks);
+    return super.calculateCelestialAngle(
+        fixed != null ? fixed.longValue() : worldTime, partialTicks);
   }
 
   /**

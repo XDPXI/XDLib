@@ -70,7 +70,8 @@ public final class Register {
     Block block = blockFactory.apply(properties.setId(ResourceKey.create(Registries.BLOCK, id)));
     block = Registry.register(BuiltInRegistries.BLOCK, id, block);
 
-    BlockItem blockItem = new BlockItem(
+    BlockItem blockItem =
+        new BlockItem(
             block,
             new Item.Properties()
                 .setId(ResourceKey.create(Registries.ITEM, id))

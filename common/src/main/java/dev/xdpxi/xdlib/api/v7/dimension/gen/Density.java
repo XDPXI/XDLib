@@ -127,8 +127,7 @@ public abstract class Density {
       else if (layer.type == NoiseType.BILLOW) wrap = wrap.abs().times(2).plus(-1);
       if (layer.min != null || layer.max != null)
         wrap =
-            wrap.clamp(
-                layer.min == null ? -1000 : layer.min, layer.max == null ? 1000 : layer.max);
+            wrap.clamp(layer.min == null ? -1000 : layer.min, layer.max == null ? 1000 : layer.max);
       return wrap instanceof Raw ? o : wrap.toJson(n);
     }
   }
@@ -301,8 +300,7 @@ public abstract class Density {
         // Catmull-Rom style slope from neighbours keeps the curve smooth and monotone friendly.
         if (loc.length == 1) der[i] = 0;
         else if (i == 0) der[i] = (val[1] - val[0]) / (loc[1] - loc[0]);
-        else if (i == loc.length - 1)
-          der[i] = (val[i] - val[i - 1]) / (loc[i] - loc[i - 1]);
+        else if (i == loc.length - 1) der[i] = (val[i] - val[i - 1]) / (loc[i] - loc[i - 1]);
         else der[i] = (val[i + 1] - val[i - 1]) / (loc[i + 1] - loc[i - 1]);
       }
     }

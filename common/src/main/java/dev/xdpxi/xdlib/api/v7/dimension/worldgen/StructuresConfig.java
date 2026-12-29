@@ -13,8 +13,10 @@ import java.util.function.Consumer;
 public class StructuresConfig {
   /** Which vanilla set {@code addVanillaStructures()} uses. Set by the preset. */
   public WorldGenPreset style = WorldGenPreset.CUSTOM;
+
   /** Vanilla structure ids that may generate, such as {@code minecraft:village_plains}. */
   public List<String> vanilla = new ArrayList<>();
+
   /** Native backends: allow the platform's own structure generation. */
   public boolean vanillaEnabled = false;
 

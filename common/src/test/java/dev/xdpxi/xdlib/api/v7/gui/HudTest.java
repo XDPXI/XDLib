@@ -30,7 +30,12 @@ class HudTest {
   }
 
   private static GuiOverlay add(String id, OverlayLayer layer, int priority, List<String> order) {
-    return Hud.overlay(id).layer(layer).priority(priority).size(10, 10).render((r, c) -> order.add(id)).register();
+    return Hud.overlay(id)
+        .layer(layer)
+        .priority(priority)
+        .size(10, 10)
+        .render((r, c) -> order.add(id))
+        .register();
   }
 
   @Test
@@ -62,14 +67,20 @@ class HudTest {
   @Test
   void duplicateIdIsRejected() {
     add("dup", OverlayLayer.DEFAULT, 0, new ArrayList<>());
-    assertThrows(IllegalArgumentException.class, () -> add("dup", OverlayLayer.DEFAULT, 0, new ArrayList<>()));
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> add("dup", OverlayLayer.DEFAULT, 0, new ArrayList<>()));
   }
 
   @Test
   void disabledHiddenAndConditionalOverlaysDoNotDraw() {
     AtomicInteger n = new AtomicInteger();
     boolean[] cond = {false};
-    GuiOverlay o = Hud.overlay("x").visibleWhen(() -> cond[0]).render((r, c) -> n.incrementAndGet()).register();
+    GuiOverlay o =
+        Hud.overlay("x")
+            .visibleWhen(() -> cond[0])
+            .render((r, c) -> n.incrementAndGet())
+            .register();
     Hud.render(new NullRenderer(), backend, 0f);
     assertEquals(0, n.get());
 
@@ -132,9 +143,12 @@ class HudTest {
 
   @Test
   void throwingOverlayIsDisabledNotPropagated() {
-    GuiOverlay bad = Hud.overlay("bad").render((r, c) -> {
-      throw new IllegalStateException("boom");
-    }).register();
+    GuiOverlay bad =
+        Hud.overlay("bad")
+            .render((r, c) -> {
+              throw new IllegalStateException("boom");
+            })
+            .register();
     AtomicInteger ok = new AtomicInteger();
     Hud.overlay("good").render((r, c) -> ok.incrementAndGet()).register();
 
@@ -149,7 +163,11 @@ class HudTest {
   void lifecycleCallbacksRunOnRegisterAndUnregister() {
     AtomicInteger reg = new AtomicInteger();
     AtomicInteger unreg = new AtomicInteger();
-    Hud.overlay("life").onRegister(reg::incrementAndGet).onUnregister(unreg::incrementAndGet).render((r, c) -> {}).register();
+    Hud.overlay("life")
+        .onRegister(reg::incrementAndGet)
+        .onUnregister(unreg::incrementAndGet)
+        .render((r, c) -> {})
+        .register();
     assertEquals(1, reg.get());
     assertTrue(Hud.unregister("life"));
     assertFalse(Hud.unregister("life"));
@@ -159,7 +177,12 @@ class HudTest {
   @Test
   void textOverlaySizesItselfFromText() {
     NullRenderer r = new NullRenderer();
-    GuiOverlay o = Hud.text("t").text(() -> GuiText.literal("hello")).padding(2).background(0x80000000).register();
+    GuiOverlay o =
+        Hud.text("t")
+            .text(() -> GuiText.literal("hello"))
+            .padding(2)
+            .background(0x80000000)
+            .register();
     Hud.render(r, backend, 0f);
     assertEquals(5 * 6 + 4, o.width());
     assertEquals(9 + 4, o.height());

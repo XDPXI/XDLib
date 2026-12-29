@@ -4,7 +4,9 @@ import dev.xdpxi.xdlib.api.v7.dimension.DimensionException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** A Minecraft release version such as {@code 1.21.4} or {@code 26.1}. Snapshots are not supported. */
+/**
+ * A Minecraft release version such as {@code 1.21.4} or {@code 26.1}. Snapshots are not supported.
+ */
 public final class McVersion implements Comparable<McVersion> {
   private static final Pattern P = Pattern.compile("^(\\d+)\\.(\\d+)(?:\\.(\\d+))?(?:[-+].*)?$");
 

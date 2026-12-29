@@ -12,8 +12,8 @@ import java.util.function.IntSupplier;
 import java.util.function.Supplier;
 
 /**
- * Registry and renderer of HUD overlays. The loader hook of each backend calls {@link #render}
- * once per frame after vanilla draws the HUD.
+ * Registry and renderer of HUD overlays. The loader hook of each backend calls {@link #render} once
+ * per frame after vanilla draws the HUD.
  *
  * <pre>{@code
  * Hud.text("example:fps")
@@ -111,7 +111,8 @@ public final class Hud {
     boolean hudHidden = backend.isHudHidden();
     boolean screenOpen = backend.isScreenOpen();
     boolean debugOpen = backend.isDebugOverlayOpen();
-    OverlayContext ctx = new OverlayContext(renderer.guiWidth(), renderer.guiHeight(), partialTick, frame++);
+    OverlayContext ctx =
+        new OverlayContext(renderer.guiWidth(), renderer.guiHeight(), partialTick, frame++);
     for (GuiOverlay o : ORDERED) {
       try {
         if (o.shouldRender(hudHidden, screenOpen, debugOpen)) {
@@ -218,17 +219,16 @@ public final class Hud {
 
     public GuiOverlay build() {
       GuiOverlay[] self = new GuiOverlay[1];
-      base.render(
-          (r, ctx) -> {
-            GuiText t = text.get();
-            int w = r.textWidth(t) + padding * 2;
-            int h = r.lineHeight() + padding * 2;
-            self[0].setSize(w, h);
-            if (background != 0) {
-              r.fill(0, 0, w, h, background);
-            }
-            r.text(t, padding, padding, color, shadow);
-          });
+      base.render((r, ctx) -> {
+        GuiText t = text.get();
+        int w = r.textWidth(t) + padding * 2;
+        int h = r.lineHeight() + padding * 2;
+        self[0].setSize(w, h);
+        if (background != 0) {
+          r.fill(0, 0, w, h, background);
+        }
+        r.text(t, padding, padding, color, shadow);
+      });
       self[0] = base.build();
       self[0].setSize(1, 9);
       return self[0];
@@ -328,26 +328,25 @@ public final class Hud {
         throw new IllegalStateException("texture or sprite is required");
       }
       base.size(width, height);
-      base.render(
-          (r, ctx) -> {
-            if (sprite) {
-              r.sprite(texture, 0, 0, width, height);
-            } else {
-              r.texture(
-                  texture,
-                  0,
-                  0,
-                  width,
-                  height,
-                  u,
-                  v,
-                  regionWidth == 0 ? textureWidth : regionWidth,
-                  regionHeight == 0 ? textureHeight : regionHeight,
-                  textureWidth,
-                  textureHeight,
-                  tint);
-            }
-          });
+      base.render((r, ctx) -> {
+        if (sprite) {
+          r.sprite(texture, 0, 0, width, height);
+        } else {
+          r.texture(
+              texture,
+              0,
+              0,
+              width,
+              height,
+              u,
+              v,
+              regionWidth == 0 ? textureWidth : regionWidth,
+              regionHeight == 0 ? textureHeight : regionHeight,
+              textureWidth,
+              textureHeight,
+              tint);
+        }
+      });
       return base.build();
     }
 
@@ -417,23 +416,22 @@ public final class Hud {
 
     public GuiOverlay build() {
       GuiOverlay[] self = new GuiOverlay[1];
-      base.render(
-          (r, ctx) -> {
-            GuiText t = label.get();
-            int x = 0;
-            r.fill(x, 3, x + 6, 9, GuiColor.BLACK);
-            r.fill(x + 1, 4, x + 5, 8, status.getAsInt());
-            x += 9;
-            if (itemId != null) {
-              r.push();
-              r.translate(x, -3);
-              r.item(itemId, 0, 0);
-              r.pop();
-              x += 18;
-            }
-            r.text(t, x, 1, textColor, true);
-            self[0].setSize(x + r.textWidth(t), 12);
-          });
+      base.render((r, ctx) -> {
+        GuiText t = label.get();
+        int x = 0;
+        r.fill(x, 3, x + 6, 9, GuiColor.BLACK);
+        r.fill(x + 1, 4, x + 5, 8, status.getAsInt());
+        x += 9;
+        if (itemId != null) {
+          r.push();
+          r.translate(x, -3);
+          r.item(itemId, 0, 0);
+          r.pop();
+          x += 18;
+        }
+        r.text(t, x, 1, textColor, true);
+        self[0].setSize(x + r.textWidth(t), 12);
+      });
       self[0] = base.build();
       self[0].setSize(40, 12);
       return self[0];

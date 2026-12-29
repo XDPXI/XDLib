@@ -103,7 +103,8 @@ public final class Register {
         ForgeRegistries.Keys.BLOCKS,
         helper -> PENDING_BLOCKS.forEach((id, block) -> helper.register(id, block)));
     event.register(
-        ForgeRegistries.Keys.ITEMS, helper -> PENDING_ITEMS.forEach((id, item) -> helper.register(id, item)));
+        ForgeRegistries.Keys.ITEMS,
+        helper -> PENDING_ITEMS.forEach((id, item) -> helper.register(id, item)));
     if (event.getRegistryKey().equals(ForgeRegistries.Keys.ITEMS)) {
       registryOpen = false;
     }
@@ -112,7 +113,9 @@ public final class Register {
   private static void requireOpen(ResourceLocation id) {
     if (!registryOpen) {
       throw new IllegalStateException(
-          "Cannot register " + id + " after the Forge register event. Register during mod construction.");
+          "Cannot register "
+              + id
+              + " after the Forge register event. Register during mod construction.");
     }
   }
 
@@ -165,8 +168,8 @@ public final class Register {
   /**
    * Registers an armor material in the game.
    *
-   * <p>ArmorMaterial is a plain interface rather than a registry entry,
-   * so instances are simply constructed and referenced directly by ArmorItem.
+   * <p>ArmorMaterial is a plain interface rather than a registry entry, so instances are simply
+   * constructed and referenced directly by ArmorItem.
    *
    * @param id The ID of the armor material (used as the texture name).
    * @param defensePoints A map specifying the defense points for each armor type.

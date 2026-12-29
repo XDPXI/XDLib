@@ -10,38 +10,50 @@ public class FeatureDef {
   public String name;
   public FeatureKind kind = FeatureKind.TREE;
   public Placement placement = new Placement();
+
   /** Restrict to these biome ids. Empty means every biome of the dimension. */
   public List<String> biomes = new ArrayList<>();
 
   /** Main block: ore block, plant block, or fluid. */
   public String block;
+
   /** ORE: deep variant used where the stone block is the deep block. */
   public String deepBlock;
+
   /** ORE: blocks that can be replaced. Empty means stone and deepslate. */
   public List<String> replaces = new ArrayList<>();
+
   /** ORE: vein size. PATCH: attempts per patch. */
   public int size = 8;
+
   /** ORE: chance a block next to air is skipped, 0 to 1. */
   public double airExposureDiscard = 0.0;
+
   /** PATCH: horizontal spread in blocks. */
   public int spread = 7;
 
   /** TREE: trunk block. */
   public String trunkBlock = Blocks.OAK_LOG;
+
   /** TREE: leaves block. */
   public String leavesBlock = Blocks.OAK_LEAVES;
+
   /** TREE: sapling that must be able to survive at the spot. */
   public String sapling = "minecraft:oak_sapling";
+
   public int minHeight = 4;
   public int maxHeight = 6;
   public int foliageRadius = 2;
+
   /** TREE: ground the tree grows on. Empty means grass, dirt and similar. */
   public List<String> ground = new ArrayList<>();
 
   /** VANILLA: the placed feature id, such as {@code minecraft:ore_diamond}. */
   public String placedFeature;
+
   /** CUSTOM: configured feature type, such as {@code minecraft:ore}. */
   public String configuredType;
+
   /** CUSTOM: configured feature config object. Copied into the datapack as is. */
   public Map<String, Object> config = new LinkedHashMap<>();
 

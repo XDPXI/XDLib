@@ -16,20 +16,26 @@ public class Placement {
   }
 
   public Mode mode = Mode.SURFACE;
+
   /** Attempts per chunk. */
   public int count = 1;
+
   /** If set, attempts per chunk are uniform in {@code [count, countMax]}. */
   public Integer countMax;
+
   /** If above 0, each chunk generates the feature with chance {@code 1/rarity}. */
   public int rarity = 0;
+
   public int minY = -64;
   public int maxY = 128;
   public Distribution distribution = Distribution.UNIFORM;
+
   /**
    * If set, the attempt count rises where the biome noise is above this value (datapack backends)
    * or is skipped below it (native backends).
    */
   public Double noiseThreshold;
+
   public GenerationStep step;
 
   public static Placement surface(int count) {

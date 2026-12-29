@@ -35,8 +35,9 @@ import net.minecraft.world.level.levelgen.structure.StructureSet;
 
 /**
  * Chunk generator of an XDLib dimension on Forge 1.19.2. Terrain and features come from {@link
- * NativeWorld}, the same engine the Bukkit backend uses. The generator is never written to level.dat
- * (the dimension is not part of the world generation settings), so its codec is a placeholder.
+ * NativeWorld}, the same engine the Bukkit backend uses. The generator is never written to
+ * level.dat (the dimension is not part of the world generation settings), so its codec is a
+ * placeholder.
  */
 final class XdChunkGenerator extends ChunkGenerator {
   private final NativeWorld world;
@@ -65,7 +66,8 @@ final class XdChunkGenerator extends ChunkGenerator {
           try {
             return BlockStateParser.parseForBlock(blocks, key, false).blockState();
           } catch (Exception e) {
-            log.warn("[Dimensions] Unknown block '{}' in {}, using air.", key, world.dimension().id);
+            log.warn(
+                "[Dimensions] Unknown block '{}' in {}, using air.", key, world.dimension().id);
             return Blocks.AIR.defaultBlockState();
           }
         });
@@ -161,13 +163,13 @@ final class XdChunkGenerator extends ChunkGenerator {
   }
 
   @Override
-  public NoiseColumn getBaseColumn(
-      int x, int z, LevelHeightAccessor level, RandomState random) {
+  public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
     int min = level.getMinBuildHeight();
     BlockState[] col = new BlockState[level.getHeight()];
     int surface = world.sampler().surfaceY(x, z);
     BlockState stone = state(world.dimension().worldGen.surface.stoneBlock);
-    for (int i = 0; i < col.length; i++) col[i] = min + i <= surface ? stone : Blocks.AIR.defaultBlockState();
+    for (int i = 0; i < col.length; i++)
+      col[i] = min + i <= surface ? stone : Blocks.AIR.defaultBlockState();
     return new NoiseColumn(min, col);
   }
 
@@ -193,7 +195,8 @@ final class XdChunkGenerator extends ChunkGenerator {
     @Override
     public String get(int x, int y, int z) {
       if (!inside(x, y, z)) return null;
-      ResourceLocation key = Registry.BLOCK.getKey(region.getBlockState(pos.set(x, y, z)).getBlock());
+      ResourceLocation key =
+          Registry.BLOCK.getKey(region.getBlockState(pos.set(x, y, z)).getBlock());
       return key.toString();
     }
 

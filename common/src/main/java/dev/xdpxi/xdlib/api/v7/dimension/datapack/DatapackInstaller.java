@@ -116,17 +116,22 @@ public final class DatapackInstaller {
   }
 
   private static Path resolveInside(Path root, String rel) {
-    if (rel.isEmpty() || rel.contains("..") || rel.startsWith("/") || rel.contains("\\") || rel.contains(":"))
-      throw new DimensionException("Unsafe path in datapack: " + rel);
+    if (rel.isEmpty()
+        || rel.contains("..")
+        || rel.startsWith("/")
+        || rel.contains("\\")
+        || rel.contains(":")) throw new DimensionException("Unsafe path in datapack: " + rel);
     Path p = root.resolve(rel).normalize();
     if (!p.startsWith(root)) throw new DimensionException("Unsafe path in datapack: " + rel);
     // The check above is lexical. A link inside the pack folder could still point out of it, so
     // refuse any link on the way from the root to the target.
-    if (isLink(root)) throw new DimensionException("Refusing to use a link as pack folder: " + root);
+    if (isLink(root))
+      throw new DimensionException("Refusing to use a link as pack folder: " + root);
     Path cur = root;
     for (Path part : root.relativize(p)) {
       cur = cur.resolve(part);
-      if (isLink(cur)) throw new DimensionException("Refusing to follow a link in the pack: " + cur);
+      if (isLink(cur))
+        throw new DimensionException("Refusing to follow a link in the pack: " + cur);
     }
     return p;
   }
@@ -134,7 +139,8 @@ public final class DatapackInstaller {
   /** True for a symbolic link, and for other reparse points such as Windows junctions. */
   private static boolean isLink(Path p) {
     try {
-      BasicFileAttributes a = Files.readAttributes(p, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
+      BasicFileAttributes a =
+          Files.readAttributes(p, BasicFileAttributes.class, LinkOption.NOFOLLOW_LINKS);
       return a.isSymbolicLink() || a.isOther();
     } catch (IOException e) {
       return false; // Missing path: nothing to follow.
@@ -166,7 +172,8 @@ public final class DatapackInstaller {
     Path m = root.resolve(MANIFEST);
     if (!Files.isRegularFile(m)) return null;
     try {
-      Map<String, Object> o = Json.parseObject(new String(Files.readAllBytes(m), StandardCharsets.UTF_8));
+      Map<String, Object> o =
+          Json.parseObject(new String(Files.readAllBytes(m), StandardCharsets.UTF_8));
       List<Object> files = Json.arr(o, "files");
       if (files == null) return null;
       List<String> out = new ArrayList<>();

@@ -33,7 +33,19 @@ public class GuiImage extends GuiComponent {
     } else {
       int rw = regionWidth == 0 ? textureWidth : regionWidth;
       int rh = regionHeight == 0 ? textureHeight : regionHeight;
-      r.texture(texture, absX(), absY(), width(), height(), u, v, rw, rh, textureWidth, textureHeight, tint);
+      r.texture(
+          texture,
+          absX(),
+          absY(),
+          width(),
+          height(),
+          u,
+          v,
+          rw,
+          rh,
+          textureWidth,
+          textureHeight,
+          tint);
     }
   }
 

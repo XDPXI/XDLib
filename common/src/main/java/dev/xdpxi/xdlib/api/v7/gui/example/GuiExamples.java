@@ -32,41 +32,79 @@ public final class GuiExamples {
    */
   public static GuiScreen demoScreen() {
     GuiScreen screen =
-        Gui.createScreen().title(GuiText.literal("XDLib GUI demo")).background(GuiBackground.DEFAULT).build();
+        Gui.createScreen()
+            .title(GuiText.literal("XDLib GUI demo"))
+            .background(GuiBackground.DEFAULT)
+            .build();
 
     GuiLabel title =
-        Gui.label().id("title").text(GuiText.literal("XDLib GUI demo").bold()).color(GuiColor.WHITE).build();
+        Gui.label()
+            .id("title")
+            .text(GuiText.literal("XDLib GUI demo").bold())
+            .color(GuiColor.WHITE)
+            .build();
     GuiLabel status = Gui.label().id("status").text("Press a button").color(GuiColor.GRAY).build();
 
     GuiTextField name =
-        Gui.textField().id("name").hint(GuiText.literal("Type a name")).maxLength(24).size(150, 20)
+        Gui.textField()
+            .id("name")
+            .hint(GuiText.literal("Type a name"))
+            .maxLength(24)
+            .size(150, 20)
             .onChange(text -> status.setText(GuiText.literal("Name: " + text)))
             .onSubmit(text -> status.setText(GuiText.literal("Submitted: " + text)))
             .build();
 
     GuiButton hello =
-        Gui.button().id("hello").text("Say hello").size(150, 20)
+        Gui.button()
+            .id("hello")
+            .text("Say hello")
+            .size(150, 20)
             .tooltip(GuiText.literal("A native button with a native tooltip"))
             .onClick(b -> status.setText(GuiText.literal("Hello " + name.text() + "!")))
             .build();
 
-    GuiButton close = Gui.button().id("close").text(GuiText.translatable("gui.done")).size(150, 20).onClick(b -> screen.close()).build();
+    GuiButton close =
+        Gui.button()
+            .id("close")
+            .text(GuiText.translatable("gui.done"))
+            .size(150, 20)
+            .onClick(b -> screen.close())
+            .build();
 
-    GuiScrollPanel list = Gui.scrollPanel().id("list").size(150, 60).background(0x80000000).border(GuiColor.GRAY).build();
+    GuiScrollPanel list =
+        Gui.scrollPanel()
+            .id("list")
+            .size(150, 60)
+            .background(0x80000000)
+            .border(GuiColor.GRAY)
+            .build();
     for (int i = 0; i < 8; i++) {
       final int n = i + 1;
-      list.add(Gui.button().text("Entry " + n).position(0, i * 22).size(138, 20)
-          .onClick(b -> status.setText(GuiText.literal("Picked entry " + n))).build());
+      list.add(
+          Gui.button()
+              .text("Entry " + n)
+              .position(0, i * 22)
+              .size(138, 20)
+              .onClick(b -> status.setText(GuiText.literal("Picked entry " + n)))
+              .build());
     }
 
     GuiItem diamond = Gui.item().item("minecraft:diamond").scale(2f).build();
 
     GuiCustom custom =
-        Gui.custom().size(150, 14)
+        Gui.custom()
+            .size(150, 14)
             .onRender((self, r, mx, my, pt) -> {
-              r.box(self.absX(), self.absY(), self.width(), self.height(), 0xFF202020, GuiColor.GRAY);
+              r.box(
+                  self.absX(), self.absY(), self.width(), self.height(), 0xFF202020, GuiColor.GRAY);
               int w = (int) ((self.width() - 2) * ((System.currentTimeMillis() % 2000) / 2000.0));
-              r.fill(self.absX() + 1, self.absY() + 1, self.absX() + 1 + w, self.absY() + self.height() - 1, GuiColor.GREEN);
+              r.fill(
+                  self.absX() + 1,
+                  self.absY() + 1,
+                  self.absX() + 1 + w,
+                  self.absY() + self.height() - 1,
+                  GuiColor.GREEN);
             })
             .build();
 
@@ -103,8 +141,11 @@ public final class GuiExamples {
         .register();
 
     Hud.indicator("xdlib:demo/status")
-        .label(() -> GuiText.literal(Gui.supports(GuiFeature.NATIVE_TOOLTIPS) ? "native tooltips" : "drawn tooltips"))
-        .status(() -> (System.currentTimeMillis() / 500) % 2 == 0 ? GuiColor.GREEN : GuiColor.DARK_GRAY)
+        .label(() ->
+            GuiText.literal(
+                Gui.supports(GuiFeature.NATIVE_TOOLTIPS) ? "native tooltips" : "drawn tooltips"))
+        .status(
+            () -> (System.currentTimeMillis() / 500) % 2 == 0 ? GuiColor.GREEN : GuiColor.DARK_GRAY)
         .icon("minecraft:clock")
         .anchor(OverlayAnchor.BOTTOM_LEFT)
         .offset(6, -6)

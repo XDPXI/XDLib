@@ -98,7 +98,8 @@ public class ConfigManager {
             : renderYaml(config, clazz);
 
     File tempFile = new File(configFile.getParent(), configFile.getName() + ".tmp");
-    try (java.io.Writer writer = new OutputStreamWriter(new FileOutputStream(tempFile), StandardCharsets.UTF_8)) {
+    try (java.io.Writer writer =
+        new OutputStreamWriter(new FileOutputStream(tempFile), StandardCharsets.UTF_8)) {
       writer.write(text);
     } catch (IOException e) {
       if (tempFile.exists()) tempFile.delete();
@@ -185,21 +186,31 @@ public class ConfigManager {
       throws IllegalAccessException {
     Class<?> type = field.getType();
     if (type == boolean.class || type == Boolean.class) {
-      field.set(instance, raw instanceof Boolean ? (Boolean) raw : Boolean.parseBoolean(String.valueOf(raw)));
+      field.set(
+          instance,
+          raw instanceof Boolean ? (Boolean) raw : Boolean.parseBoolean(String.valueOf(raw)));
     } else if (type == int.class || type == Integer.class) {
       field.set(
-          instance, raw instanceof Number ? ((Number) raw).intValue() : Integer.parseInt(String.valueOf(raw)));
+          instance,
+          raw instanceof Number
+              ? ((Number) raw).intValue()
+              : Integer.parseInt(String.valueOf(raw)));
     } else if (type == long.class || type == Long.class) {
       field.set(
-          instance, raw instanceof Number ? ((Number) raw).longValue() : Long.parseLong(String.valueOf(raw)));
+          instance,
+          raw instanceof Number ? ((Number) raw).longValue() : Long.parseLong(String.valueOf(raw)));
     } else if (type == float.class || type == Float.class) {
       field.set(
           instance,
-          raw instanceof Number ? ((Number) raw).floatValue() : Float.parseFloat(String.valueOf(raw)));
+          raw instanceof Number
+              ? ((Number) raw).floatValue()
+              : Float.parseFloat(String.valueOf(raw)));
     } else if (type == double.class || type == Double.class) {
       field.set(
           instance,
-          raw instanceof Number ? ((Number) raw).doubleValue() : Double.parseDouble(String.valueOf(raw)));
+          raw instanceof Number
+              ? ((Number) raw).doubleValue()
+              : Double.parseDouble(String.valueOf(raw)));
     } else if (type == String.class) {
       field.set(instance, String.valueOf(raw));
     } else if (List.class.isAssignableFrom(type) && raw instanceof List<?>) {

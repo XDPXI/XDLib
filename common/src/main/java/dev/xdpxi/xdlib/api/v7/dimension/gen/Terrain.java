@@ -12,16 +12,20 @@ import java.util.List;
 public final class Terrain {
   /** Terrain without caves. */
   public final Density base;
+
   /** Terrain with caves. Equal to {@link #base} when caves are off. */
   public final Density carved;
+
   /** Every noise layer used by the trees, in a stable order. */
   public final List<NoiseLayer> layers = new ArrayList<>();
+
   /** The cave layer, or null. */
   public final NoiseLayer caveLayer;
 
   public final int minY;
   public final int maxY;
   public final double smoothing;
+
   /** True when the terrain depends on x and z only below the cave range, so a height map works. */
   public final boolean heightmap;
 
@@ -78,15 +82,18 @@ public final class Terrain {
         {
           double floorTop = minY + n.floorHeight;
           double ceilBottom = maxY - n.ceilingDepth;
-          Density floor = Density.gradient(minY, maxY, (floorTop - minY) / s, (floorTop - maxY) / s);
-          Density ceil = Density.gradient(minY, maxY, (minY - ceilBottom) / s, (maxY - ceilBottom) / s);
+          Density floor =
+              Density.gradient(minY, maxY, (floorTop - minY) / s, (floorTop - maxY) / s);
+          Density ceil =
+              Density.gradient(minY, maxY, (minY - ceilBottom) / s, (maxY - ceilBottom) / s);
           density = floor.max(ceil).plus(height.times(1.0 / s));
           break;
         }
       case ISLANDS:
         {
           double c = n.islandCenterY;
-          Density dist = Density.gradient(minY, maxY, (minY - c) / s, (maxY - c) / s).abs().times(-1);
+          Density dist =
+              Density.gradient(minY, maxY, (minY - c) / s, (maxY - c) / s).abs().times(-1);
           Density lens = shaped.plus(-n.islandThreshold).times(2 * n.islandThickness / s);
           density = lens.plus(dist);
           break;
@@ -119,8 +126,7 @@ public final class Terrain {
       int lo = c.minY;
       if (c.protectBedrock) lo = Math.max(lo, minY + g.surface.bedrockThickness + 1);
       int hi = Math.min(c.maxY, maxY - 2);
-      Density mask =
-          Density.gradient(lo - 4, lo, -3, 0).plus(Density.gradient(hi, hi + 4, 0, -3));
+      Density mask = Density.gradient(lo - 4, lo, -3, 0).plus(Density.gradient(hi, hi + 4, 0, -3));
       Density input = Density.noise(cl).plus(mask);
       carved = input.rangeChoice(c.threshold, 1000, Density.constant(-1), base);
     } else {

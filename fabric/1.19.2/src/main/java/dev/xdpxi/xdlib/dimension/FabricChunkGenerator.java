@@ -20,8 +20,8 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.util.registry.RegistryEntryList;
 import net.minecraft.world.ChunkRegion;
-import net.minecraft.world.Heightmap;
 import net.minecraft.world.HeightLimitView;
+import net.minecraft.world.Heightmap;
 import net.minecraft.world.StructureWorldAccess;
 import net.minecraft.world.biome.GenerationSettings;
 import net.minecraft.world.biome.source.BiomeAccess;
@@ -35,8 +35,8 @@ import net.minecraft.world.gen.noise.NoiseConfig;
 
 /**
  * Chunk generator of an XDLib dimension on Fabric 1.19.2. Terrain and features come from {@link
- * NativeWorld}, the same engine the Bukkit and Forge backends use. It is never written to level.dat,
- * so its codec is a placeholder.
+ * NativeWorld}, the same engine the Bukkit and Forge backends use. It is never written to
+ * level.dat, so its codec is a placeholder.
  */
 final class FabricChunkGenerator extends ChunkGenerator {
   private final NativeWorld world;
@@ -44,7 +44,11 @@ final class FabricChunkGenerator extends ChunkGenerator {
 
   FabricChunkGenerator(
       Registry<StructureSet> structureSets, FabricBiomeSource biomes, NativeWorld world) {
-    super(structureSets, Optional.of(RegistryEntryList.of()), biomes, entry -> GenerationSettings.INSTANCE);
+    super(
+        structureSets,
+        Optional.of(RegistryEntryList.of()),
+        biomes,
+        entry -> GenerationSettings.INSTANCE);
     this.world = world;
   }
 
@@ -60,7 +64,8 @@ final class FabricChunkGenerator extends ChunkGenerator {
           try {
             return BlockArgumentParser.block(Registry.BLOCK, key, false).blockState();
           } catch (Exception e) {
-            log.warn("[Dimensions] Unknown block '{}' in {}, using air.", key, world.dimension().id);
+            log.warn(
+                "[Dimensions] Unknown block '{}' in {}, using air.", key, world.dimension().id);
             return Blocks.AIR.getDefaultState();
           }
         });
@@ -156,12 +161,14 @@ final class FabricChunkGenerator extends ChunkGenerator {
   }
 
   @Override
-  public VerticalBlockSample getColumnSample(int x, int z, HeightLimitView level, NoiseConfig noise) {
+  public VerticalBlockSample getColumnSample(
+      int x, int z, HeightLimitView level, NoiseConfig noise) {
     int min = level.getBottomY();
     BlockState[] col = new BlockState[level.getHeight()];
     int surface = world.sampler().surfaceY(x, z);
     BlockState stone = state(world.dimension().worldGen.surface.stoneBlock);
-    for (int i = 0; i < col.length; i++) col[i] = min + i <= surface ? stone : Blocks.AIR.getDefaultState();
+    for (int i = 0; i < col.length; i++)
+      col[i] = min + i <= surface ? stone : Blocks.AIR.getDefaultState();
     return new VerticalBlockSample(min, col);
   }
 

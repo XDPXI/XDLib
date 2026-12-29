@@ -9,32 +9,45 @@ import dev.xdpxi.xdlib.api.v7.dimension.DimensionException;
 public final class FormatProfile {
   /** Oldest supported version. */
   public static final McVersion MIN = new McVersion(1, 19, 3);
-  /** Newest version whose format this library knows. Later versions use this format, best effort. */
+
+  /**
+   * Newest version whose format this library knows. Later versions use this format, best effort.
+   */
   /**
    * First version whose data format this library cannot write. Minecraft 26.3 flattened feature
    * configs, changed block state and noise JSON and reworked biomes.
    */
   public static final McVersion UNSUPPORTED_FROM = new McVersion(26, 3, 0);
+
   public static final McVersion NEWEST_KNOWN = new McVersion(26, 2, 0);
 
   public final McVersion version;
   public final int packFormat;
+
   /** Biome uses {@code has_precipitation} (true) instead of {@code precipitation} (false). */
   public final boolean hasPrecipitationFlag;
+
   /** Int providers are flat objects (true) instead of wrapped in {@code value} (false). */
   public final boolean flatIntProviders;
+
   /** Biome {@code carvers} is a list (true) instead of an object with {@code air} (false). */
   public final boolean carversAsList;
+
   /** Pack metadata uses {@code min_format} and {@code max_format} (1.21.9 and later). */
   public final boolean minMaxFormat;
+
   /** Noise router needs {@code preliminary_surface_level} (1.21.9 and later). */
   public final boolean preliminarySurfaceLevel;
+
   /** Dimension type needs {@code has_ender_dragon_fight} (26.1 and later). */
   public final boolean dragonFightField;
+
   /** {@code random_patch} is gone, patches use placement modifiers (26.1 and later). */
   public final boolean patchAsPlacement;
+
   /** Trees use {@code below_trunk_provider}, lakes use block predicates (26.2 and later). */
   public final boolean belowTrunkAndLakePredicates;
+
   /** True when the version is newer than {@link #NEWEST_KNOWN}. Output may need changes. */
   public final boolean bestEffort;
 
@@ -57,7 +70,9 @@ public final class FormatProfile {
   public static FormatProfile of(McVersion v) {
     if (v.compareTo(MIN) < 0)
       throw new DimensionException(
-          "Minecraft " + v + " has no data driven dimensions this library can write (needs 1.19.3+)");
+          "Minecraft "
+              + v
+              + " has no data driven dimensions this library can write (needs 1.19.3+)");
     if (v.compareTo(UNSUPPORTED_FROM) >= 0)
       throw new DimensionException(
           "Minecraft "

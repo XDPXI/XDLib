@@ -18,11 +18,15 @@ public class BiomeDef {
 
   public String id;
   public String displayName;
+
   /** Real biome temperature. 0.15 and below snows. About 0.8 is temperate. */
   public double temperature = 0.8;
+
   /** Real biome downfall, 0 to 1. */
   public double downfall = 0.4;
+
   public Precipitation precipitation = Precipitation.RAIN;
+
   /** Vanilla biome shown by native platforms. Also used for their own mob spawns. */
   public String visualBiome = "minecraft:plains";
 
@@ -40,18 +44,22 @@ public class BiomeDef {
   public ClimateRange continentalnessRange = new ClimateRange();
   public ClimateRange erosionRange = new ClimateRange();
   public ClimateRange weirdnessRange = new ClimateRange();
+
   /** Larger values make the biome win more often when climates tie. */
   public double rarityOffset = 0.0;
 
   /** Added to the terrain surface height inside this biome. Native backends only. */
   public double heightOffset = 0.0;
+
   /**
    * Own top block, filler block and rules, or null to use the dimension surface. Other surface
    * fields (stone, deep, bedrock, depth, underwater) always come from the dimension.
    */
   public SurfaceConfig surface;
+
   /** Extra features for this biome only, or null. */
   public FeaturesConfig features;
+
   public List<SpawnEntry> spawns = new ArrayList<>();
 
   public static BiomeDef of(String id) {

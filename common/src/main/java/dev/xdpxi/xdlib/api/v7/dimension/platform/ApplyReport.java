@@ -8,6 +8,7 @@ public final class ApplyReport {
   public final List<String> messages = new ArrayList<>();
   public final List<String> warnings = new ArrayList<>();
   public final List<String> errors = new ArrayList<>();
+
   /** True when a game or world restart is needed before the change is visible. */
   public boolean restartRequired;
 

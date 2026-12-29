@@ -2,8 +2,12 @@ package dev.xdpxi.xdlib.api.v7.dimension.worldgen;
 
 /** A mob that spawns in a biome. Datapack backends only. */
 public class SpawnEntry {
-  /** One of monster, creature, ambient, water_creature, water_ambient, underground_water_creature, axolotls, misc. */
+  /**
+   * One of monster, creature, ambient, water_creature, water_ambient, underground_water_creature,
+   * axolotls, misc.
+   */
   public String category = "monster";
+
   public String entity = "minecraft:zombie";
   public int weight = 10;
   public int minGroup = 1;

@@ -51,10 +51,10 @@ final class XdBiomeSource extends BiomeSource {
     ResourceKey<Biome> key = ResourceKey.create(Registry.BIOME_REGISTRY, new ResourceLocation(id));
     return biomes
         .getHolder(key)
-        .orElseGet(
-            () ->
-                biomes.getHolderOrThrow(
-                    ResourceKey.create(Registry.BIOME_REGISTRY, new ResourceLocation("minecraft:plains"))));
+        .orElseGet(() ->
+            biomes.getHolderOrThrow(
+                ResourceKey.create(
+                    Registry.BIOME_REGISTRY, new ResourceLocation("minecraft:plains"))));
   }
 
   @Override

@@ -153,7 +153,9 @@ final class Presets {
             .humidityRange(0.0, 1.0)
             .visualBiome("minecraft:crimson_forest")
             .surface(
-                new SurfaceConfig().topBlock(Blocks.CRIMSON_NYLIUM).fillerBlock(Blocks.NETHERRACK)));
+                new SurfaceConfig()
+                    .topBlock(Blocks.CRIMSON_NYLIUM)
+                    .fillerBlock(Blocks.NETHERRACK)));
     b.add(
         BiomeDef.of("basalt_deltas")
             .displayName("Basalt Deltas")

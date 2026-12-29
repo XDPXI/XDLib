@@ -4,10 +4,13 @@ package dev.xdpxi.xdlib.api.v7.dimension.worldgen;
 public class FluidConfig {
   /** Fluid that fills terrain below the sea level, such as water or lava. */
   public String seaFluid = Blocks.WATER;
+
   /** World y of the sea surface. */
   public int seaLevel = 63;
+
   /** Fluid for the deep underground pools. Used by the native (Bukkit) generator. */
   public String deepFluid = Blocks.LAVA;
+
   /** Caves below this y fill with {@link #deepFluid}. Use a very low value to disable. */
   public int deepFluidLevel = -54;
 

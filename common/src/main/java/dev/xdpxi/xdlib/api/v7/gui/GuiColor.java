@@ -12,6 +12,7 @@ public final class GuiColor {
   public static final int YELLOW = 0xFFFFFF55;
   public static final int GOLD = 0xFFFFAA00;
   public static final int AQUA = 0xFF55FFFF;
+
   /** Colour vanilla uses for dark screen overlays. */
   public static final int SHADE = 0xC0101010;
 

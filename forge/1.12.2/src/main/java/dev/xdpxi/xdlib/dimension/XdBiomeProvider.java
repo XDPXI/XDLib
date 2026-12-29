@@ -27,7 +27,9 @@ final class XdBiomeProvider extends BiomeProvider {
     super();
     this.world = world;
     for (BiomeDef def : world.dimension().worldGen.biomes.biomes) {
-      Biome b = Biome.REGISTRY.getObject(new ResourceLocation("minecraft", LegacyBiomes.name112(def.visualBiome)));
+      Biome b =
+          Biome.REGISTRY.getObject(
+              new ResourceLocation("minecraft", LegacyBiomes.name112(def.visualBiome)));
       byVisual.put(def.visualBiome, b != null ? b : Biomes.PLAINS);
     }
   }
@@ -64,12 +66,14 @@ final class XdBiomeProvider extends BiomeProvider {
   }
 
   @Override
-  public Biome[] getBiomes(@Nullable Biome[] listToReuse, int x, int z, int width, int length, boolean cacheFlag) {
+  public Biome[] getBiomes(
+      @Nullable Biome[] listToReuse, int x, int z, int width, int length, boolean cacheFlag) {
     return fill(listToReuse, x, z, width, length);
   }
 
   private Biome[] fill(@Nullable Biome[] reuse, int x, int z, int width, int length) {
-    Biome[] out = reuse != null && reuse.length >= width * length ? reuse : new Biome[width * length];
+    Biome[] out =
+        reuse != null && reuse.length >= width * length ? reuse : new Biome[width * length];
     for (int i = 0; i < width; i++)
       for (int j = 0; j < length; j++) out[i + j * width] = at(x + i, z + j);
     return out;

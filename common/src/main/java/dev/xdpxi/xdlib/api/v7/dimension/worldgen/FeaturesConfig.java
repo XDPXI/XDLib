@@ -9,7 +9,9 @@ import java.util.function.Consumer;
 public class FeaturesConfig {
   /** Which ore and plant set the {@code addOres()} family uses. Set by the preset. */
   public WorldGenPreset style = WorldGenPreset.CUSTOM;
+
   public List<FeatureDef> features = new ArrayList<>();
+
   /** Native backends: let the platform run its own decorations for the visual biome. */
   public boolean vanillaDecorations = false;
 

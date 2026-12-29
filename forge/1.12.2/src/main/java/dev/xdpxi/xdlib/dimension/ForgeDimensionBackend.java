@@ -84,13 +84,15 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     }
   }
 
-  private static final Map<Integer, Live> BY_NUMERIC_ID = new java.util.concurrent.ConcurrentHashMap<Integer, Live>();
+  private static final Map<Integer, Live> BY_NUMERIC_ID =
+      new java.util.concurrent.ConcurrentHashMap<Integer, Live>();
 
   static Live liveFor(int numericId) {
     return BY_NUMERIC_ID.get(Integer.valueOf(numericId));
   }
 
-  private final Path configDir = Loader.instance().getConfigDir().toPath().resolve("xdlib").resolve("dimensions");
+  private final Path configDir =
+      Loader.instance().getConfigDir().toPath().resolve("xdlib").resolve("dimensions");
   private final Map<DimensionId, Dimension> defs = new LinkedHashMap<DimensionId, Dimension>();
   private final Map<DimensionId, Integer> numericIds = new LinkedHashMap<DimensionId, Integer>();
   private final DimensionTracker tracker = new DimensionTracker();
@@ -145,7 +147,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     List<String> out = new ArrayList<String>();
     if (d.type.minY != 0 || d.type.height != 256)
       out.add("Minecraft 1.12.2 builds from y 0 to 255. The height range is cut to that.");
-    if (!d.gameRules.isEmpty()) out.add("per dimension game rules are ignored on Minecraft 1.12.2.");
+    if (!d.gameRules.isEmpty())
+      out.add("per dimension game rules are ignored on Minecraft 1.12.2.");
     if (d.weather.behavior != WeatherSettings.Behavior.VANILLA)
       out.add("weather control is ignored on Minecraft 1.12.2. The overworld weather applies.");
     if (!d.worldGen.structures.custom.isEmpty())
@@ -214,18 +217,31 @@ public final class ForgeDimensionBackend implements DimensionBackend {
       DimensionType type = typeFor(id, n, "true".equals(d.metadata.get("xdlib.keepLoaded")));
       DimensionManager.registerDimension(n, type);
       numericIds.put(id, Integer.valueOf(n));
-      tracker.created(id, "dimension id " + n + " registered with DimensionManager, folder DIM" + n);
+      tracker.created(
+          id, "dimension id " + n + " registered with DimensionManager, folder DIM" + n);
       DimensionManager.initDimension(n);
       WorldServer w = DimensionManager.getWorld(n);
       if (w == null) {
-        tracker.failed(id, "DimensionManager.initDimension(" + n + ") did not create a world", null);
+        tracker.failed(
+            id, "DimensionManager.initDimension(" + n + ") did not create a world", null);
         return;
       }
       int[] sp = live.nativeWorld(w.getSeed()).findSpawn();
       w.getChunk(sp[0] >> 4, sp[2] >> 4);
       tracker.loaded(
           id,
-          "dimension id " + n + ", chunk " + (sp[0] >> 4) + "," + (sp[2] >> 4) + " generated, spawn " + sp[0] + " " + sp[1] + " " + sp[2]);
+          "dimension id "
+              + n
+              + ", chunk "
+              + (sp[0] >> 4)
+              + ","
+              + (sp[2] >> 4)
+              + " generated, spawn "
+              + sp[0]
+              + " "
+              + sp[1]
+              + " "
+              + sp[2]);
     } catch (Throwable t) {
       tracker.failed(id, t.toString(), t);
     }
@@ -317,14 +333,16 @@ public final class ForgeDimensionBackend implements DimensionBackend {
   }
 
   @Override
-  public boolean teleport(Object entity, DimensionId id, final double x, final double y, final double z) {
+  public boolean teleport(
+      Object entity, DimensionId id, final double x, final double y, final double z) {
     if (!(entity instanceof Entity)) return false;
     final Entity e = (Entity) entity;
     final MinecraftServer s = e.getServer();
     if (s == null) return false;
     final WorldServer dest = worldOf(id);
     if (dest == null) {
-      log.warn("[Dimensions] Teleport to {} failed: the dimension is not loaded ({}).", id, state(id));
+      log.warn(
+          "[Dimensions] Teleport to {} failed: the dimension is not loaded ({}).", id, state(id));
       return false;
     }
     Runnable run =
@@ -381,7 +399,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     return new double[] {x + 0.5, y, z + 0.5};
   }
 
-  private static void move(Entity e, WorldServer dest, final double x, final double y, final double z) {
+  private static void move(
+      Entity e, WorldServer dest, final double x, final double y, final double z) {
     dest.getChunk((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4); // Generate before arriving.
     if (e.world == dest) {
       e.setPositionAndUpdate(x, y, z);

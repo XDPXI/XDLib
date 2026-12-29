@@ -21,6 +21,7 @@ import java.util.function.Consumer;
  */
 public class WorldGen {
   public WorldGenPreset preset = WorldGenPreset.CUSTOM;
+
   /** World seed for native backends. Null uses the world seed. Datapack backends always use it. */
   public Long seed;
 
@@ -31,7 +32,10 @@ public class WorldGen {
   public BiomeConfig biomes = new BiomeConfig();
   public FeaturesConfig features = new FeaturesConfig();
   public StructuresConfig structures = new StructuresConfig();
-  /** Names of the sections you changed: noise, surface, caves, fluids, biomes, features, structures. */
+
+  /**
+   * Names of the sections you changed: noise, surface, caves, fluids, biomes, features, structures.
+   */
   public List<String> touched = new ArrayList<>();
 
   public WorldGen() {}

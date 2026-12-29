@@ -14,9 +14,9 @@ public final class StructurePlacement {
   }
 
   /**
-   * True when the structure has its start chunk at {@code (chunkX, chunkZ)}. The start chunk of each
-   * spacing sized region is chosen at random, at least {@code separation} chunks from the region
-   * edge on one side.
+   * True when the structure has its start chunk at {@code (chunkX, chunkZ)}. The start chunk of
+   * each spacing sized region is chosen at random, at least {@code separation} chunks from the
+   * region edge on one side.
    */
   public static boolean startsIn(StructureDef d, long seed, int chunkX, int chunkZ) {
     int rx = Math.floorDiv(chunkX, d.spacing);

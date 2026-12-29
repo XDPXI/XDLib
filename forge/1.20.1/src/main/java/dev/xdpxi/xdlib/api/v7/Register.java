@@ -111,7 +111,9 @@ public final class Register {
   private static void requireOpen(ResourceLocation id) {
     if (!registryOpen) {
       throw new IllegalStateException(
-          "Cannot register " + id + " after the Forge register event. Register during mod construction.");
+          "Cannot register "
+              + id
+              + " after the Forge register event. Register during mod construction.");
     }
   }
 

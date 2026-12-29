@@ -35,7 +35,8 @@ public final class Register {
    */
   public static void init() {
     try {
-      test_block = registerBlock(
+      test_block =
+          registerBlock(
               material -> new Block(material) {}, Material.rock, "test_block", Constants.MOD_ID);
       log.info("Test block registered");
     } catch (Exception e) {
@@ -51,7 +52,8 @@ public final class Register {
 
     try {
       test_material =
-          registerMaterial("test_material", new int[] {3, 8, 6, 3}, 5, () -> test_item, Constants.MOD_ID);
+          registerMaterial(
+              "test_material", new int[] {3, 8, 6, 3}, 5, () -> test_item, Constants.MOD_ID);
       log.info("Armor material registered");
     } catch (Exception e) {
       log.error("Failed armor material register", e);
@@ -110,7 +112,8 @@ public final class Register {
       Supplier<Item> repairItemSupplier,
       String modId) {
     if (defensePoints.length != 4) {
-      throw new IllegalArgumentException("defensePoints needs 4 values: helmet, chest plate, leggings, boots");
+      throw new IllegalArgumentException(
+          "defensePoints needs 4 values: helmet, chest plate, leggings, boots");
     }
     ItemArmor.ArmorMaterial material =
         EnumHelper.addArmorMaterial(modId + "_" + id, 25, defensePoints.clone(), enchantability);

@@ -48,7 +48,8 @@ final class DimensionListener implements Listener {
     if (from == null || from.respawn.respawnDimension == null) return;
     Dimension target = Dimensions.get(from.respawn.respawnDimension);
     World w = Bukkit.getWorld(target != null ? target.id().fileSafe() : "");
-    if (w == null) w = Bukkit.getWorld(from.respawn.respawnDimension.replace(':', '_').replace('/', '_'));
+    if (w == null)
+      w = Bukkit.getWorld(from.respawn.respawnDimension.replace(':', '_').replace('/', '_'));
     if (w != null) e.setRespawnLocation(w.getSpawnLocation());
   }
 

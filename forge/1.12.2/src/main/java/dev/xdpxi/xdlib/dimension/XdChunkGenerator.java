@@ -37,18 +37,25 @@ final class XdChunkGenerator implements IChunkGenerator {
     this.nw = nw;
   }
 
-  /** Translates a modern block id to a 1.12.2 block state. Unknown blocks become stone, once logged. */
+  /**
+   * Translates a modern block id to a 1.12.2 block state. Unknown blocks become stone, once logged.
+   */
   IBlockState state(String id) {
     IBlockState s = states.get(id);
     if (s != null) return s;
     LegacyBlocks.Entry e = LegacyBlocks.resolve(id, false);
     Block b = Block.REGISTRY.getObject(new ResourceLocation("minecraft", e.name));
     if (b == null || (b == Blocks.AIR && !e.name.equals("air"))) {
-      log.warn("[Dimensions] Block '{}' has no equivalent in Minecraft 1.12.2 ({}). Using stone.", id, nw.dimension().id);
+      log.warn(
+          "[Dimensions] Block '{}' has no equivalent in Minecraft 1.12.2 ({}). Using stone.",
+          id,
+          nw.dimension().id);
       b = Blocks.STONE;
       s = b.getDefaultState();
     } else {
-      if (e.approximate) log.debug("[Dimensions] Block '{}' is approximated by {}:{} on 1.12.2.", id, e.name, e.meta);
+      if (e.approximate)
+        log.debug(
+            "[Dimensions] Block '{}' is approximated by {}:{} on 1.12.2.", id, e.name, e.meta);
       try {
         s = b.getStateFromMeta(e.meta);
       } catch (RuntimeException ex) {
@@ -102,7 +109,8 @@ final class XdChunkGenerator implements IChunkGenerator {
 
   @Nullable
   @Override
-  public BlockPos getNearestStructurePos(World w, String name, BlockPos pos, boolean findUnexplored) {
+  public BlockPos getNearestStructurePos(
+      World w, String name, BlockPos pos, boolean findUnexplored) {
     return null;
   }
 

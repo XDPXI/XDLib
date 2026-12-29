@@ -8,19 +8,26 @@ import java.util.function.Consumer;
 public class SurfaceConfig {
   /** Fills the terrain body. */
   public String stoneBlock = Blocks.STONE;
+
   /** Optional block for the deep part of the terrain, below {@link #deepslateY}. */
   public String deepBlock;
+
   public int deepslateY = 0;
   public String topBlock = Blocks.GRASS_BLOCK;
   public String fillerBlock = Blocks.DIRT;
+
   /** Block under the sea level instead of the top block, or null to keep the top block. */
   public String underwaterBlock = Blocks.GRAVEL;
+
   /** Thickness of the filler layer below the top block. */
   public int depth = 4;
+
   public boolean bedrockFloor = true;
   public boolean bedrockCeiling = false;
+
   /** Thickness of the bedrock layer. */
   public int bedrockThickness = 5;
+
   /** Ordered replacement rules. First match wins. */
   public List<SurfaceRule> rules = new ArrayList<>();
 

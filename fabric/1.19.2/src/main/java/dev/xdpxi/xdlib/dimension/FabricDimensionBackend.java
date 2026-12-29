@@ -46,12 +46,12 @@ import net.minecraft.util.registry.RegistryKey;
 import net.minecraft.util.registry.SimpleRegistry;
 import net.minecraft.world.ForcedChunkState;
 import net.minecraft.world.Heightmap;
+import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.World;
 import net.minecraft.world.border.WorldBorderListener;
 import net.minecraft.world.chunk.ChunkStatus;
 import net.minecraft.world.dimension.DimensionOptions;
 import net.minecraft.world.dimension.DimensionType;
-import net.minecraft.world.TeleportTarget;
 import net.minecraft.world.level.UnmodifiableLevelProperties;
 
 /**
@@ -131,7 +131,8 @@ public final class FabricDimensionBackend implements DimensionBackend {
 
   private static List<String> unsupported(Dimension d) {
     List<String> out = new ArrayList<>();
-    if (!d.gameRules.isEmpty()) out.add("per dimension game rules are ignored on Minecraft 1.19.2.");
+    if (!d.gameRules.isEmpty())
+      out.add("per dimension game rules are ignored on Minecraft 1.19.2.");
     if (d.weather.behavior != WeatherSettings.Behavior.VANILLA)
       out.add("weather control is ignored on Minecraft 1.19.2. The overworld weather applies.");
     if (!d.worldGen.structures.custom.isEmpty())
@@ -177,7 +178,8 @@ public final class FabricDimensionBackend implements DimensionBackend {
       Identifier rl = new Identifier(id.namespace(), id.path());
       RegistryKey<World> worldKey = RegistryKey.of(Registry.WORLD_KEY, rl);
       if (s.worlds.containsKey(worldKey)) {
-        tracker.failed(id, "another mod already owns the world id " + rl + ". Choose a different id.", null);
+        tracker.failed(
+            id, "another mod already owns the world id " + rl + ". Choose a different id.", null);
         return;
       }
       DynamicRegistryManager access = s.getRegistryManager();
@@ -189,7 +191,8 @@ public final class FabricDimensionBackend implements DimensionBackend {
           new FabricChunkGenerator(access.get(Registry.STRUCTURE_SET_KEY), biomes, nw);
       DimensionOptions options = new DimensionOptions(type, gen);
       UnmodifiableLevelProperties props =
-          new UnmodifiableLevelProperties(s.getSaveProperties(), s.getSaveProperties().getMainWorldProperties());
+          new UnmodifiableLevelProperties(
+              s.getSaveProperties(), s.getSaveProperties().getMainWorldProperties());
       ServerWorld world =
           new ServerWorld(
               s,
@@ -203,34 +206,58 @@ public final class FabricDimensionBackend implements DimensionBackend {
               overworld.getSeed(),
               ImmutableList.of(),
               false);
-      overworld.getWorldBorder().addListener(new WorldBorderListener.WorldBorderSyncer(world.getWorldBorder()));
+      overworld
+          .getWorldBorder()
+          .addListener(new WorldBorderListener.WorldBorderSyncer(world.getWorldBorder()));
       s.worlds.put(worldKey, world);
       ServerWorldEvents.LOAD.invoker().onWorldLoad(s, world);
       worlds.put(id, world);
       reinstateForcedChunks(world);
-      tracker.created(id, "ServerWorld " + rl + " added to the server, folder dimensions/" + id.namespace() + "/" + id.path());
+      tracker.created(
+          id,
+          "ServerWorld "
+              + rl
+              + " added to the server, folder dimensions/"
+              + id.namespace()
+              + "/"
+              + id.path());
       // Prove the generator works before reporting the dimension as loaded.
       int[] sp = nw.findSpawn();
       world.getChunk(sp[0] >> 4, sp[2] >> 4);
       tracker.loaded(
           id,
-          "chunk " + (sp[0] >> 4) + "," + (sp[2] >> 4) + " generated, spawn " + sp[0] + " " + sp[1] + " " + sp[2]);
+          "chunk "
+              + (sp[0] >> 4)
+              + ","
+              + (sp[2] >> 4)
+              + " generated, spawn "
+              + sp[0]
+              + " "
+              + sp[1]
+              + " "
+              + sp[2]);
     } catch (Throwable t) {
       tracker.failed(id, t.toString(), t);
     }
   }
 
-  /** Vanilla does this for its own worlds when it prepares them. Forced chunks are saved, tickets are not. */
+  /**
+   * Vanilla does this for its own worlds when it prepares them. Forced chunks are saved, tickets
+   * are not.
+   */
   private static void reinstateForcedChunks(ServerWorld world) {
     ForcedChunkState forced =
-        world.getPersistentStateManager().get(ForcedChunkState::fromNbt, ForcedChunkState.CHUNKS_KEY);
+        world
+            .getPersistentStateManager()
+            .get(ForcedChunkState::fromNbt, ForcedChunkState.CHUNKS_KEY);
     if (forced == null) return;
     it.unimi.dsi.fastutil.longs.LongIterator it = forced.getChunks().iterator();
     while (it.hasNext()) world.getChunkManager().setChunkForced(new ChunkPos(it.nextLong()), true);
   }
 
   /** Adds the dimension type to the server registry, or reuses it when this id exists already. */
-  private RegistryEntry<DimensionType> registerType(DynamicRegistryManager access, Identifier rl, Dimension d) {
+  private RegistryEntry<DimensionType> registerType(
+      DynamicRegistryManager access, Identifier rl, Dimension d) {
     Registry<DimensionType> reg = access.get(Registry.DIMENSION_TYPE_KEY);
     RegistryKey<DimensionType> key = RegistryKey.of(Registry.DIMENSION_TYPE_KEY, rl);
     Optional<RegistryEntry<DimensionType>> existing = reg.getEntry(key);
@@ -266,14 +293,18 @@ public final class FabricDimensionBackend implements DimensionBackend {
         new Identifier(t.effects),
         (float) t.ambientLight,
         new DimensionType.MonsterSettings(
-            t.piglinSafe, t.hasRaids, UniformIntProvider.create(0, t.monsterSpawnLightLevel), t.monsterSpawnBlockLightLimit));
+            t.piglinSafe,
+            t.hasRaids,
+            UniformIntProvider.create(0, t.monsterSpawnLightLevel),
+            t.monsterSpawnBlockLightLimit));
   }
 
   // ---- lookup and teleport ----
 
   /** The live world of a dimension, or null. Works for vanilla ids too. */
   static ServerWorld worldOf(MinecraftServer s, DimensionId id) {
-    return s.getWorld(RegistryKey.of(Registry.WORLD_KEY, new Identifier(id.namespace(), id.path())));
+    return s.getWorld(
+        RegistryKey.of(Registry.WORLD_KEY, new Identifier(id.namespace(), id.path())));
   }
 
   @Override
@@ -284,7 +315,8 @@ public final class FabricDimensionBackend implements DimensionBackend {
     if (s == null) return false;
     ServerWorld dest = worldOf(s, id);
     if (dest == null) {
-      log.warn("[Dimensions] Teleport to {} failed: the dimension is not loaded ({}).", id, state(id));
+      log.warn(
+          "[Dimensions] Teleport to {} failed: the dimension is not loaded ({}).", id, state(id));
       return false;
     }
     Runnable run = () -> move(e, dest, x, y, z);
@@ -316,7 +348,8 @@ public final class FabricDimensionBackend implements DimensionBackend {
     int y;
     int z;
     if (world.getChunkManager().getChunkGenerator() instanceof FabricChunkGenerator) {
-      int[] sp = ((FabricChunkGenerator) world.getChunkManager().getChunkGenerator()).world().findSpawn();
+      int[] sp =
+          ((FabricChunkGenerator) world.getChunkManager().getChunkGenerator()).world().findSpawn();
       x = sp[0];
       y = sp[1];
       z = sp[2];
@@ -334,11 +367,13 @@ public final class FabricDimensionBackend implements DimensionBackend {
   private static void move(Entity e, ServerWorld dest, double x, double y, double z) {
     dest.getChunk((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4); // Generate before arriving.
     if (e.world == dest) {
-      if (e instanceof ServerPlayerEntity) ((ServerPlayerEntity) e).networkHandler.requestTeleport(x, y, z, e.getYaw(), e.getPitch());
+      if (e instanceof ServerPlayerEntity)
+        ((ServerPlayerEntity) e).networkHandler.requestTeleport(x, y, z, e.getYaw(), e.getPitch());
       else e.requestTeleport(x, y, z);
       return;
     }
-    FabricDimensions.teleport(e, dest, new TeleportTarget(new Vec3d(x, y, z), Vec3d.ZERO, e.getYaw(), e.getPitch()));
+    FabricDimensions.teleport(
+        e, dest, new TeleportTarget(new Vec3d(x, y, z), Vec3d.ZERO, e.getYaw(), e.getPitch()));
   }
 
   /** Chunk progress listener that does nothing. */

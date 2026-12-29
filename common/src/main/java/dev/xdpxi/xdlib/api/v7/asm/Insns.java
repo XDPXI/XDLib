@@ -22,8 +22,7 @@ public final class Insns {
     return node.methods.stream()
         .filter(m -> name.equals(m.name))
         .findFirst()
-        .orElseThrow(
-            () -> new NoSuchElementException("No method " + name + " in " + node.name));
+        .orElseThrow(() -> new NoSuchElementException("No method " + name + " in " + node.name));
   }
 
   /** Returns the first instruction in the method that matches. Throws if none matches. */
@@ -43,7 +42,10 @@ public final class Insns {
 
   /** Finds the first store ({@code ASTORE}) of a local variable slot. */
   public static AbstractInsnNode findAStore(MethodNode method, int slot) {
-    return find(method, i -> i instanceof VarInsnNode
+    return find(
+        method,
+        i ->
+            i instanceof VarInsnNode
                 && i.getOpcode() == Opcodes.ASTORE
                 && ((VarInsnNode) i).var == slot);
   }
@@ -74,7 +76,8 @@ public final class Insns {
    * Builds a call to a static method. The given local variable slots are pushed as arguments
    * ({@code ALOAD}), in order, before the call.
    */
-  public static InsnList callStatic(String owner, String name, String descriptor, int... objectSlots) {
+  public static InsnList callStatic(
+      String owner, String name, String descriptor, int... objectSlots) {
     InsnList list = new InsnList();
     for (int slot : objectSlots) {
       list.add(new VarInsnNode(Opcodes.ALOAD, slot));
@@ -83,8 +86,12 @@ public final class Insns {
     return list;
   }
 
-  /** Same as {@link #callStatic(String, String, String, int...)}, using a {@link Type} method descriptor. */
-  public static InsnList callStatic(String owner, String name, Type methodType, int... objectSlots) {
+  /**
+   * Same as {@link #callStatic(String, String, String, int...)}, using a {@link Type} method
+   * descriptor.
+   */
+  public static InsnList callStatic(
+      String owner, String name, Type methodType, int... objectSlots) {
     return callStatic(owner, name, methodType.getDescriptor(), objectSlots);
   }
 
@@ -94,7 +101,8 @@ public final class Insns {
   }
 
   /** Inserts a copy of the list before every {@code RETURN} in the method. */
-  public static void insertBeforeReturns(MethodNode method, java.util.function.Supplier<InsnList> list) {
+  public static void insertBeforeReturns(
+      MethodNode method, java.util.function.Supplier<InsnList> list) {
     for (AbstractInsnNode ret : returns(method)) {
       method.instructions.insertBefore(ret, list.get());
     }

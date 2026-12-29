@@ -20,18 +20,17 @@ final class DimensionChunkGenerator extends ChunkGenerator {
   private final BlockCache blocks;
   private final List<BlockPopulator> populators;
 
-  DimensionChunkGenerator(SamplerHolder holder, BlockCache blocks, List<BlockPopulator> populators) {
+  DimensionChunkGenerator(
+      SamplerHolder holder, BlockCache blocks, List<BlockPopulator> populators) {
     this.holder = holder;
     this.blocks = blocks;
     this.populators = populators;
   }
 
   @Override
-  public void generateNoise(
-      WorldInfo info, Random random, int chunkX, int chunkZ, ChunkData data) {
+  public void generateNoise(WorldInfo info, Random random, int chunkX, int chunkZ, ChunkData data) {
     TerrainSampler s = holder.sampler(info.getSeed());
-    s.fillChunk(
-        chunkX, chunkZ, (x, y, z, block) -> data.setBlock(x, y, z, blocks.get(block)));
+    s.fillChunk(chunkX, chunkZ, (x, y, z, block) -> data.setBlock(x, y, z, blocks.get(block)));
   }
 
   @Override
@@ -87,7 +86,8 @@ final class DimensionChunkGenerator extends ChunkGenerator {
           if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
           int x = dx * step, z = dz * step;
           int y = s.surfaceY(x, z);
-          if (y >= d.type.minY && y + 1 >= fc.seaLevel) return new Location(world, x + 0.5, y + 1, z + 0.5);
+          if (y >= d.type.minY && y + 1 >= fc.seaLevel)
+            return new Location(world, x + 0.5, y + 1, z + 0.5);
         }
       }
     }

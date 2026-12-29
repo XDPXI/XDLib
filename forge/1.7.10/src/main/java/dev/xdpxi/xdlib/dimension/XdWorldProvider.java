@@ -18,7 +18,8 @@ public final class XdWorldProvider extends WorldProvider {
   @Override
   protected void registerWorldChunkManager() {
     ForgeDimensionBackend.Live l = live();
-    if (l == null) throw new IllegalStateException("No XDLib dimension has the numeric id " + dimensionId);
+    if (l == null)
+      throw new IllegalStateException("No XDLib dimension has the numeric id " + dimensionId);
     Dimension d = l.def();
     this.hasNoSky = !d.type.hasSkylight;
     this.isHellWorld = d.type.ultrawarm && d.type.hasCeiling;
@@ -64,7 +65,8 @@ public final class XdWorldProvider extends WorldProvider {
   @Override
   public float calculateCelestialAngle(long worldTime, float partialTicks) {
     Long fixed = live().def().time.fixedTime;
-    return super.calculateCelestialAngle(fixed != null ? fixed.longValue() : worldTime, partialTicks);
+    return super.calculateCelestialAngle(
+        fixed != null ? fixed.longValue() : worldTime, partialTicks);
   }
 
   @Override

@@ -189,7 +189,8 @@ public final class DatapackWriter {
     WorldGen g = d.worldGen;
     if (!d.gameRules.isEmpty())
       pack.warnings.add(
-          p + "per dimension game rules are not supported on datapack backends (rules are global).");
+          p
+              + "per dimension game rules are not supported on datapack backends (rules are global).");
     if (d.time.timeSpeed != 1.0 || !d.time.daylightCycle)
       pack.warnings.add(p + "time.timeSpeed and time.daylightCycle need a native backend.");
     if (d.weather.behavior == WeatherSettings.Behavior.RAIN
@@ -662,8 +663,7 @@ public final class DatapackWriter {
         placed = id.namespace() + ":" + id.path() + "/" + name;
         if (!pack.files.containsKey(file("worldgen/placed_feature", placed))) {
           pack.put(file("worldgen/configured_feature", placed), Json.write(configured(d, f)));
-          pack.put(
-              file("worldgen/placed_feature", placed), Json.write(placedFeature(f, placed)));
+          pack.put(file("worldgen/placed_feature", placed), Json.write(placedFeature(f, placed)));
         }
       }
       @SuppressWarnings("unchecked")
@@ -768,7 +768,8 @@ public final class DatapackWriter {
       case PATCH:
         {
           if (profile.patchAsPlacement)
-            return obj("type", "minecraft:simple_block", "config", obj("to_place", provider(f.block)));
+            return obj(
+                "type", "minecraft:simple_block", "config", obj("to_place", provider(f.block)));
           Object inner =
               obj(
                   "feature",
@@ -792,7 +793,8 @@ public final class DatapackWriter {
         }
       case LAKE:
         {
-          Map<String, Object> cfg = obj("fluid", provider(f.block), "barrier", provider(sc.stoneBlock));
+          Map<String, Object> cfg =
+              obj("fluid", provider(f.block), "barrier", provider(sc.stoneBlock));
           if (profile.belowTrunkAndLakePredicates) {
             cfg.put("can_place_feature", obj("type", "minecraft:true"));
             cfg.put(
@@ -879,8 +881,10 @@ public final class DatapackWriter {
       m.add(obj("type", "minecraft:count", "count", p.count));
     }
     if (f.kind == FeatureKind.LAKE) {
-      // Lakes read blocks and biomes up to 10 blocks around their origin. On 1.21.x a lake near a chunk
-      // edge asks for a chunk outside the generation region and crashes chunk generation, so the origin
+      // Lakes read blocks and biomes up to 10 blocks around their origin. On 1.21.x a lake near a
+      // chunk
+      // edge asks for a chunk outside the generation region and crashes chunk generation, so the
+      // origin
       // stays in the middle of the chunk.
       m.add(
           obj(

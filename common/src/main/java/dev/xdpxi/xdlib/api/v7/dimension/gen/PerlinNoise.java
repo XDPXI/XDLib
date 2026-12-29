@@ -62,10 +62,7 @@ public final class PerlinNoise implements NoiseFunction {
                 lerp(u, grad(p[ab], xf, yf - 1, zf), grad(p[bb], xf - 1, yf - 1, zf))),
             lerp(
                 v,
-                lerp(
-                    u,
-                    grad(p[aa + 1], xf, yf, zf - 1),
-                    grad(p[ba + 1], xf - 1, yf, zf - 1)),
+                lerp(u, grad(p[aa + 1], xf, yf, zf - 1), grad(p[ba + 1], xf - 1, yf, zf - 1)),
                 lerp(
                     u,
                     grad(p[ab + 1], xf, yf - 1, zf - 1),

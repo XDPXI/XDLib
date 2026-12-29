@@ -31,8 +31,8 @@ import java.util.Properties;
  *       {@code server.properties}. It is written before the server loads the world.
  *   <li>Client: {@code saves/<each world>/datapacks/xdlib_dimensions}, in every folder that has a
  *       {@code level.dat}. A world that is already open picks it up on the next load.
- *   <li>Export: system property {@code xdlib.dimensions.export=<folder>} also writes the pack there.
- *       Copy it into your mod's resources to ship it inside the jar.
+ *   <li>Export: system property {@code xdlib.dimensions.export=<folder>} also writes the pack
+ *       there. Copy it into your mod's resources to ship it inside the jar.
  * </ul>
  *
  * <p>Property {@code xdlib.dimensions.install} chooses {@code auto} (default), {@code server},
@@ -154,9 +154,13 @@ public final class DatapackBackend implements DimensionBackend {
   private List<Path> targets(ApplyReport report) {
     List<Path> out = new ArrayList<>();
     if (exportDir != null) out.add(exportDir);
-    InstallMode m = mode == InstallMode.AUTO ? (dedicatedServer ? InstallMode.SERVER : InstallMode.SAVES) : mode;
+    InstallMode m =
+        mode == InstallMode.AUTO
+            ? (dedicatedServer ? InstallMode.SERVER : InstallMode.SAVES)
+            : mode;
     if (m == InstallMode.SERVER) {
-      out.add(gameDir.resolve(levelName()).resolve("datapacks").resolve(DatapackInstaller.PACK_NAME));
+      out.add(
+          gameDir.resolve(levelName()).resolve("datapacks").resolve(DatapackInstaller.PACK_NAME));
     } else if (m == InstallMode.SAVES) {
       Path saves = gameDir.resolve("saves");
       if (Files.isDirectory(saves)) {
@@ -181,7 +185,9 @@ public final class DatapackBackend implements DimensionBackend {
     if (Files.isRegularFile(props)) {
       try {
         Properties p = new Properties();
-        p.load(new java.io.StringReader(new String(Files.readAllBytes(props), StandardCharsets.UTF_8)));
+        p.load(
+            new java.io.StringReader(
+                new String(Files.readAllBytes(props), StandardCharsets.UTF_8)));
         String n = p.getProperty("level-name");
         if (n != null && !n.trim().isEmpty()) return n.trim();
       } catch (IOException | RuntimeException ignored) {

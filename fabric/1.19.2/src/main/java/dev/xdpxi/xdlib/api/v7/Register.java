@@ -9,7 +9,6 @@ import java.util.function.Supplier;
 import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.Material;
-import net.minecraft.item.ArmorItem;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.item.ArmorMaterial;
 import net.minecraft.item.BlockItem;
@@ -120,8 +119,9 @@ public class Register {
   /**
    * Registers an armor material in the game.
    *
-   * <p>Prior to Minecraft 1.21 (and before 1.20, which uses EquipmentSlot instead of ArmorItem.Type), ArmorMaterial is a plain interface rather than a registry entry, so
-   * instances are simply constructed and referenced directly by ArmorItem.
+   * <p>Prior to Minecraft 1.21 (and before 1.20, which uses EquipmentSlot instead of
+   * ArmorItem.Type), ArmorMaterial is a plain interface rather than a registry entry, so instances
+   * are simply constructed and referenced directly by ArmorItem.
    *
    * @param id The ID of the armor material (used as the texture name).
    * @param defensePoints A map of armor types to their defense points.

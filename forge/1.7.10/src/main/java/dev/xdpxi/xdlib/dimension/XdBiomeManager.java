@@ -62,7 +62,8 @@ final class XdBiomeManager extends WorldChunkManager {
   }
 
   @Override
-  public BiomeGenBase[] getBiomeGenAt(BiomeGenBase[] reuse, int x, int z, int w, int d, boolean cache) {
+  public BiomeGenBase[] getBiomeGenAt(
+      BiomeGenBase[] reuse, int x, int z, int w, int d, boolean cache) {
     return fill(reuse, x, z, w, d);
   }
 

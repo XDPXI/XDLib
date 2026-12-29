@@ -8,28 +8,40 @@ import java.util.function.Consumer;
 public class NoiseConfig {
   public TerrainShape shape = TerrainShape.SURFACE;
   public List<NoiseLayer> layers = new ArrayList<>();
+
   /** Stretches all horizontal features. 2 makes every feature twice as wide. */
   public double scale = 1.0;
+
   /** Height in blocks that a combined noise value of 1 moves the surface. */
   public double amplitude = 40.0;
+
   /** Surface height in blocks when the noise is 0. */
   public double baseHeight = 64.0;
+
   /** Blocks per density step. Small values make steep cliffs. Large values make gentle slopes. */
   public double smoothing = 24.0;
+
   /** Optional curve that reshapes the combined noise. Sorted by input. Empty means linear. */
   public List<ProfilePoint> profile = new ArrayList<>();
+
   /** Lowest allowed surface height, or null. */
   public Double minHeight;
+
   /** Highest allowed surface height, or null. */
   public Double maxHeight;
+
   /** ISLANDS only: noise value above which an island exists. */
   public double islandThreshold = 0.1;
+
   /** ISLANDS only: vertical centre of the islands. */
   public double islandCenterY = 64.0;
+
   /** ISLANDS only: half thickness of an island at its centre, in blocks. */
   public double islandThickness = 24.0;
+
   /** CAVERN only: height of the floor above the dimension bottom. */
   public double floorHeight = 32.0;
+
   /** CAVERN only: distance of the ceiling below the dimension top. */
   public double ceilingDepth = 32.0;
 

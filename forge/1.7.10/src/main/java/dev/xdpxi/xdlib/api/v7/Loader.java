@@ -30,8 +30,7 @@ public final class Loader {
    * @return A string representing the mod's version, or {@code null} if the mod is not found.
    */
   public static String getModVersion(String modID) {
-    ModContainer container =
-        cpw.mods.fml.common.Loader.instance().getIndexedModList().get(modID);
+    ModContainer container = cpw.mods.fml.common.Loader.instance().getIndexedModList().get(modID);
     return container == null ? null : container.getVersion();
   }
 }

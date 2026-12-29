@@ -27,10 +27,12 @@ public class Dimension {
   public TimeSettings time = new TimeSettings();
   public WeatherSettings weather = new WeatherSettings();
   public RespawnSettings respawn = new RespawnSettings();
+
   /** Per dimension game rules. Native backends only, see the docs. */
   public Map<String, String> gameRules = new LinkedHashMap<>();
 
   public WorldGen worldGen = WorldGen.preset(WorldGenPreset.OVERWORLD);
+
   /** Free form values for your own use. Saved and loaded with the dimension. */
   public Map<String, String> metadata = new LinkedHashMap<>();
 
@@ -117,7 +119,9 @@ public class Dimension {
       return this;
     }
 
-    /** Sets a game rule for this dimension only. Value {@code "true"}, {@code "false"} or a number. */
+    /**
+     * Sets a game rule for this dimension only. Value {@code "true"}, {@code "false"} or a number.
+     */
     public Builder gameRule(String name, Object value) {
       d.gameRules.put(name, String.valueOf(value));
       return this;

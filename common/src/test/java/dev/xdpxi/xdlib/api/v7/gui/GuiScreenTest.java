@@ -129,12 +129,11 @@ class GuiScreenTest {
     GuiScreen screen =
         Gui.createScreen()
             .build()
-            .onLayout(
-                (s, w, h) -> {
-                  layouts.incrementAndGet();
-                  size.set(new int[] {w, h});
-                  b.setPosition(w / 2 - 50, h / 2);
-                });
+            .onLayout((s, w, h) -> {
+              layouts.incrementAndGet();
+              size.set(new int[] {w, h});
+              b.setPosition(w / 2 - 50, h / 2);
+            });
     screen.add(b);
     Gui.open(screen);
     assertEquals(1, layouts.get());
@@ -153,7 +152,11 @@ class GuiScreenTest {
   void onInitRunsOnceAndResizeHandlerOnRebuild() {
     AtomicInteger init = new AtomicInteger();
     AtomicInteger resize = new AtomicInteger();
-    GuiScreen screen = Gui.createScreen().build().onInit(s -> init.incrementAndGet()).onResize((w, h) -> resize.incrementAndGet());
+    GuiScreen screen =
+        Gui.createScreen()
+            .build()
+            .onInit(s -> init.incrementAndGet())
+            .onResize((w, h) -> resize.incrementAndGet());
     Gui.open(screen);
     screen.rebuild();
     screen.rebuild();
@@ -183,7 +186,12 @@ class GuiScreenTest {
     AtomicReference<String> changed = new AtomicReference<>();
     AtomicReference<String> submitted = new AtomicReference<>();
     GuiTextField field =
-        Gui.textField().hint("Name").maxLength(10).onChange(changed::set).onSubmit(submitted::set).build();
+        Gui.textField()
+            .hint("Name")
+            .maxLength(10)
+            .onChange(changed::set)
+            .onSubmit(submitted::set)
+            .build();
     GuiScreen screen = Gui.createScreen().build();
     screen.add(field);
     Gui.open(screen);
@@ -349,7 +357,8 @@ class GuiScreenTest {
     try {
       NullRenderer r = new NullRenderer();
       Hud.render(r, backend, 0f);
-      assertTrue(r.calls.stream().anyMatch(c -> c.startsWith("text XDLib HUD")), r.calls.toString());
+      assertTrue(
+          r.calls.stream().anyMatch(c -> c.startsWith("text XDLib HUD")), r.calls.toString());
       assertTrue(r.stack.isEmpty());
     } finally {
       for (GuiOverlay o : Hud.overlays()) {

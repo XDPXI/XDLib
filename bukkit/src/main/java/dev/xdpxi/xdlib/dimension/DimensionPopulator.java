@@ -52,7 +52,12 @@ final class DimensionPopulator extends BlockPopulator {
       try {
         placeStructure(def, region, access, sampler, chunkX, chunkZ);
       } catch (RuntimeException e) {
-        log.warn("[Dimensions] Structure {} failed at chunk {},{}: {}", def.id, chunkX, chunkZ, e.toString());
+        log.warn(
+            "[Dimensions] Structure {} failed at chunk {},{}: {}",
+            def.id,
+            chunkX,
+            chunkZ,
+            e.toString());
       }
     }
   }
@@ -64,7 +69,12 @@ final class DimensionPopulator extends BlockPopulator {
       TerrainSampler sampler,
       int chunkX,
       int chunkZ) {
-    Random rng = new Random(holder.seed() ^ (chunkX * 341873128712L) ^ (chunkZ * 132897987541L) ^ StructurePlacement.salt(def));
+    Random rng =
+        new Random(
+            holder.seed()
+                ^ (chunkX * 341873128712L)
+                ^ (chunkZ * 132897987541L)
+                ^ StructurePlacement.salt(def));
     if (!def.biomes.isEmpty()) {
       String biome = sampler.biomeAt((chunkX << 4) + 8, (chunkZ << 4) + 8).id;
       if (!def.biomes.contains(biome)) return;
@@ -77,14 +87,19 @@ final class DimensionPopulator extends BlockPopulator {
       if (failed.put(tpl, Boolean.TRUE) == null)
         log.warn(
             "[Dimensions] Structure {} is {}x{} blocks wide. The native backend places at most {}x{}.",
-            def.id, size.getBlockX(), size.getBlockZ(), MAX_TEMPLATE_SIZE, MAX_TEMPLATE_SIZE);
+            def.id,
+            size.getBlockX(),
+            size.getBlockZ(),
+            MAX_TEMPLATE_SIZE,
+            MAX_TEMPLATE_SIZE);
       return;
     }
     int ox = (chunkX << 4) + 8 - size.getBlockX() / 2;
     int oz = (chunkZ << 4) + 8 - size.getBlockZ() / 2;
     int y;
     if (def.onSurface) {
-      int top = NativeFeatures.surfaceY(access, ox + size.getBlockX() / 2, oz + size.getBlockZ() / 2);
+      int top =
+          NativeFeatures.surfaceY(access, ox + size.getBlockX() / 2, oz + size.getBlockZ() / 2);
       if (top == Integer.MIN_VALUE) return;
       y = top + def.startY;
     } else {
@@ -96,9 +111,17 @@ final class DimensionPopulator extends BlockPopulator {
     int maxY = minY + holder.dimension().type.height;
     if (y < minY || y + size.getBlockY() > maxY) return;
     if (!region.isInRegion(ox, y, oz)
-        || !region.isInRegion(ox + size.getBlockX() - 1, y + size.getBlockY() - 1, oz + size.getBlockZ() - 1))
-      return;
-    s.place(region, new BlockVector(ox, y, oz), false, StructureRotation.NONE, Mirror.NONE, -1, 1.0f, rng);
+        || !region.isInRegion(
+            ox + size.getBlockX() - 1, y + size.getBlockY() - 1, oz + size.getBlockZ() - 1)) return;
+    s.place(
+        region,
+        new BlockVector(ox, y, oz),
+        false,
+        StructureRotation.NONE,
+        Mirror.NONE,
+        -1,
+        1.0f,
+        rng);
   }
 
   private Structure load(StructureDef def, StructureTemplate tpl) {

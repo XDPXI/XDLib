@@ -24,8 +24,8 @@ import java.util.List;
  * screen has one row per field: a button for a boolean, a text field for a number, a string or a
  * list. A list is typed as values with commas between them.
  *
- * <p>Nothing changes while the player edits. The screen writes the values to the live config
- * object and to the file only when the player presses the save button.
+ * <p>Nothing changes while the player edits. The screen writes the values to the live config object
+ * and to the file only when the player presses the save button.
  *
  * <p>Use {@link Hidden} to leave a field out, {@link Range} to limit a number, and {@link Comment}
  * for the tooltip.
@@ -218,9 +218,7 @@ public final class ConfigScreen {
     private void update() {
       if (button != null) {
         button.setText(
-            draft
-                ? GuiText.literal("On").color(0x55FF55)
-                : GuiText.literal("Off").color(0xFF5555));
+            draft ? GuiText.literal("On").color(0x55FF55) : GuiText.literal("Off").color(0xFF5555));
       }
       refresh();
     }
@@ -231,11 +229,10 @@ public final class ConfigScreen {
           Gui.button()
               .size(CONTROL_WIDTH, 20)
               .tooltip(tooltip)
-              .onClick(
-                  b -> {
-                    draft = !draft;
-                    update();
-                  })
+              .onClick(b -> {
+                draft = !draft;
+                update();
+              })
               .build();
       control = button;
       update();
@@ -336,11 +333,10 @@ public final class ConfigScreen {
               .text(initial)
               .maxLength(kind == Kind.LIST ? 2048 : 256)
               .tooltip(tooltip)
-              .onChange(
-                  value -> {
-                    text.setTextColor(isValid() ? COLOR_TEXT : GuiColor.RED);
-                    refresh();
-                  });
+              .onChange(value -> {
+                text.setTextColor(isValid() ? COLOR_TEXT : GuiColor.RED);
+                refresh();
+              });
       if (kind == Kind.INT || kind == Kind.LONG) {
         b.filter(s -> s.matches("[-+]?\\d*"));
       } else if (kind == Kind.FLOAT || kind == Kind.DOUBLE) {
@@ -382,8 +378,7 @@ public final class ConfigScreen {
 
     View(String modId, String title, Object nativeParent) {
       entries = ConfigRegistry.configsOf(modId);
-      screen =
-          Gui.createScreen().title(GuiText.literal(title)).nativeParent(nativeParent).build();
+      screen = Gui.createScreen().title(GuiText.literal(title)).nativeParent(nativeParent).build();
 
       titleLabel =
           Gui.label()
@@ -410,8 +405,7 @@ public final class ConfigScreen {
               .size(100, 20)
               .onClick(b -> resetAll())
               .build();
-      cancelButton =
-          Gui.button().text("Cancel").size(100, 20).onClick(b -> screen.close()).build();
+      cancelButton = Gui.button().text("Cancel").size(100, 20).onClick(b -> screen.close()).build();
       saveButton =
           Gui.button().text("Save and close").size(100, 20).onClick(b -> saveAndClose()).build();
 
@@ -440,7 +434,8 @@ public final class ConfigScreen {
         try {
           defaults = ConfigManager.newDefaults(instance.getClass());
         } catch (IOException e) {
-          log.warn("[XDLib] - Config '{}' has no default instance: {}", entry.name(), e.getMessage());
+          log.warn(
+              "[XDLib] - Config '{}' has no default instance: {}", entry.name(), e.getMessage());
         }
 
         for (Field field : fields) {
@@ -461,7 +456,8 @@ public final class ConfigScreen {
             resets.add(new Object[] {editor, defaultValue, defaults != null});
             y += ROW_HEIGHT;
           } catch (IllegalAccessException | RuntimeException e) {
-            log.warn("[XDLib] - Config '{}': cannot edit field '{}'", entry.name(), field.getName());
+            log.warn(
+                "[XDLib] - Config '{}': cannot edit field '{}'", entry.name(), field.getName());
           }
         }
       }

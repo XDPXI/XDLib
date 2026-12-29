@@ -13,7 +13,8 @@ public class Main {
   public Main() {
     log.info("[XDLib] - Initializing...");
 
-    dev.xdpxi.xdlib.dimension.ForgeDimensionBackend dims = new dev.xdpxi.xdlib.dimension.ForgeDimensionBackend();
+    dev.xdpxi.xdlib.dimension.ForgeDimensionBackend dims =
+        new dev.xdpxi.xdlib.dimension.ForgeDimensionBackend();
     dims.hook();
     dev.xdpxi.xdlib.api.v7.dimension.Dimensions.setBackend(dims);
 

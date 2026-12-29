@@ -14,29 +14,39 @@ public class StructureDef {
 
   /** Id. Without a namespace it lives in the dimension's namespace. */
   public String id;
+
   /** Templates to pick from by weight. */
   public List<StructureTemplate> templates = new ArrayList<>();
+
   /** Average distance between structures, in chunks. Must be larger than {@link #separation}. */
   public int spacing = 24;
+
   /** Minimum distance between structures, in chunks. */
   public int separation = 8;
+
   /** Random salt. Null derives a stable value from the id. */
   public Integer salt;
+
   /** Chance that a spread slot holds a structure, 0 to 1. */
   public double frequency = 1.0;
+
   /** Biomes it can generate in. Empty means every biome of the dimension. */
   public List<String> biomes = new ArrayList<>();
 
   public GenerationStep step = GenerationStep.SURFACE_STRUCTURES;
   public Adaptation adaptation = Adaptation.BEARD_THIN;
+
   /** True: the structure sits on the terrain surface. False: it sits at {@link #startY}. */
   public boolean onSurface = true;
+
   /** Offset from the surface (onSurface) or absolute y (otherwise). */
   public int startY = 0;
+
   /** Native backends: lowest and highest y for the start. Null means no limit. */
   public Integer minY;
 
   public Integer maxY;
+
   /** Jigsaw reach from the start, in blocks. 7 to 128. */
   public int maxDistanceFromCenter = 80;
 

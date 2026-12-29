@@ -4,10 +4,13 @@ package dev.xdpxi.xdlib.api.v7.dimension;
 public class TimeSettings {
   /** Locks the time of day to this tick (0 to 24000), or null for a normal day cycle. */
   public Long fixedTime;
+
   /** Time of day when the dimension is first created. Null keeps the default. */
   public Long startTime;
+
   /** Native backends: false stops the day cycle. */
   public boolean daylightCycle = true;
+
   /** Native backends: day speed. 2 makes days twice as fast, 0.5 half as fast. */
   public double timeSpeed = 1.0;
 

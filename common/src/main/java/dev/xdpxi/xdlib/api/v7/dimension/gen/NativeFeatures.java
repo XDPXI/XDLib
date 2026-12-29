@@ -151,8 +151,9 @@ public final class NativeFeatures {
       cz += dz;
       String cur = w.get(bx, by, bz);
       if (cur == null || !replaceable(f, cur, stone, deep)) continue;
-      if (f.airExposureDiscard > 0 && touchesAir(w, bx, by, bz) && r.nextDouble() < f.airExposureDiscard)
-        continue;
+      if (f.airExposureDiscard > 0
+          && touchesAir(w, bx, by, bz)
+          && r.nextDouble() < f.airExposureDiscard) continue;
       String block = f.block;
       if (f.deepBlock != null && deep != null && cur.equals(deep)) block = f.deepBlock;
       if (w.set(bx, by, bz, block)) placed++;
@@ -187,7 +188,8 @@ public final class NativeFeatures {
       for (String g : f.ground) ok |= BlockSpec.parse(g).toString().equals(ground);
       if (!ok) return;
     } else if (!isSoilLike(ground)) return;
-    int h = f.minHeight + (f.maxHeight > f.minHeight ? r.nextInt(f.maxHeight - f.minHeight + 1) : 0);
+    int h =
+        f.minHeight + (f.maxHeight > f.minHeight ? r.nextInt(f.maxHeight - f.minHeight + 1) : 0);
     int rad = f.foliageRadius;
     if (y + h + 2 >= w.maxY()) return;
     for (int i = 0; i < h; i++) {
@@ -254,7 +256,8 @@ public final class NativeFeatures {
         double e = (dx * dx) / (double) (rx * rx) + (dz * dz) / (double) (rz * rz);
         if (e > 1.0) continue;
         int d = (int) Math.round(depth * (1 - e));
-        for (int dy = 0; dy < d; dy++) w.set(x + dx, y - 1 - dy, z + dz, dy == 0 ? f.block : f.block);
+        for (int dy = 0; dy < d; dy++)
+          w.set(x + dx, y - 1 - dy, z + dz, dy == 0 ? f.block : f.block);
         // Clear what stood above the pool.
         for (int dy = 0; dy < 4; dy++) {
           String b = w.get(x + dx, y + dy, z + dz);

@@ -4,8 +4,8 @@ import java.util.Objects;
 import java.util.function.BooleanSupplier;
 
 /**
- * A HUD element. Register it with {@link Hud#register}. The manager draws it every frame, in
- * order of layer then priority, at its anchor, offset and scale.
+ * A HUD element. Register it with {@link Hud#register}. The manager draws it every frame, in order
+ * of layer then priority, at its anchor, offset and scale.
  *
  * <p>Create overlays with {@link Hud#overlay(String)} or the shortcuts {@link Hud#text}, {@link
  * Hud#texture} and {@link Hud#indicator}.
@@ -158,7 +158,9 @@ public final class GuiOverlay {
     if (!enabled || !visible || renderer == null) {
       return false;
     }
-    if ((hudHidden && hideWithHud) || (screenOpen && hideWithScreen) || (debugOpen && hideWithDebug)) {
+    if ((hudHidden && hideWithHud)
+        || (screenOpen && hideWithScreen)
+        || (debugOpen && hideWithDebug)) {
       return false;
     }
     return visibleWhen == null || visibleWhen.getAsBoolean();

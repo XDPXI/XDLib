@@ -4,6 +4,7 @@ package dev.xdpxi.xdlib.api.v7.dimension;
 public class RespawnSettings {
   /** Dimension id where players without a bed or anchor respawn. Null uses the game default. */
   public String respawnDimension;
+
   /** Native backends: a bed in a dimension where beds do not work explodes, as in the Nether. */
   public boolean bedExplodes = true;
 

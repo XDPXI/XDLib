@@ -2,6 +2,7 @@ package dev.xdpxi.xdlib.dimension;
 
 import static dev.xdpxi.xdlib.Common.log;
 
+import com.mojang.serialization.Lifecycle;
 import dev.xdpxi.xdlib.api.v7.dimension.Dimension;
 import dev.xdpxi.xdlib.api.v7.dimension.DimensionId;
 import dev.xdpxi.xdlib.api.v7.dimension.gen.NativeWorld;
@@ -46,7 +47,6 @@ import net.minecraftforge.event.level.LevelEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.fml.loading.FMLPaths;
-import com.mojang.serialization.Lifecycle;
 import org.jetbrains.annotations.Nullable;
 
 /**
@@ -61,12 +61,12 @@ import org.jetbrains.annotations.Nullable;
  *       MappedRegistry.unfreeze()}, then frozen again), because the login and respawn packets name
  *       dimension types by registry key. Clients that join later receive it with the login packet.
  *   <li>A {@link ServerLevel} with a custom {@code ChunkGenerator} is built and put into the
- *       server's level map ({@code forgeGetWorldMap}). The {@link LevelStem} is <em>not</em> added to the world generation
- *       settings, so level.dat never refers to the custom generator and the world still opens
- *       without XDLib.
+ *       server's level map ({@code forgeGetWorldMap}). The {@link LevelStem} is <em>not</em> added
+ *       to the world generation settings, so level.dat never refers to the custom generator and the
+ *       world still opens without XDLib.
  *   <li>Region files live in {@code <world>/dimensions/<namespace>/<path>} and are saved by the
- *       normal server save. On the next start the same code creates the level again and the
- *       saved chunks load.
+ *       normal server save. On the next start the same code creates the level again and the saved
+ *       chunks load.
  * </ol>
  */
 public final class ForgeDimensionBackend implements DimensionBackend {
@@ -125,7 +125,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
 
   private static java.util.List<String> unsupported(Dimension d) {
     java.util.List<String> out = new java.util.ArrayList<>();
-    if (!d.gameRules.isEmpty()) out.add("per dimension game rules are ignored on Minecraft 1.19.2.");
+    if (!d.gameRules.isEmpty())
+      out.add("per dimension game rules are ignored on Minecraft 1.19.2.");
     if (d.weather.behavior != dev.xdpxi.xdlib.api.v7.dimension.WeatherSettings.Behavior.VANILLA)
       out.add("weather control is ignored on Minecraft 1.19.2. The overworld weather applies.");
     if (!d.worldGen.structures.custom.isEmpty())
@@ -171,7 +172,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
       ResourceLocation rl = new ResourceLocation(id.namespace(), id.path());
       ResourceKey<Level> levelKey = ResourceKey.create(Registry.DIMENSION_REGISTRY, rl);
       if (s.forgeGetWorldMap().containsKey(levelKey)) {
-        tracker.failed(id, "another mod already owns the level id " + rl + ". Choose a different id.", null);
+        tracker.failed(
+            id, "another mod already owns the level id " + rl + ". Choose a different id.", null);
         return;
       }
       RegistryAccess access = s.registryAccess();
@@ -182,7 +184,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
       XdChunkGenerator gen =
           new XdChunkGenerator(access.registryOrThrow(Registry.STRUCTURE_SET_REGISTRY), biomes, nw);
       LevelStem stem = new LevelStem(type, gen);
-      DerivedLevelData data = new DerivedLevelData(s.getWorldData(), s.getWorldData().overworldData());
+      DerivedLevelData data =
+          new DerivedLevelData(s.getWorldData(), s.getWorldData().overworldData());
       ServerLevel level =
           new ServerLevel(
               s,
@@ -196,36 +199,60 @@ public final class ForgeDimensionBackend implements DimensionBackend {
               overworld.getSeed(),
               com.google.common.collect.ImmutableList.of(),
               false);
-      overworld.getWorldBorder().addListener(new BorderChangeListener.DelegateBorderChangeListener(level.getWorldBorder()));
+      overworld
+          .getWorldBorder()
+          .addListener(
+              new BorderChangeListener.DelegateBorderChangeListener(level.getWorldBorder()));
       s.forgeGetWorldMap().put(levelKey, level);
       s.markWorldsDirty();
       MinecraftForge.EVENT_BUS.post(new LevelEvent.Load(level));
       levels.put(id, level);
       reinstateForcedChunks(level);
-      tracker.created(id, "ServerLevel " + rl + " added to the server, folder dimensions/" + id.namespace() + "/" + id.path());
+      tracker.created(
+          id,
+          "ServerLevel "
+              + rl
+              + " added to the server, folder dimensions/"
+              + id.namespace()
+              + "/"
+              + id.path());
       // Prove the generator works before reporting the dimension as loaded.
       int[] sp = nw.findSpawn();
       level.getChunk(sp[0] >> 4, sp[2] >> 4);
       tracker.loaded(
           id,
-          "chunk " + (sp[0] >> 4) + "," + (sp[2] >> 4) + " generated, spawn " + sp[0] + " " + sp[1] + " " + sp[2]);
+          "chunk "
+              + (sp[0] >> 4)
+              + ","
+              + (sp[2] >> 4)
+              + " generated, spawn "
+              + sp[0]
+              + " "
+              + sp[1]
+              + " "
+              + sp[2]);
     } catch (Throwable t) {
       tracker.failed(id, t.toString(), t);
     }
   }
 
-  /** Vanilla does this for its own levels in prepareLevels. Forced chunks are saved, tickets are not. */
+  /**
+   * Vanilla does this for its own levels in prepareLevels. Forced chunks are saved, tickets are
+   * not.
+   */
   private static void reinstateForcedChunks(ServerLevel level) {
     net.minecraft.world.level.ForcedChunksSavedData forced =
         level.getDataStorage().get(net.minecraft.world.level.ForcedChunksSavedData::load, "chunks");
     if (forced == null) return;
     it.unimi.dsi.fastutil.longs.LongIterator it = forced.getChunks().iterator();
-    while (it.hasNext()) level.getChunkSource().updateChunkForced(new ChunkPos(it.nextLong()), true);
+    while (it.hasNext())
+      level.getChunkSource().updateChunkForced(new ChunkPos(it.nextLong()), true);
     net.minecraftforge.common.world.ForgeChunkManager.reinstatePersistentChunks(level, forced);
   }
 
   /** Adds the dimension type to the server registry, or reuses it when this id exists already. */
-  private Holder<DimensionType> registerType(RegistryAccess access, ResourceLocation rl, Dimension d) {
+  private Holder<DimensionType> registerType(
+      RegistryAccess access, ResourceLocation rl, Dimension d) {
     Registry<DimensionType> reg = access.registryOrThrow(Registry.DIMENSION_TYPE_REGISTRY);
     ResourceKey<DimensionType> key = ResourceKey.create(Registry.DIMENSION_TYPE_REGISTRY, rl);
     java.util.Optional<Holder<DimensionType>> existing = reg.getHolder(key);
@@ -257,11 +284,16 @@ public final class ForgeDimensionBackend implements DimensionBackend {
         t.height,
         t.logicalHeight,
         TagKey.<Block>create(
-            Registry.BLOCK_REGISTRY, new ResourceLocation(t.infiniburn.startsWith("#") ? t.infiniburn.substring(1) : t.infiniburn)),
+            Registry.BLOCK_REGISTRY,
+            new ResourceLocation(
+                t.infiniburn.startsWith("#") ? t.infiniburn.substring(1) : t.infiniburn)),
         new ResourceLocation(t.effects),
         (float) t.ambientLight,
         new DimensionType.MonsterSettings(
-            t.piglinSafe, t.hasRaids, UniformInt.of(0, t.monsterSpawnLightLevel), t.monsterSpawnBlockLightLimit));
+            t.piglinSafe,
+            t.hasRaids,
+            UniformInt.of(0, t.monsterSpawnLightLevel),
+            t.monsterSpawnBlockLightLimit));
   }
 
   // ---- lookup and teleport ----
@@ -269,7 +301,9 @@ public final class ForgeDimensionBackend implements DimensionBackend {
   /** The live level of a dimension, or null. Works for vanilla ids too. */
   @Nullable
   static ServerLevel levelOf(MinecraftServer s, DimensionId id) {
-    return s.getLevel(ResourceKey.create(Registry.DIMENSION_REGISTRY, new ResourceLocation(id.namespace(), id.path())));
+    return s.getLevel(
+        ResourceKey.create(
+            Registry.DIMENSION_REGISTRY, new ResourceLocation(id.namespace(), id.path())));
   }
 
   /** The live backend, or null when the running backend is another one. */
@@ -286,7 +320,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     if (s == null) return false;
     ServerLevel dest = levelOf(s, id);
     if (dest == null) {
-      log.warn("[Dimensions] Teleport to {} failed: the dimension is not loaded ({}).", id, state(id));
+      log.warn(
+          "[Dimensions] Teleport to {} failed: the dimension is not loaded ({}).", id, state(id));
       return false;
     }
     Runnable run = () -> move(e, dest, x, y, z);
@@ -351,7 +386,9 @@ public final class ForgeDimensionBackend implements DimensionBackend {
             public net.minecraft.world.level.portal.PortalInfo getPortalInfo(
                 Entity entity,
                 ServerLevel destWorld,
-                java.util.function.Function<ServerLevel, net.minecraft.world.level.portal.PortalInfo> defaultPortalInfo) {
+                java.util.function.Function<
+                        ServerLevel, net.minecraft.world.level.portal.PortalInfo>
+                    defaultPortalInfo) {
               return new net.minecraft.world.level.portal.PortalInfo(
                   new net.minecraft.world.phys.Vec3(x, y, z),
                   net.minecraft.world.phys.Vec3.ZERO,

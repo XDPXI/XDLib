@@ -4,8 +4,8 @@ import dev.xdpxi.xdlib.api.v7.dimension.worldgen.NoiseLayer;
 import dev.xdpxi.xdlib.api.v7.dimension.worldgen.NoiseType;
 
 /**
- * A sampler for one {@link NoiseLayer}: fractal octaves of a base noise, normalized to about
- * {@code [-1, 1]}. {@code scale} stretches the horizontal frequency (a larger scale is wider).
+ * A sampler for one {@link NoiseLayer}: fractal octaves of a base noise, normalized to about {@code
+ * [-1, 1]}. {@code scale} stretches the horizontal frequency (a larger scale is wider).
  */
 public final class LayerNoise {
   private final NoiseFunction[] octaves;

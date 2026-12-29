@@ -105,27 +105,27 @@ public final class DimensionValidator {
         NoiseLayer l = n.layers.get(i);
         String p = "noise.layers[" + i + "]";
         if (l.type == null || l.op == null) r.errors.add(p + ": type and op must be set");
-        if (!(l.frequency > 0 && l.frequency <= 1)) r.errors.add(p + ".frequency must be in (0, 1]");
+        if (!(l.frequency > 0 && l.frequency <= 1))
+          r.errors.add(p + ".frequency must be in (0, 1]");
         if (l.octaves < 1 || l.octaves > 16) r.errors.add(p + ".octaves must be 1 to 16");
         if (!(l.persistence > 0 && l.persistence <= 2))
           r.errors.add(p + ".persistence must be in (0, 2]");
         if (!(l.lacunarity > 1 && l.lacunarity <= 8))
           r.errors.add(p + ".lacunarity must be in (1, 8]");
         if (l.yScale < 0 || l.yScale > 16) r.errors.add(p + ".yScale must be 0 to 16");
-        if (l.min != null && l.max != null && l.min > l.max)
-          r.errors.add(p + ": min is above max");
+        if (l.min != null && l.max != null && l.min > l.max) r.errors.add(p + ": min is above max");
         if (l.type == NoiseType.SIMPLEX || l.type == NoiseType.VALUE)
           r.warnings.add(
               p
                   + ": "
                   + l.type
                   + " noise is exact on native backends. Datapack backends approximate it with Perlin.");
-        if (l.lacunarity != 2.0)
-          r.warnings.add(p + ": datapack backends always use lacunarity 2.");
+        if (l.lacunarity != 2.0) r.warnings.add(p + ": datapack backends always use lacunarity 2.");
       }
     }
     if (!(n.scale > 0 && n.scale <= 1000)) r.errors.add("noise.scale must be in (0, 1000]");
-    if (!(n.smoothing > 0 && n.smoothing <= 4096)) r.errors.add("noise.smoothing must be in (0, 4096]");
+    if (!(n.smoothing > 0 && n.smoothing <= 4096))
+      r.errors.add("noise.smoothing must be in (0, 4096]");
     if (Math.abs(n.amplitude) > 4096) r.errors.add("noise.amplitude must be within +-4096");
     if (n.shape == null) r.errors.add("noise.shape must be set");
     if (n.minHeight != null && n.maxHeight != null && n.minHeight > n.maxHeight)
@@ -234,7 +234,8 @@ public final class DimensionValidator {
       }
       if (f.name != null && !f.name.matches("[a-z0-9_./-]+"))
         r.errors.add(q + ".name must match [a-z0-9_./-]+");
-      if (f.name != null && !names.add(f.name)) r.errors.add(q + ": duplicate name '" + f.name + "'");
+      if (f.name != null && !names.add(f.name))
+        r.errors.add(q + ": duplicate name '" + f.name + "'");
       Placement pl = f.placement;
       if (pl.count < 0 || (pl.countMax != null && pl.countMax < pl.count))
         r.errors.add(q + ".placement: bad count");
@@ -362,7 +363,10 @@ public final class DimensionValidator {
     }
   }
 
-  /** Relative id {@code plains} of dimension {@code mymod:crystal} becomes {@code mymod:crystal/plains}. */
+  /**
+   * Relative id {@code plains} of dimension {@code mymod:crystal} becomes {@code
+   * mymod:crystal/plains}.
+   */
   static String resolve(DimensionId dim, String rel) {
     if (rel.indexOf(':') >= 0) return rel;
     return dim.namespace() + ":" + dim.path() + "/" + rel;

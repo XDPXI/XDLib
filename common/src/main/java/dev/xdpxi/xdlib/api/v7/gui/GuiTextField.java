@@ -92,13 +92,12 @@ public class GuiTextField extends GuiComponent {
     f.setMaxLength(maxLength);
     f.setText(text);
     f.setFilter(filter);
-    f.setResponder(
-        value -> {
-          text = value;
-          if (onChange != null) {
-            onChange.accept(value);
-          }
-        });
+    f.setResponder(value -> {
+      text = value;
+      if (onChange != null) {
+        onChange.accept(value);
+      }
+    });
     return f;
   }
 

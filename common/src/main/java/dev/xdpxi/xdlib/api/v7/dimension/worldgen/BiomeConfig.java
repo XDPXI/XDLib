@@ -7,8 +7,10 @@ import java.util.function.Consumer;
 /** Biomes of a dimension and how they spread over the terrain. */
 public class BiomeConfig {
   public List<BiomeDef> biomes = new ArrayList<>();
+
   /** Stretches the climate noise. 2 makes every biome twice as wide. */
   public double climateScale = 1.0;
+
   /** Base climate noise frequency in cycles per block, before the scale. */
   public double climateFrequency = 0.0015;
 

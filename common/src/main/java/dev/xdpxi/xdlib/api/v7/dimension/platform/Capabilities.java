@@ -4,7 +4,9 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.Set;
 
-/** The features a {@link DimensionBackend} supports. Unsupported settings are reported, not hidden. */
+/**
+ * The features a {@link DimensionBackend} supports. Unsupported settings are reported, not hidden.
+ */
 public final class Capabilities {
   /** Single features that differ between platforms. */
   public enum Feature {
@@ -38,7 +40,9 @@ public final class Capabilities {
   private final String note;
 
   public Capabilities(Set<Feature> features, String note) {
-    this.features = Collections.unmodifiableSet(EnumSet.copyOf(features.isEmpty() ? EnumSet.noneOf(Feature.class) : features));
+    this.features =
+        Collections.unmodifiableSet(
+            EnumSet.copyOf(features.isEmpty() ? EnumSet.noneOf(Feature.class) : features));
     this.note = note;
   }
 

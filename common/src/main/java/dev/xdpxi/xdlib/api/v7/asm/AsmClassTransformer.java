@@ -9,8 +9,8 @@ import org.objectweb.asm.Opcodes;
 import org.objectweb.asm.tree.ClassNode;
 
 /**
- * {@link ClassFileTransformer} that patches exactly one class with the ASM tree API. It handles
- * the class name check, reading, frame computation and writing. Subclasses only implement {@link
+ * {@link ClassFileTransformer} that patches exactly one class with the ASM tree API. It handles the
+ * class name check, reading, frame computation and writing. Subclasses only implement {@link
  * #patch(ClassNode)}.
  *
  * <p>By default a failure inside {@link #patch(ClassNode)} propagates, so a broken patch is not
@@ -59,7 +59,8 @@ public abstract class AsmClassTransformer implements ClassFileTransformer {
     }
     try {
       ClassNode node = new ClassNode(Opcodes.ASM9);
-      new ClassReader(classfileBuffer).accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
+      new ClassReader(classfileBuffer)
+          .accept(node, ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
       patch(node);
       ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_FRAMES | ClassWriter.COMPUTE_MAXS);
       node.accept(writer);

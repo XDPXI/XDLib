@@ -13,29 +13,43 @@ public class DimensionType {
   }
 
   public Base base = Base.OVERWORLD;
+
   /** Compasses and clocks work, and phantoms and nether portals follow natural rules. */
   public boolean natural = true;
+
   /** Water evaporates and lava flows fast. */
   public boolean ultrawarm = false;
+
   public boolean hasSkylight = true;
   public boolean hasCeiling = false;
   public boolean piglinSafe = false;
   public boolean bedWorks = true;
   public boolean respawnAnchorWorks = false;
   public boolean hasRaids = true;
+
   /** Nether portal ratio. The Nether uses 8. */
   public double coordinateScale = 1.0;
+
   /** Minimum light level, 0 to 1. The Nether uses 0.1. */
   public double ambientLight = 0.0;
+
   public int minY = -64;
+
   /** Total build height. Multiple of 16, at most 4064. */
   public int height = 384;
+
   /** Highest y that chorus fruit and portals can reach. */
   public int logicalHeight = 384;
+
   /** Block tag of blocks that burn forever. */
   public String infiniburn = "#minecraft:infiniburn_overworld";
-  /** Sky renderer: {@code minecraft:overworld}, {@code minecraft:the_nether} or {@code minecraft:the_end}. */
+
+  /**
+   * Sky renderer: {@code minecraft:overworld}, {@code minecraft:the_nether} or {@code
+   * minecraft:the_end}.
+   */
   public String effects = "minecraft:overworld";
+
   /** Hostile mobs spawn at or below this light level (0 to 15). */
   public int monsterSpawnLightLevel = 7;
 

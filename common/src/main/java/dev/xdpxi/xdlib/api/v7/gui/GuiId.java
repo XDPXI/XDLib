@@ -23,7 +23,9 @@ public final class GuiId {
     return path;
   }
 
-  /** Parses {@code namespace:path}. A string without a colon uses the {@code minecraft} namespace. */
+  /**
+   * Parses {@code namespace:path}. A string without a colon uses the {@code minecraft} namespace.
+   */
   public static GuiId of(String id) {
     int i = id.indexOf(':');
     return i < 0 ? new GuiId("minecraft", id) : new GuiId(id.substring(0, i), id.substring(i + 1));

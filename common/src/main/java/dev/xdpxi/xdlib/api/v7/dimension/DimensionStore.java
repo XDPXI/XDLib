@@ -19,6 +19,7 @@ public final class DimensionStore {
   /** Result of {@link #loadAll()}. */
   public static final class LoadResult {
     public final List<Dimension> dimensions = new ArrayList<>();
+
     /** File name mapped to the reason the file was skipped. */
     public final Map<String, String> errors = new LinkedHashMap<>();
 

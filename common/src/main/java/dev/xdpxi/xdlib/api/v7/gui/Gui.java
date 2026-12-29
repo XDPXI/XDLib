@@ -5,8 +5,8 @@ import dev.xdpxi.xdlib.api.v7.gui.spi.ScreenController;
 import java.util.function.Supplier;
 
 /**
- * Entry point of the GUI API. It works on Fabric and NeoForge for every supported Minecraft
- * version with the same code.
+ * Entry point of the GUI API. It works on Fabric and NeoForge for every supported Minecraft version
+ * with the same code.
  *
  * <pre>{@code
  * GuiScreen screen = Gui.createScreen().title(GuiText.literal("Example Screen")).build();
@@ -124,9 +124,7 @@ public final class Gui {
     return new GuiCustom.Builder(new GuiCustom());
   }
 
-  /**
-   * Wraps a native widget made by the factory. The factory runs every time the screen builds.
-   */
+  /** Wraps a native widget made by the factory. The factory runs every time the screen builds. */
   public static GuiNativeWidget.Builder nativeWidget(Supplier<Object> factory) {
     return new GuiNativeWidget.Builder(new GuiNativeWidget(), factory);
   }

@@ -49,8 +49,8 @@ import net.minecraftforge.common.DimensionManager;
  *       with the world.
  * </ol>
  *
- * <p>Metadata {@code xdlib.keepLoaded=true} keeps the dimension loaded when nobody is in it. Without
- * it Forge unloads an empty dimension and loads it again on demand (data is saved).
+ * <p>Metadata {@code xdlib.keepLoaded=true} keeps the dimension loaded when nobody is in it.
+ * Without it Forge unloads an empty dimension and loads it again on demand (data is saved).
  *
  * <p>Limits of 1.7.10: build height is 0 to 255, block ids map to 1.7.10 blocks (no deepslate,
  * copper or amethyst), vanilla structures are not generated.
@@ -81,13 +81,15 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     }
   }
 
-  private static final Map<Integer, Live> BY_NUMERIC_ID = new java.util.concurrent.ConcurrentHashMap<Integer, Live>();
+  private static final Map<Integer, Live> BY_NUMERIC_ID =
+      new java.util.concurrent.ConcurrentHashMap<Integer, Live>();
 
   static Live liveFor(int numericId) {
     return BY_NUMERIC_ID.get(Integer.valueOf(numericId));
   }
 
-  private final Path configDir = Loader.instance().getConfigDir().toPath().resolve("xdlib").resolve("dimensions");
+  private final Path configDir =
+      Loader.instance().getConfigDir().toPath().resolve("xdlib").resolve("dimensions");
   private final Map<DimensionId, Dimension> defs = new LinkedHashMap<DimensionId, Dimension>();
   private final Map<DimensionId, Integer> numericIds = new LinkedHashMap<DimensionId, Integer>();
   private final DimensionTracker tracker = new DimensionTracker();
@@ -140,7 +142,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     List<String> out = new ArrayList<String>();
     if (d.type.minY != 0 || d.type.height != 256)
       out.add("Minecraft 1.7.10 builds from y 0 to 255. The height range is cut to that.");
-    if (!d.gameRules.isEmpty()) out.add("per dimension game rules are ignored on Minecraft 1.7.10.");
+    if (!d.gameRules.isEmpty())
+      out.add("per dimension game rules are ignored on Minecraft 1.7.10.");
     if (d.weather.behavior != WeatherSettings.Behavior.VANILLA)
       out.add("weather control is ignored on Minecraft 1.7.10. The overworld weather applies.");
     if (!d.worldGen.structures.custom.isEmpty())
@@ -208,22 +211,37 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     try {
       int n = assignNumericId(id);
       BY_NUMERIC_ID.put(Integer.valueOf(n), new Live(d));
-      if (!DimensionManager.registerProviderType(n, XdWorldProvider.class, "true".equals(d.metadata.get("xdlib.keepLoaded"))))
-        throw new IllegalStateException("Provider type id " + n + " is already used by another mod.");
+      if (!DimensionManager.registerProviderType(
+          n, XdWorldProvider.class, "true".equals(d.metadata.get("xdlib.keepLoaded"))))
+        throw new IllegalStateException(
+            "Provider type id " + n + " is already used by another mod.");
       DimensionManager.registerDimension(n, n);
       numericIds.put(id, Integer.valueOf(n));
-      tracker.created(id, "dimension id " + n + " registered with DimensionManager, folder DIM" + n);
+      tracker.created(
+          id, "dimension id " + n + " registered with DimensionManager, folder DIM" + n);
       DimensionManager.initDimension(n);
       WorldServer w = DimensionManager.getWorld(n);
       if (w == null) {
-        tracker.failed(id, "DimensionManager.initDimension(" + n + ") did not create a world", null);
+        tracker.failed(
+            id, "DimensionManager.initDimension(" + n + ") did not create a world", null);
         return;
       }
       int[] sp = liveFor(n).nativeWorld(w.getSeed()).findSpawn();
       w.getChunkFromChunkCoords(sp[0] >> 4, sp[2] >> 4);
       tracker.loaded(
           id,
-          "dimension id " + n + ", chunk " + (sp[0] >> 4) + "," + (sp[2] >> 4) + " generated, spawn " + sp[0] + " " + sp[1] + " " + sp[2]);
+          "dimension id "
+              + n
+              + ", chunk "
+              + (sp[0] >> 4)
+              + ","
+              + (sp[2] >> 4)
+              + " generated, spawn "
+              + sp[0]
+              + " "
+              + sp[1]
+              + " "
+              + sp[2]);
     } catch (Throwable t) {
       tracker.failed(id, t.toString(), t);
     }
@@ -299,12 +317,14 @@ public final class ForgeDimensionBackend implements DimensionBackend {
   }
 
   @Override
-  public boolean teleport(Object entity, DimensionId id, final double x, final double y, final double z) {
+  public boolean teleport(
+      Object entity, DimensionId id, final double x, final double y, final double z) {
     if (!(entity instanceof Entity)) return false;
     final Entity e = (Entity) entity;
     final WorldServer dest = worldOf(id);
     if (dest == null) {
-      log.warn("[Dimensions] Teleport to {} failed: the dimension is not loaded ({}).", id, state(id));
+      log.warn(
+          "[Dimensions] Teleport to {} failed: the dimension is not loaded ({}).", id, state(id));
       return false;
     }
     Runnable run =
@@ -381,7 +401,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     }
 
     @Override
-    public boolean placeInExistingPortal(Entity entity, double px, double py, double pz, float yaw) {
+    public boolean placeInExistingPortal(
+        Entity entity, double px, double py, double pz, float yaw) {
       return false;
     }
 
@@ -392,10 +413,12 @@ public final class ForgeDimensionBackend implements DimensionBackend {
   }
 
   private static void move(Entity e, WorldServer dest, double x, double y, double z) {
-    dest.getChunkFromChunkCoords((int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4); // Generate before arriving.
+    dest.getChunkFromChunkCoords(
+        (int) Math.floor(x) >> 4, (int) Math.floor(z) >> 4); // Generate before arriving.
     if (e.worldObj == dest) {
       if (e instanceof EntityPlayerMP)
-        ((EntityPlayerMP) e).playerNetServerHandler.setPlayerLocation(x, y, z, e.rotationYaw, e.rotationPitch);
+        ((EntityPlayerMP) e)
+            .playerNetServerHandler.setPlayerLocation(x, y, z, e.rotationYaw, e.rotationPitch);
       else e.setLocationAndAngles(x, y, z, e.rotationYaw, e.rotationPitch);
       return;
     }
@@ -403,7 +426,8 @@ public final class ForgeDimensionBackend implements DimensionBackend {
     WorldServer old = (WorldServer) e.worldObj;
     Teleporter t = new FixedTeleporter(dest, x, y, z);
     if (e instanceof EntityPlayerMP) {
-      s.getConfigurationManager().transferPlayerToDimension((EntityPlayerMP) e, dest.provider.dimensionId, t);
+      s.getConfigurationManager()
+          .transferPlayerToDimension((EntityPlayerMP) e, dest.provider.dimensionId, t);
     } else {
       // Forge 1.7.10 re-spawns the same object and leaves it in the old entity list. A copy made
       // from NBT (the way saving does it) moves the entity cleanly.

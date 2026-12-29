@@ -47,6 +47,7 @@ public final class BukkitDimensionBackend implements DimensionBackend, Listener 
 
   private final JavaPlugin plugin;
   private final BlockCache blocks = new BlockCache();
+
   /** World folder name to the effective dimension. */
   private final Map<String, Dimension> byWorld = new ConcurrentHashMap<>();
 
@@ -197,9 +198,11 @@ public final class BukkitDimensionBackend implements DimensionBackend, Listener 
       } else {
         try {
           Map<String, Object> m =
-              Json.parseObject(new String(Files.readAllBytes(marker.toPath()), StandardCharsets.UTF_8));
+              Json.parseObject(
+                  new String(Files.readAllBytes(marker.toPath()), StandardCharsets.UTF_8));
           if (!id.toString().equals(m.get("id"))) {
-            report.errors.add(id + ": world folder '" + name + "' belongs to dimension " + m.get("id"));
+            report.errors.add(
+                id + ": world folder '" + name + "' belongs to dimension " + m.get("id"));
             return;
           }
           Object s = m.get("seed");
@@ -239,9 +242,11 @@ public final class BukkitDimensionBackend implements DimensionBackend, Listener 
   private void warnUnsupported(Dimension d, ApplyReport report) {
     String p = d.id() + ": ";
     if (d.type.coordinateScale != 1.0 && d.type.coordinateScale != 8.0)
-      report.warnings.add(p + "coordinateScale is ignored on Bukkit (portals use the server rules).");
+      report.warnings.add(
+          p + "coordinateScale is ignored on Bukkit (portals use the server rules).");
     if (!"minecraft:overworld".equals(d.type.effects) || d.type.ambientLight > 0)
-      report.warnings.add(p + "sky effects and ambient light need a client side mod and are ignored.");
+      report.warnings.add(
+          p + "sky effects and ambient light need a client side mod and are ignored.");
     if (d.sky.skyColor != null || d.sky.fogColor != null)
       report.warnings.add(p + "sky and fog colors are ignored on Bukkit.");
     if (d.worldGen.structures.vanillaEnabled && !d.worldGen.structures.vanilla.isEmpty())
@@ -249,12 +254,18 @@ public final class BukkitDimensionBackend implements DimensionBackend, Listener 
           p + "vanilla structures are all or nothing on Bukkit. The individual list is ignored.");
     for (FeatureDef f : d.worldGen.features.features)
       if (f.kind == FeatureKind.VANILLA || f.kind == FeatureKind.CUSTOM)
-        report.warnings.add(p + "feature '" + f.name + "' of kind " + f.kind + " needs a datapack backend.");
+        report.warnings.add(
+            p + "feature '" + f.name + "' of kind " + f.kind + " needs a datapack backend.");
     for (BiomeDef b : d.worldGen.biomes.biomes) {
       if (!DimensionBiomeProvider.exists(b.visualBiome))
-        report.warnings.add(p + "biome " + b.id + ": unknown visualBiome " + b.visualBiome + ", using plains.");
+        report.warnings.add(
+            p + "biome " + b.id + ": unknown visualBiome " + b.visualBiome + ", using plains.");
       if (!b.spawns.isEmpty())
-        report.warnings.add(p + "biome " + b.id + ": custom spawns are ignored, the visual biome's spawns are used.");
+        report.warnings.add(
+            p
+                + "biome "
+                + b.id
+                + ": custom spawns are ignored, the visual biome's spawns are used.");
     }
   }
 
@@ -407,7 +418,8 @@ public final class BukkitDimensionBackend implements DimensionBackend, Listener 
      */
     static Object find(String ruleName) {
       if (GET_BY_NAME == null) return null;
-      String snake = ruleName.replaceAll("([a-z0-9])([A-Z])", "$1_$2").toLowerCase(java.util.Locale.ROOT);
+      String snake =
+          ruleName.replaceAll("([a-z0-9])([A-Z])", "$1_$2").toLowerCase(java.util.Locale.ROOT);
       String[] candidates =
           snake.startsWith("do_")
               ? new String[] {ruleName, snake, snake.substring(3)}
@@ -439,7 +451,8 @@ public final class BukkitDimensionBackend implements DimensionBackend, Listener 
         else v = Integer.parseInt(value);
         SET.invoke(w, rule, v);
       } catch (ReflectiveOperationException | RuntimeException e) {
-        log.warn("[Dimensions] Cannot set game rule {} to '{}': {}", name(rule), value, e.toString());
+        log.warn(
+            "[Dimensions] Cannot set game rule {} to '{}': {}", name(rule), value, e.toString());
       }
     }
   }
@@ -452,7 +465,8 @@ public final class BukkitDimensionBackend implements DimensionBackend, Listener 
     boolean fixed = d.time.fixedTime != null;
     boolean weather =
         d.weather.behavior == dev.xdpxi.xdlib.api.v7.dimension.WeatherSettings.Behavior.RAIN
-            || d.weather.behavior == dev.xdpxi.xdlib.api.v7.dimension.WeatherSettings.Behavior.STORM;
+            || d.weather.behavior
+                == dev.xdpxi.xdlib.api.v7.dimension.WeatherSettings.Behavior.STORM;
     if (!speed && !fixed && !weather) return;
     try {
       final double[] acc = {0};
@@ -469,8 +483,9 @@ public final class BukkitDimensionBackend implements DimensionBackend, Listener 
                         world.setFullTime(world.getFullTime() + whole);
                       }
                     }
-                    if (fixed && world.getTime() != d.time.fixedTime && world.getFullTime() % 20 == 0)
-                      world.setTime(d.time.fixedTime);
+                    if (fixed
+                        && world.getTime() != d.time.fixedTime
+                        && world.getFullTime() % 20 == 0) world.setTime(d.time.fixedTime);
                     if (weather && world.getFullTime() % 100 == 0) {
                       world.setStorm(true);
                       world.setThundering(

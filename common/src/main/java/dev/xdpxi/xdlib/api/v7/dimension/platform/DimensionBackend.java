@@ -42,7 +42,10 @@ public interface DimensionBackend {
     return DimensionState.UNAVAILABLE;
   }
 
-  /** Why a dimension is {@link DimensionState#UNAVAILABLE} or {@link DimensionState#FAILED}, or null. */
+  /**
+   * Why a dimension is {@link DimensionState#UNAVAILABLE} or {@link DimensionState#FAILED}, or
+   * null.
+   */
   default String stateNote(DimensionId id) {
     return null;
   }

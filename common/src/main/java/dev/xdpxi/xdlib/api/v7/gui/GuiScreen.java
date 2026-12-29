@@ -422,7 +422,9 @@ public class GuiScreen implements ScreenController {
       }
     }
     for (GuiComponent c : reversed()) {
-      if (c.isEffectivelyVisible() && c.isEffectivelyActive() && c.keyPressed(key, scancode, modifiers)) {
+      if (c.isEffectivelyVisible()
+          && c.isEffectivelyActive()
+          && c.keyPressed(key, scancode, modifiers)) {
         return true;
       }
     }
@@ -437,7 +439,9 @@ public class GuiScreen implements ScreenController {
       }
     }
     for (GuiComponent c : reversed()) {
-      if (c.isEffectivelyVisible() && c.isEffectivelyActive() && c.keyReleased(key, scancode, modifiers)) {
+      if (c.isEffectivelyVisible()
+          && c.isEffectivelyActive()
+          && c.keyReleased(key, scancode, modifiers)) {
         return true;
       }
     }
@@ -452,7 +456,9 @@ public class GuiScreen implements ScreenController {
       }
     }
     for (GuiComponent c : reversed()) {
-      if (c.isEffectivelyVisible() && c.isEffectivelyActive() && c.charTyped(codePoint, modifiers)) {
+      if (c.isEffectivelyVisible()
+          && c.isEffectivelyActive()
+          && c.charTyped(codePoint, modifiers)) {
         return true;
       }
     }
@@ -497,7 +503,9 @@ public class GuiScreen implements ScreenController {
       }
     }
     for (GuiComponent c : reversed()) {
-      if (c.isEffectivelyVisible() && c.isEffectivelyActive() && c.mouseDragged(x, y, button, dx, dy)) {
+      if (c.isEffectivelyVisible()
+          && c.isEffectivelyActive()
+          && c.mouseDragged(x, y, button, dx, dy)) {
         return true;
       }
     }
@@ -512,7 +520,9 @@ public class GuiScreen implements ScreenController {
       }
     }
     for (GuiComponent c : reversed()) {
-      if (c.isEffectivelyVisible() && c.isEffectivelyActive() && c.mouseScrolled(x, y, horizontal, vertical)) {
+      if (c.isEffectivelyVisible()
+          && c.isEffectivelyActive()
+          && c.mouseScrolled(x, y, horizontal, vertical)) {
         return true;
       }
     }
