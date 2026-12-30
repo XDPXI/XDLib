@@ -13,12 +13,6 @@ public class Main implements ModInitializer {
     Common.init();
     dev.xdpxi.xdlib.message.MessageNetwork.init();
 
-    log.info("[XDLib] - Testing register API (v3)...");
-    dev.xdpxi.xdlib.api.v3.Register.init();
-
-    log.info("[XDLib] - Testing register API (v6)...");
-    dev.xdpxi.xdlib.api.v6.Register.init();
-
     log.info("[XDLib] - Testing register API (v7)...");
     dev.xdpxi.xdlib.api.v7.Register.init();
 
