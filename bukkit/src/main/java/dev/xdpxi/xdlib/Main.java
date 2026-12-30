@@ -3,7 +3,11 @@ package dev.xdpxi.xdlib;
 import static dev.xdpxi.xdlib.Common.log;
 
 import dev.xdpxi.xdlib.api.v7.dimension.Dimensions;
+import dev.xdpxi.xdlib.api.v7.message.MessageTransport;
+import dev.xdpxi.xdlib.api.v7.message.Messages;
 import dev.xdpxi.xdlib.dimension.BukkitDimensionBackend;
+import org.bukkit.Server;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class Main extends JavaPlugin {
@@ -18,8 +22,25 @@ public class Main extends JavaPlugin {
     Dimensions.setBackend(dimensions);
 
     Common.init();
+    installMessages();
 
     log.info("[XDLib] - Enabled!");
+  }
+
+  private void installMessages() {
+    getServer().getMessenger().registerOutgoingPluginChannel(this, MessageTransport.CHANNEL);
+    Messages.setTransport(
+        new MessageTransport() {
+          @Override
+          public void send(Object player, byte[] data) {
+            ((Player) player).sendPluginMessage(Main.this, CHANNEL, data);
+          }
+
+          @Override
+          public Iterable<?> players(Object server) {
+            return ((Server) server).getOnlinePlayers();
+          }
+        });
   }
 
   @Override

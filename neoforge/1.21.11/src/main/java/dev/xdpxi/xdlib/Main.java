@@ -14,6 +14,7 @@ public class Main {
     log.info("[XDLib] - Initializing...");
 
     Common.init();
+    dev.xdpxi.xdlib.message.MessageNetwork.init(modEventBus);
 
     modEventBus.addListener(this::onRegister);
 

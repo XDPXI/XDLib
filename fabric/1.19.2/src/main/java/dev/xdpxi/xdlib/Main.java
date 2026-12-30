@@ -16,6 +16,7 @@ public class Main implements ModInitializer {
     dev.xdpxi.xdlib.api.v7.dimension.Dimensions.setBackend(dims);
 
     Common.init();
+    dev.xdpxi.xdlib.message.MessageNetwork.init();
 
     log.info("[XDLib] - Testing register API (v7)...");
     dev.xdpxi.xdlib.api.v7.Register.init();

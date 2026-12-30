@@ -1,5 +1,8 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import net.minecraft.text.Style;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.client.sound.PositionedSoundInstance;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiId;
@@ -226,5 +229,15 @@ final class YarnCompat {
       throw new UnsupportedOperationException("playerPreview needs a loaded world");
     }
     InventoryScreen.drawEntity(x, y, size, x - lookX, y - Math.round(size * 1.6f) - lookY, mc.player);
+  }
+
+  static Style withFont(Style style, GuiId font) {
+    return style.withFont(id(font));
+  }
+
+  static void playSound(GuiId sound, float volume, float pitch) {
+    MinecraftClient.getInstance()
+        .getSoundManager()
+        .play(PositionedSoundInstance.master(new SoundEvent(id(sound)), pitch, volume));
   }
 }

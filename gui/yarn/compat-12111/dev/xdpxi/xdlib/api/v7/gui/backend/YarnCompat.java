@@ -1,5 +1,9 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import net.minecraft.text.StyleSpriteSource;
+import net.minecraft.text.Style;
+import net.minecraft.sound.SoundEvent;
+import net.minecraft.client.sound.PositionedSoundInstance;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiId;
 import java.util.HashMap;
@@ -121,5 +125,15 @@ final class YarnCompat {
 
   static boolean debugOpen() {
     return MinecraftClient.getInstance().inGameHud.getDebugHud().shouldShowDebugHud();
+  }
+
+  static Style withFont(Style style, GuiId font) {
+    return style.withFont(new StyleSpriteSource.Font(id(font)));
+  }
+
+  static void playSound(GuiId sound, float volume, float pitch) {
+    MinecraftClient.getInstance()
+        .getSoundManager()
+        .play(PositionedSoundInstance.ui(SoundEvent.of(id(sound)), pitch, volume));
   }
 }

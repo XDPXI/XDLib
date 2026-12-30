@@ -28,3 +28,7 @@ sourceSets.main.java.srcDirs(
         "$rootDir/gui/mojmap-pose/screen-119",
         "$rootDir/gui/mojmap-pose/compat-1192",
         "$rootDir/gui/hooks/forge-a-119")
+
+// XDLib message network bridge
+sourceSets.main.java.srcDirs(
+        "$rootDir/net/forge-119")

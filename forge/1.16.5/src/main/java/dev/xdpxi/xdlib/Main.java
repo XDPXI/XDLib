@@ -18,6 +18,7 @@ public class Main {
     dev.xdpxi.xdlib.api.v7.dimension.Dimensions.setBackend(dims);
 
     Common.init();
+    dev.xdpxi.xdlib.message.MessageNetwork.init();
 
     log.info("[XDLib] - Testing window API (v7)...");
     dev.xdpxi.xdlib.api.v7.WindowProvider.init();

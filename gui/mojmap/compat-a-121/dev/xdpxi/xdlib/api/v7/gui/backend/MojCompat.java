@@ -1,5 +1,8 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import net.minecraft.network.chat.Style;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import com.mojang.math.Axis;
 import dev.xdpxi.xdlib.api.v7.gui.GuiId;
 import java.util.HashMap;
@@ -123,5 +126,15 @@ final class MojCompat {
 
   static void cursorToEnd(net.minecraft.client.gui.components.EditBox box) {
     box.moveCursorToEnd(false);
+  }
+
+  static Style withFont(Style style, GuiId font) {
+    return style.withFont(id(font));
+  }
+
+  static void playSound(GuiId sound, float volume, float pitch) {
+    Minecraft.getInstance()
+        .getSoundManager()
+        .play(SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(id(sound)), pitch, volume));
   }
 }

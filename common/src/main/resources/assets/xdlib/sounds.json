@@ -1,0 +1,4 @@
+{
+  "typing_low": { "sounds": ["xdlib:typing_low"] },
+  "typing_low_short": { "sounds": ["xdlib:typing_low_short"] }
+}

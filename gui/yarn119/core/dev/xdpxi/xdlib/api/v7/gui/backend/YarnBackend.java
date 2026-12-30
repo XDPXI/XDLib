@@ -1,5 +1,6 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import dev.xdpxi.xdlib.api.v7.gui.GuiId;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiText;
 import dev.xdpxi.xdlib.api.v7.gui.Hud;
@@ -183,6 +184,9 @@ public final class YarnBackend implements GuiBackend {
       if (t.isStrikethrough()) {
         s = s.withStrikethrough(true);
       }
+      if (t.font() != null) {
+        s = YarnCompat.withFont(s, t.font());
+      }
       if (t.isObfuscated()) {
         s = s.withObfuscated(true);
       }
@@ -209,5 +213,25 @@ public final class YarnBackend implements GuiBackend {
   /** Called by the loader hook after vanilla draws the HUD. */
   public void renderHud(MatrixStack matrices, float partialTick) {
     Hud.render(new YarnRenderer(this, matrices), this, partialTick);
+  }
+
+  @Override
+  public Object connection() {
+    return MinecraftClient.getInstance().getNetworkHandler();
+  }
+
+  @Override
+  public boolean isPaused() {
+    return MinecraftClient.getInstance().isPaused();
+  }
+
+  @Override
+  public String plainText(GuiText text) {
+    return toText(text).getString();
+  }
+
+  @Override
+  public void playSound(GuiId id, float volume, float pitch) {
+    YarnCompat.playSound(id, volume, pitch);
   }
 }

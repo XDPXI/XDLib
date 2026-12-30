@@ -1,5 +1,7 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import net.minecraft.util.SoundEvent;
+import net.minecraft.client.audio.SimpleSound;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiId;
@@ -244,5 +246,17 @@ final class LegacyCompat {
 
   static Style withColor(Style style, int rgb) {
     return style.withColor(net.minecraft.util.text.Color.fromRgb(rgb));
+  }
+
+  static Style withFont(Style style, GuiId font) {
+    return style.withFont(new ResourceLocation(font.namespace(), font.path()));
+  }
+
+  static void playSound(GuiId id, float volume, float pitch) {
+    Minecraft.getInstance()
+        .getSoundManager()
+        .play(
+            SimpleSound.forUI(
+                new SoundEvent(new ResourceLocation(id.namespace(), id.path())), pitch, volume));
   }
 }

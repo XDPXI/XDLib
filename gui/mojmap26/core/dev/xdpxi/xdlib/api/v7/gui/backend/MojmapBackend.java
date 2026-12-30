@@ -1,5 +1,6 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import dev.xdpxi.xdlib.api.v7.gui.GuiId;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiText;
 import dev.xdpxi.xdlib.api.v7.gui.Hud;
@@ -192,6 +193,9 @@ public final class MojmapBackend implements GuiBackend {
       if (t.isStrikethrough()) {
         s = s.withStrikethrough(true);
       }
+      if (t.font() != null) {
+        s = MojCompat.withFont(s, t.font());
+      }
       if (t.isObfuscated()) {
         s = s.withObfuscated(true);
       }
@@ -218,5 +222,25 @@ public final class MojmapBackend implements GuiBackend {
   /** Called by the loader hook after vanilla draws the HUD. */
   public void renderHud(GuiGraphicsExtractor graphics, float partialTick) {
     Hud.render(new MojRenderer(this, graphics), this, partialTick);
+  }
+
+  @Override
+  public Object connection() {
+    return Minecraft.getInstance().getConnection();
+  }
+
+  @Override
+  public boolean isPaused() {
+    return Minecraft.getInstance().isPaused();
+  }
+
+  @Override
+  public String plainText(GuiText text) {
+    return toComponent(text).getString();
+  }
+
+  @Override
+  public void playSound(GuiId id, float volume, float pitch) {
+    MojCompat.playSound(id, volume, pitch);
   }
 }

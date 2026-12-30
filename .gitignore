@@ -13,6 +13,7 @@
 /fabric/*/.settings
 /fabric/*/bin
 /fabric/*/.eclipse
+/fabric/*/run
 /forge/*/build
 /forge/*/bin
 /forge/*/.gradle
@@ -22,6 +23,7 @@
 /neoforge/*/.settings
 /neoforge/*/bin
 /neoforge/*/.eclipse
+/neoforge/*/run
 /bukkit/.gradle
 /bukkit/.settings
 /bukkit/bin

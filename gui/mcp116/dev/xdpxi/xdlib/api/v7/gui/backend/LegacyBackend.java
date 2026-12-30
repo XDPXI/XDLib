@@ -1,5 +1,6 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import dev.xdpxi.xdlib.api.v7.gui.GuiId;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiText;
 import dev.xdpxi.xdlib.api.v7.gui.Hud;
@@ -183,6 +184,9 @@ public final class LegacyBackend implements GuiBackend {
       if (t.isStrikethrough()) {
         s = s.setStrikethrough(true);
       }
+      if (t.font() != null) {
+        s = LegacyCompat.withFont(s, t.font());
+      }
       if (t.isObfuscated()) {
         s = s.setObfuscated(true);
       }
@@ -209,5 +213,25 @@ public final class LegacyBackend implements GuiBackend {
   /** Called by the loader hook after vanilla draws the HUD. */
   public void renderHud(MatrixStack matrices, float partialTick) {
     Hud.render(new LegacyRenderer(this, matrices), this, partialTick);
+  }
+
+  @Override
+  public Object connection() {
+    return Minecraft.getInstance().getConnection();
+  }
+
+  @Override
+  public boolean isPaused() {
+    return Minecraft.getInstance().isPaused();
+  }
+
+  @Override
+  public String plainText(GuiText text) {
+    return toText(text).getString();
+  }
+
+  @Override
+  public void playSound(GuiId id, float volume, float pitch) {
+    LegacyCompat.playSound(id, volume, pitch);
   }
 }

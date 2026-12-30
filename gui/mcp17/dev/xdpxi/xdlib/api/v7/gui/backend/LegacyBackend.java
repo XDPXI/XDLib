@@ -1,5 +1,8 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.client.audio.PositionedSoundRecord;
+import dev.xdpxi.xdlib.api.v7.gui.GuiId;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiText;
 import dev.xdpxi.xdlib.api.v7.gui.Hud;
@@ -246,5 +249,29 @@ public final class LegacyBackend implements GuiBackend {
   /** Called by the loader hook after vanilla draws the HUD. */
   public void renderHud(float partialTick) {
     Hud.render(new LegacyRenderer(this), this, partialTick);
+  }
+
+  @Override
+  public Object connection() {
+    return Minecraft.getMinecraft().getNetHandler();
+  }
+
+  @Override
+  public boolean isPaused() {
+    return Minecraft.getMinecraft().isGamePaused();
+  }
+
+  @Override
+  public String plainText(GuiText text) {
+    return toText(text).getUnformattedText();
+  }
+
+  @Override
+  public void playSound(GuiId id, float volume, float pitch) {
+    Minecraft.getMinecraft()
+        .getSoundHandler()
+        .playSound(
+            new PositionedSoundRecord(
+                new ResourceLocation(id.namespace(), id.path()), volume, pitch, 0f, 0f, 0f));
   }
 }

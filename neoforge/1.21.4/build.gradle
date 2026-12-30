@@ -30,3 +30,8 @@ sourceSets.main.java.srcDirs(
         "$rootDir/gui/mojmap/screen-old",
         "$rootDir/gui/mojmap/compat-b-1214",
         "$rootDir/gui/hooks/neoforge-a-121")
+
+// XDLib message network bridge
+sourceSets.main.java.srcDirs(
+        "$rootDir/net/neoforge",
+        "$rootDir/net/payload-resourcelocation")

@@ -1,6 +1,7 @@
 package dev.xdpxi.xdlib.api.v7.gui.spi;
 
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
+import dev.xdpxi.xdlib.api.v7.gui.GuiId;
 import dev.xdpxi.xdlib.api.v7.gui.GuiText;
 import java.util.Set;
 
@@ -72,4 +73,22 @@ public interface GuiBackend {
   int textWidth(GuiText text);
 
   int lineHeight();
+
+  /** Plays a sound of the UI category by its sound event id. */
+  default void playSound(GuiId id, float volume, float pitch) {}
+
+  /** An object that changes when the client connects to another server, or {@code null}. */
+  default Object connection() {
+    return null;
+  }
+
+  /** Whether the game is paused. */
+  default boolean isPaused() {
+    return false;
+  }
+
+  /** The text as the player reads it, with translations resolved and without style. */
+  default String plainText(GuiText text) {
+    return text.plain();
+  }
 }

@@ -1,5 +1,7 @@
 package dev.xdpxi.xdlib.api.v7.gui.backend;
 
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import com.mojang.blaze3d.systems.RenderSystem;
 import dev.xdpxi.xdlib.api.v7.gui.GuiFeature;
 import dev.xdpxi.xdlib.api.v7.gui.GuiId;
@@ -223,5 +225,15 @@ final class MojCompat {
 
   static Style withColor(Style style, int rgb) {
     return style.withColor(rgb);
+  }
+
+  static Style withFont(Style style, GuiId font) {
+    return style.withFont(id(font));
+  }
+
+  static void playSound(GuiId sound, float volume, float pitch) {
+    Minecraft.getInstance()
+        .getSoundManager()
+        .play(SimpleSoundInstance.forUI(SoundEvent.createVariableRangeEvent(id(sound)), pitch, volume));
   }
 }

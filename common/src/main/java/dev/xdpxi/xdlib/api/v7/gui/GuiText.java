@@ -41,6 +41,7 @@ public final class GuiText {
   private boolean underlined;
   private boolean strikethrough;
   private boolean obfuscated;
+  private GuiId font;
   private List<GuiText> siblings = Collections.emptyList();
 
   private GuiText(Kind kind, String value, Object[] args, Object nativeValue) {
@@ -85,6 +86,7 @@ public final class GuiText {
     t.underlined = underlined;
     t.strikethrough = strikethrough;
     t.obfuscated = obfuscated;
+    t.font = font;
     t.siblings = siblings;
     return t;
   }
@@ -131,11 +133,32 @@ public final class GuiText {
     return t;
   }
 
+  /**
+   * Returns a copy that uses the font, for example {@code xdlib:roboto}. Minecraft 1.7.10 and
+   * 1.12.2 have one font and ignore it.
+   */
+  public GuiText font(GuiId id) {
+    GuiText t = copy();
+    t.font = Objects.requireNonNull(id, "id");
+    return t;
+  }
+
   /** Returns a copy with {@code next} appended after this text. */
   public GuiText append(GuiText next) {
     GuiText t = copy();
     List<GuiText> list = new ArrayList<>(siblings);
     list.add(Objects.requireNonNull(next, "next"));
+    t.siblings = Collections.unmodifiableList(list);
+    return t;
+  }
+
+  /** Returns a copy with all of {@code next} appended, in order. */
+  public GuiText appendAll(List<GuiText> next) {
+    GuiText t = copy();
+    List<GuiText> list = new ArrayList<>(siblings);
+    for (GuiText item : next) {
+      list.add(Objects.requireNonNull(item, "next"));
+    }
     t.siblings = Collections.unmodifiableList(list);
     return t;
   }
@@ -169,6 +192,11 @@ public final class GuiText {
     return color;
   }
 
+  /** Font id or {@code null} for the default font. */
+  public GuiId font() {
+    return font;
+  }
+
   public boolean isBold() {
     return bold;
   }
@@ -196,7 +224,13 @@ public final class GuiText {
 
   /** Whether any style flag or colour is set on this node. */
   public boolean hasStyle() {
-    return color >= 0 || bold || italic || underlined || strikethrough || obfuscated;
+    return color >= 0
+        || bold
+        || italic
+        || underlined
+        || strikethrough
+        || obfuscated
+        || font != null;
   }
 
   /** Best effort plain string (no translation). Useful for logs and tests. */

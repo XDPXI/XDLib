@@ -65,3 +65,7 @@ reobfJar {
 tasks.matching { it.name == "runServer" || it.name == "runClient" }.configureEach {
     classpath += sourceSets.main.output
 }
+
+// XDLib message network bridge
+sourceSets.main.java.srcDirs(
+        "$rootDir/net/forge-112")
