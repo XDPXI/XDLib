@@ -50,3 +50,9 @@ sourceSets.main.java.srcDirs(
 // XDLib message network bridge
 sourceSets.client.java.srcDirs(
         "$rootDir/net/fabric-yarn-buf-client")
+
+// XDLib particle effect backend
+sourceSets.main.java.srcDirs(
+        "$rootDir/particle/yarn",
+        "$rootDir/particle/yarn-compat-1192",
+        "$rootDir/particle/hooks-fabric")

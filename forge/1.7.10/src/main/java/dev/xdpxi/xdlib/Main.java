@@ -27,6 +27,7 @@ public class Main {
 
     Common.init();
     dev.xdpxi.xdlib.message.MessageNetwork.init();
+    dev.xdpxi.xdlib.particle.ParticleHooks.init();
 
     log.info("[XDLib] - Testing register API (v7)...");
     Register.init();
@@ -54,5 +55,10 @@ public class Main {
     if (event.getSide() == Side.CLIENT) {
       ClientInit.loadComplete();
     }
+  }
+
+  @Mod.EventHandler
+  public void serverStopping(cpw.mods.fml.common.event.FMLServerStoppingEvent event) {
+    dev.xdpxi.xdlib.api.v7.particle.ParticleEffects.stopAll();
   }
 }

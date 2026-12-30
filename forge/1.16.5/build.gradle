@@ -89,3 +89,7 @@ tasks.named("build") { dependsOn "reobfShadowJar" }
 // XDLib message network bridge
 sourceSets.main.java.srcDirs(
         "$rootDir/../../net/forge-116")
+
+// XDLib particle effect backend
+sourceSets.main.java.srcDirs(
+        "$rootDir/../../particle/forge-116")

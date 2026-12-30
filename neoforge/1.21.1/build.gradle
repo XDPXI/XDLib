@@ -35,3 +35,9 @@ sourceSets.main.java.srcDirs(
 sourceSets.main.java.srcDirs(
         "$rootDir/net/neoforge",
         "$rootDir/net/payload-resourcelocation")
+
+// XDLib particle effect backend
+sourceSets.main.java.srcDirs(
+        "$rootDir/particle/mojmap",
+        "$rootDir/particle/mojmap-compat-1201",
+        "$rootDir/particle/hooks-neoforge")

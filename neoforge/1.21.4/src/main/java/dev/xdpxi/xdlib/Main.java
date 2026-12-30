@@ -15,6 +15,7 @@ public class Main {
 
     Common.init();
     dev.xdpxi.xdlib.message.MessageNetwork.init(modEventBus);
+    dev.xdpxi.xdlib.particle.ParticleHooks.init();
 
     modEventBus.addListener(this::onRegister);
 
